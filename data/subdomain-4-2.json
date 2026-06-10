@@ -1,0 +1,440 @@
+{
+  "id": "subdomain-4-2",
+  "code": "4.2",
+  "type": "subdomain",
+  "title": "Risk and Impact Assessments",
+  "fullTitle": "Subdomain 4.2: Risk and Impact Assessments",
+  "tagline": "Guiding responsible AI adoption",
+  "summary": "This playbook defines how Healthcare Delivery Organizations (HDOs) categorize, assess, mitigate, and monitor the risks of AI solutions. It walks through five baseline operational controls that move an AI use case from a high-level pre-deployment risk categorization to a deeper risk assessment for higher-risk solutions and, ultimately, to a system-level impact assessment weighing risks against benefits. The goal is a structured, auditable, and proportionate approach to risk that scales from community health centers to large academic medical centers.",
+  "atAGlance": [
+    "Categorize",
+    "Assess",
+    "Mitigate",
+    "Monitor"
+  ],
+  "overview": "This playbook outlines a flexible framework along with implementation guidance for HDOs to responsibly manage the risks of AI solutions. By focusing on five baseline operational controls, organizations of any size (from community health centers to large academic medical centers) can implement a structured approach to categorize, assess, mitigate, and monitor risks associated with AI solutions. Risk management for health AI solutions can broadly be defined in four phases: (1) Risk Categorization, which classifies AI solutions as Low, Medium, or High risk during pre-deployment and determines the level of rigor needed for later assessments and controls; (2) Risk Assessment, a detailed analysis for AI solutions with (at least) High risk, based on the organization's risk tolerance; (3) Risk Mitigation, implementing and documenting actions (risk mitigation controls) to reduce identified risks; and (4) Risk Monitoring, continuously monitoring the AI solution's performance and safety over time. Baseline operational controls were consensus-defined by HDOs as must-haves for health AI governance, while the accompanying implementation guidance offers suggestions based on known practices that will appropriately differ by organizational goals, resources, and maturity.",
+  "estimatedMinutes": 30,
+  "controls": [
+    {
+      "id": "4.2.1",
+      "title": "Conduct a Risk Categorization assessment (pre-deployment) to categorize risk in the context of the organization's AI use case scope.",
+      "whatItMeans": "Risk Categorization is a high-level triage step performed before deployment to determine the appropriate level of oversight and rigor required for subsequent risk assessments. By classifying each AI use case as Low, Medium, or High risk, the organization prioritizes its limited governance resources for the most critical AI solutions rather than treating every use case identically.",
+      "guidance": [
+        {
+          "heading": "Evaluate AI solutions across risk domains",
+          "body": "HDOs should evaluate AI solutions across specific risk domains. High-priority risk domains include components of risk that contribute to Life & Patient Safety and Technology & Data. Additional risk domains to consider include Financial, Legal, Operational, and Reputational risk. Organizations should consider their own risk domains depending on overall organizational risk tolerance. Use cases should be categorized as Low, Medium, or High risk based on the context of their intended use. Categorization should also account for how risk may stack, multiply, or attenuate based on operational context (e.g., staffing levels, shift coverage) and aggregate use (e.g., multiple AI solutions influencing the same workflow or patient population). Where contextual or cumulative factors materially change risk exposure, the categorization should be adjusted accordingly. This initial categorization acts as a triage step to prioritize resources for the most critical AI solutions."
+        },
+        {
+          "heading": "Define risk appetite and tolerance thresholds",
+          "body": "HDOs should formally define AI-related risk appetite and tolerance thresholds across risk domains. These thresholds should be set by the designated AI governance authority (e.g., AI governance committee or equivalent body) in coordination with Enterprise Risk Management, and documented in the organization's AI policy or equivalent reference document so they can be cited consistently in decisions. Risk categorization decisions should reference these predefined tolerance levels."
+        },
+        {
+          "heading": "Implementation Guiding Questions",
+          "body": "Standard questions HDOs may ask to guide discussion during the initial categorization of risk for control 4.2.1.",
+          "steps": [
+            "How operationally or physically close is the AI output to the patient (e.g., back-office administration vs. clinical diagnosis support)?",
+            "To what extent is a human involved in reviewing, verifying, or overriding AI outputs before they affect care?",
+            "What is the potential severity of negative outcomes, such as morbidity or mortality, if the AI provides incorrect information?",
+            "Is the solution used for patients in sensitive groups, such as pediatrics, older adults (aged 65 and older), or populations underrepresented in training data?",
+            "Does the system rely on identified protected health information (PHI) or de-identified data with residual re-identification potential?",
+            "What type(s) of AI is the solution using (large language model, regression model)?",
+            "How likely is the AI output to directly impact patient care or patient care decisions?",
+            "How and where is the data stored for the purpose of the intended use case? How is the data stored or deleted after its intended use? Is the data subject to backups, replication, or other retention measures that should be accounted for in the risk categorization?",
+            "Does the AI solution touch PHI within the proposed workflow?",
+            "What is the level of difficulty in detecting unintended results, negative effects, or model drift?",
+            "To what extent does the organization fully control the AI and its outputs (e.g., does it rely on inputs from outside the organization or send outputs to outside actors)?",
+            "What is the technical load and integration burden of deploying this AI solution (e.g., interface dependencies, data pipeline changes, downstream system impacts, and ongoing maintenance overhead)?",
+            "How sensitive is the information being generated or inferred by the AI (e.g., predictions of risk for developing a chronic condition or other inferences that could carry downstream consequences for the patient)?",
+            "Important: How deeply is the AI embedded in the health IT environment, and could an error in this solution cascade or propagate to other systems and workflows?"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: AI Risk & Enterprise Risk Management (ERM) Integration",
+          "body": "AI risk categorization and assessment processes should integrate into the organization's broader Enterprise Risk Management (ERM) framework. High-risk AI solutions should be visible within existing risk registers and, where appropriate, escalated to executive or board-level oversight consistent with the organization's risk governance model. Boards are increasingly asking: 'What are our top AI risks?' and 'Where are they reflected in ERM?'. AI risk governance is converging with enterprise risk governance."
+        },
+        {
+          "title": "Note: Level of Risk Categorization and Assessment",
+          "body": "Risk categorization and assessment should be conducted at the level of the specific AI solution and its defined use case (e.g., ambient technology, AI-supported patient scheduling, AI-supported revenue cycle management), not at the level of the underlying foundation model. This ensures that the unique risks introduced by the specific use case context, data inputs, and workflow integration are fully evaluated."
+        },
+        {
+          "title": "Note: Emerging Risk Domains for Agentic AI",
+          "body": "As agentic AI capabilities expand, HDOs should begin tracking additional risk domains beyond those listed above. These may include: Autonomy (the level of independent decision-making authority granted to the agent); Irreversibility (the difficulty or impossibility of reversing actions an agent has taken); and Agent-to-Agent (risks arising from interactions or hand-offs between multiple AI agents). Within these domains, organizations should also consider risk modifiers such as level of agent decision-making authority, scope creep potential, and the presence/quality of defined stop conditions."
+        }
+      ],
+      "resources": [
+        {
+          "label": "CHAI Risk Categorization Tool (v2)",
+          "detail": "For health systems (any size) and teams responsible for pre-deployment risk review. Helps identify low, medium, or high-risk levels across several risk modifiers related to the risk domains (1) Life & Patient Safety and (2) Technology & Data, and is intended as a multi-stakeholder, consensus-defined tool to operationalize pre-deployment categorization of risk."
+        },
+        {
+          "label": "CHAI Risk Mapping: CHAI Risk Categorization Tool (v2) mapped to NIST AI RMF and EU AI Act",
+          "detail": "A detailed information mapping between the CHAI Risk Categorization Tool (v2), the NIST AI Risk Management Framework (RMF), and the European Union (EU) AI Act."
+        }
+      ]
+    },
+    {
+      "id": "4.2.2",
+      "title": "Document how Risk Categorization is evaluated, recorded, retained, and reviewed.",
+      "whatItMeans": "The goal of this control is to create a transparent, auditable trail for why specific AI solutions were assigned their respective risk levels. Standardizing how use cases are categorized drives consistency, and retaining the supporting evidence and rationale makes categorization decisions defensible and reviewable over time.",
+      "guidance": [
+        {
+          "heading": "Standardize, retain, and periodically review categorization decisions",
+          "body": "Standardizing the categorization of use cases is essential for consistency. All documentation regarding these decisions should be retained and reviewed periodically to account for changes in the AI's performance or its environment. HDOs should keep record of the specific evidence and rationale (e.g., vendor model card information, vendor intake questionnaires, or other supplemental AI solution documentation) to use as evidence for the team's risk categorization decision."
+        },
+        {
+          "heading": "Define vendor documentation requirements and a vendor AI Intake process",
+          "body": "For AI features/capabilities increasingly embedded by vendors directly into systems already in use, HDOs should define what documentation they require vendors to provide (e.g., model/solution cards, transparency reports, among several other potential requirements) to support ongoing risk categorization and auditability. CHAI recommends establishing a vendor AI Intake process as part of procurement. Additional detail and resources about the AI intake process is in the Subdomain 4.1: Responsible AI Lifecycle Management and Use Playbook."
+        },
+        {
+          "heading": "Implementation Guiding Questions",
+          "body": "Standard questions HDOs may ask to guide discussion for control 4.2.2.",
+          "steps": [
+            "Who is the designated official or governance body responsible for reviewing and signing off on the risk categorization, and what is the defined scope of their authority and accountability for this decision? Organizations should elevate this designation formally, specifying decision-making rights and reporting obligations.",
+            "Are the known limitations of the AI system, such as specific populations where the model is less accurate, documented during the categorization process? In addition, has the organization documented the methods and effort used to identify those limitations (e.g., vendor disclosures requested, internal testing performed, literature reviewed) so that gaps in knowledge are visible?",
+            "How often will the categorization be revisited to ensure it still reflects the current use case scope (e.g., review cadence)?"
+          ]
+        }
+      ],
+      "notes": [],
+      "resources": []
+    },
+    {
+      "id": "4.2.3",
+      "title": "Leverage a rigorous Risk Assessment to evaluate AI solutions that are categorized as higher risk (as defined by the organization).",
+      "whatItMeans": "Risk Assessment is a deeper-dive analysis for AI solutions identified as higher risk, focusing on hazards, harms, and the implementation of mitigation controls. Each organization may define High Risk differently based on its risk tolerance and other variables; the goal of this control is not to establish a single definition of High Risk, but to ensure that when high risk is determined, the organization applies the appropriate level of rigor and assessment.",
+      "guidance": [
+        {
+          "heading": "Analyze probability and magnitude of harm, then re-evaluate residual risk",
+          "body": "For higher risk use cases, a detailed analysis of the probability and magnitude of harm is recommended. This includes evaluating risk modifiers such as population sensitivity, disparity risk, data provenance verifiability (with models whose training data provenance is unknown or unverifiable carrying a higher default risk regardless of intended use), and the sufficiency of information about the solution's training data. Organizations should implement risk mitigation controls (i.e., specific actions taken to reduce identified hazards) and then re-evaluate the risk level to determine if the residual risk is acceptable."
+        },
+        {
+          "heading": "Evaluate applicable regulatory frameworks",
+          "body": "In addition to ISO 14971:2019, HDOs should evaluate whether the AI solution meets criteria for U.S. Food and Drug Administration (FDA)-regulated Software as a Medical Device (SaMD); implicates Conditions for Coverage (CfCs) and Conditions of Participation (CoPs) from CMS related to clinical decision-making or patient safety; or introduces privacy obligations under the Health Insurance Portability and Accountability Act (HIPAA). HDOs should familiarize themselves with applicable regulatory frameworks and integrate this analysis into the formal risk assessment."
+        },
+        {
+          "heading": "Trigger defined governance actions for higher-risk solutions",
+          "body": "Higher risk categorization should trigger defined governance actions, including: formal committee review, enhanced post-deployment monitoring, documented residual risk acceptance by the designated governance authority, and defined re-review triggers (e.g., after a system update, incident, or drift detection)."
+        },
+        {
+          "heading": "Define conditions under which a solution will not proceed to deployment",
+          "body": "HDOs should define explicit conditions under which an AI solution will not proceed to deployment. Decisions to halt deployment under these conditions should be made by the designated AI governance authority (e.g., AI governance committee), and organizations should define a documented appeal or reconsideration pathway (e.g., who may submit an appeal, what new evidence or mitigations would warrant re-review, and the body responsible for the final determination).",
+          "steps": [
+            "Unmitigated high-severity harm potential that cannot be reduced through available controls;",
+            "Vendor refusal to provide certain AI Intake/procurement documentation (e.g., model cards);",
+            "Residual risk exceeding predefined organizational tolerance thresholds;",
+            "A continuously adaptive or self-calibrating AI system for which the vendor cannot provide defined governance procedures specifying: (a) the criteria under which a calibration change constitutes a governance notification event, (b) the disclosure mechanism for such events, and/or (c) whether such changes trigger re-risk-categorization."
+          ]
+        },
+        {
+          "heading": "Implementation Guiding Questions",
+          "body": "Standard questions HDOs may ask to guide discussion for control 4.2.3.",
+          "steps": [
+            "Harm Identification: What specific clinical, operational, or legal harms could emerge from the use of this AI solution?",
+            "Data Sufficiency: Is the training and testing data representative of the specific patient populations the organization serves? Organizations should define quantitative subgroup performance disparity thresholds that trigger escalation or deployment pause when thresholds aren't met.",
+            "Security Resilience: How exposed is the model to security vulnerabilities, such as data poisoning or adversarial examples, based on its technical deployment?",
+            "Mitigation Strategy: If a high-risk of bias or error is identified, what specific controls (e.g., algorithmic adjustments, increased human oversight, or restricted use cases) are being put in place?",
+            "For vendor-provided or co-developed AI systems, have contractual risk allocation, indemnification provisions, and/or incident notification requirements been reviewed and found acceptable?",
+            "What plan is in place to temporarily or permanently remove the AI in the event that becomes necessary?"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: ISO 14971:2019 Risk Terminology",
+          "body": "Per ISO 14971:2019 (Medical devices — Application of risk management to medical devices), key definitions include: Harm (injury or damage to the health of people, or damage to property or the environment); Hazard (potential source of harm); Hazardous situation (circumstance in which people, property or the environment is/are exposed to one or more hazards); Severity (measure of the possible consequences of a hazard); Risk (combination of the probability of occurrence of harm and the severity of that harm); Risk Control (process in which decisions are made and measures implemented by which risks are reduced to, or maintained within, specified levels); and Residual Risk (risk remaining after risk control measures have been implemented). HDOs should familiarize themselves with these terms and discuss how to operationalize them within internal workflows."
+        }
+      ],
+      "resources": [
+        {
+          "label": "ISO 14971:2019: Medical devices — Application of risk management to medical devices",
+          "detail": "Establishes a systematic framework for identifying hazards associated with medical devices, estimating and evaluating the associated risks, controlling these risks, and monitoring the effectiveness of the controls throughout the entire device lifecycle."
+        },
+        {
+          "label": "Security Risk Assessment (SRA) Tool (v3.6)",
+          "detail": "Developed by the Office of the National Coordinator for Health Information Technology (ONC) with the HHS Office for Civil Rights (OCR); a downloadable tool whose target audience is medium- and small-sized providers."
+        },
+        {
+          "label": "NIST AI Risk Management Framework (AI RMF) & Playbook",
+          "detail": "A comprehensive framework for managing AI risks, including a structured playbook with actionable guidance across the AI lifecycle."
+        },
+        {
+          "label": "International Medical Device Regulators Forum (IMDRF) Software as a Medical Device (SaMD) Clinical Risk Categorization Framework",
+          "detail": "An international framework for categorizing the clinical risk of Software as a Medical Device."
+        },
+        {
+          "label": "Failure Modes and Effects Analysis (FMEA)",
+          "detail": "A structured methodology for identifying, prioritizing, and mitigating potential failure points in AI systems; widely used in healthcare quality and safety contexts and adaptable for AI risk assessment workflows."
+        }
+      ]
+    },
+    {
+      "id": "4.2.4",
+      "title": "Document how Risk Assessment is evaluated, recorded, retained, and reviewed.",
+      "whatItMeans": "This control ensures that the rigorous risk assessments and their associated mitigation strategies are formally documented and kept current throughout the AI lifecycle. Because risk management is a continuous, iterative process, documentation must be updated whenever the system undergoes significant changes such as retraining or a shift in use case setting.",
+      "guidance": [
+        {
+          "heading": "Document results, gaps, and mitigation effectiveness",
+          "body": "Risk management is a continuous, iterative process. Documentation should include the results of testing against predefined metrics, identified data gaps, and the effectiveness of implemented risk mitigation controls. This documentation should be updated whenever the system undergoes significant changes, such as retraining or a shift in use case setting."
+        },
+        {
+          "heading": "Residual Risk Acceptance Sign-Off",
+          "body": "Residual risk acceptance for higher risk AI systems should require documented sign-off by the designated governance authority, consistent with organizational risk governance policies. Acceptance decisions should be time-bound and subject to re-evaluation at defined intervals or when material changes occur."
+        },
+        {
+          "heading": "Risk and Mitigation Control Libraries",
+          "body": "Organizations may consult established control libraries to inform the development of AI-specific risk mitigation controls. Recommended references include the NIST AI Risk Management Framework (AI RMF), CHAI's Risk Categorization Tool, and/or third-party governance platforms that have developed their own risk and mitigation control libraries. This work is still in early stages, but risk mitigation libraries are increasingly useful as HDOs assemble a standard set of mitigation controls that can be applied to an AI solution once appropriate risk categorization and assessment have been completed."
+        },
+        {
+          "heading": "Measuring Effectiveness of Risk and Mitigation Controls",
+          "body": "Organizations should define how they will measure whether implemented risk and mitigation controls are achieving their intended effect. Approaches may include: tracking AI output override rates; monitoring incident reports and near-miss events; reviewing performance drift indicators; conducting periodic stakeholder feedback surveys; and comparing pre/post-mitigation performance metrics against predefined thresholds."
+        },
+        {
+          "heading": "Implementation Guiding Questions",
+          "body": "Standard questions HDOs may ask to guide discussion for control 4.2.4.",
+          "steps": [
+            "Version Control & Change Management: Is there a clear version history that documents when the risk assessment was conducted, what assumptions were made, and what system changes (e.g., retraining, new integrations, expanded user groups) triggered reassessment?",
+            "Testing Evidence: Are validation results, performance metrics, and known limitations formally linked to the identified hazards and corresponding mitigation controls?",
+            "Incident Response: Is there a documented plan for detecting and responding to output anomalies, drift, or security breaches?",
+            "Residual Risk Acceptance: Has the designated governance authority explicitly reviewed and formally accepted the documented residual risk after mitigation controls were applied?",
+            "Accountability & Escalation Authority: Who is the designated governance authority (and under what predefined conditions) to pause, restrict, or fully deactivate the system if performance degrades or emergent safety risks arise?",
+            "Review Cadence: Is there a defined timeline (e.g., quarterly, annually, post-incident) for formally re-reviewing the risk assessment to ensure it remains accurate in the current clinical and technical environment?",
+            "Risk and Mitigation Control Effectiveness: How will the organization measure whether implemented risk and mitigation controls are working as intended?"
+          ]
+        }
+      ],
+      "notes": [],
+      "resources": []
+    },
+    {
+      "id": "4.2.5",
+      "title": "Conduct and document an AI System Impact Assessment that includes evaluation of risks and benefits for AI solutions.",
+      "whatItMeans": "An AI System Impact Assessment evaluates the overall balance of risks and benefits for AI solutions, considering the impact on all relevant stakeholders. Where risk assessments focus on identifying and mitigating specific hazards, an impact assessment evaluates the broader, system-level consequences of deploying the solution, including how it impacts and aligns with organizational culture, values, patient needs, and financial incentives, and considers both intended and unintended consequences.",
+      "guidance": [
+        {
+          "heading": "Distinguishing the Three Assessment Types",
+          "body": "Risk Categorization is a high-level triage that assigns a Low/Medium/High risk category and applies to all AI solutions pre-deployment. Risk Assessment is a deep-dive hazard, harm, and mitigation assessment that applies to higher-risk AI solutions (threshold defined by the organization). The AI System Impact Assessment examines broader system-level consequences and risk and benefit across stakeholders, and also applies to higher-risk AI solutions (threshold defined by the organization). While risk assessments focus on identifying and mitigating specific hazards, an AI System Impact Assessment evaluates the broader, system-level consequences of deploying the AI solution, examining how it impacts and aligns with organization culture, value, patient needs, and financial incentives, and considering both intended and unintended consequences such as shifts in decision-making patterns, changes in patient-provider interactions, or downstream financial incentives."
+        },
+        {
+          "heading": "Define thresholds that trigger an impact assessment",
+          "body": "Not all AI solutions will require a formal impact assessment; however, organizations should define clear internal thresholds (e.g., risk level, scale of deployment, patient-facing functionality) that trigger one. Specifically, organizations should articulate when a full impact assessment is required (typically for higher-risk, patient-facing, or broadly deployed solutions) versus when a lighter-weight review is sufficient, and document the criteria that distinguish the two paths. The decision to conduct an impact assessment should align with the organization's risk tolerance and governance maturity. The AI System Impact Assessment is intended to align with, and may extend, existing Privacy Impact Assessment (PIA) and Data Protection Impact Assessment (DPIA) processes so that organizations can build on established workflows."
+        },
+        {
+          "heading": "Evaluate cumulative, portfolio-level AI risk",
+          "body": "HDOs should periodically evaluate cumulative AI risk across all deployed systems, particularly where multiple AI solutions influence the same workflow, patient population, or workforce staff (e.g., clinicians, nurses, or other employees who participate in multiple AI-supported workflows simultaneously). Portfolio-level risk should be reviewed at defined governance intervals (e.g., semi-annually or annually) and reported to the designated governance authority. While the risk-benefit analysis component of the Impact Assessment is presented within this playbook, organizations may also consider integrating this analysis with procurement decision-making processes; cross-referencing with the Subdomain 4.4: Third Party Management Playbook is encouraged to ensure alignment between risk-benefit and vendor selection decisions."
+        },
+        {
+          "heading": "Implementation Guiding Questions",
+          "body": "Standard questions HDOs may ask to guide discussion for control 4.2.5.",
+          "steps": [
+            "Risk-Benefit Profile: Does the clinical or operational benefit of the AI solution outweigh the potential risks identified in earlier assessments?",
+            "Stakeholder Impact: How does this AI affect different groups, including those who may not interact with it directly but are impacted by its outputs?",
+            "Bias and Disparity Considerations: Does the impact assessment specifically address how the system might exacerbate or reduce existing health disparities?",
+            "Accessibility: Is the AI's output presented in a way that is comprehensible and usable for the clinicians or patients receiving the information?",
+            "Does the deployment of this AI solution create or alter financial incentives that could influence clinical behavior, documentation practices, or care resource allocation?",
+            "Have potential sources of bias in the AI system been explicitly identified, documented, and addressed as part of the impact assessment (separate from, but complementary to, risk categorization and assessment)?"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: A Brief Operational Process for Portfolio-level Risk Review",
+          "body": "Steps HDOs may take when conducting a portfolio-level risk review: (1) Define Scope — which AI systems are included based on shared workflow or patient population touch points? (2) Develop a Core Assessment Question(s) — e.g., 'Does the combined operation of these systems create risks not present in any individual system, including interaction effects, compounding errors, or population-level automation bias?' (3) Establish a Recommended Cadence — e.g., at least annually as a standing governance committee agenda item. (4) Create a Decision Tool — e.g., a simple interaction matrix template showing AI systems on both axes with cells indicating workflow intersection type."
+        }
+      ],
+      "resources": [
+        {
+          "label": "ISO/IEC 42005:2025: Information technology — Artificial intelligence (AI) — AI system impact assessment",
+          "detail": "Supports transparency, accountability, and trust in AI by helping organizations identify, evaluate, and document potential impacts throughout the AI system lifecycle."
+        },
+        {
+          "label": "Microsoft Responsible AI Impact Assessment Template",
+          "detail": "The product of a multi-year effort at Microsoft to define a process for assessing the impact an AI system may have on people, organizations, and society."
+        },
+        {
+          "label": "CHAI Partner Ecosystem",
+          "detail": "Trusted partners delivering AI governance, testing, data management, and advisory services aligned with the CHAI AI Governance Framework."
+        }
+      ]
+    }
+  ],
+  "challenges": [],
+  "examples": [
+    {
+      "title": "Four phases of health AI risk management",
+      "body": "Risk management for health AI solutions can broadly be defined in four phases: (1) Risk Categorization — classify AI solutions as Low, Medium, or High risk during pre-deployment, which determines the level of rigor needed for later assessments and controls; (2) Risk Assessment — for AI solutions with at least High risk, conduct a detailed analysis based on the organization's risk tolerance; (3) Risk Mitigation — implement and document actions (risk mitigation controls) to reduce identified risks; and (4) Risk Monitoring — continuously monitor the AI solution's performance and safety over time."
+    },
+    {
+      "title": "Default Low Risk categorization for non-PHI administrative use cases",
+      "body": "HDOs may classify all administrative AI use cases that do not access patient data as 'Low Risk' by default. The criteria for this categorization, and supporting evidence from the AI solution, should be formally documented to ensure transparency and auditability."
+    },
+    {
+      "title": "Example #1: AI Governance at Tampa General Hospital (TGH) — Risk Review Process",
+      "body": "The AI Governance Committee at TGH evaluates all solutions containing AI capabilities through one of three review categories. (1) Full Product Review (discussion and vote) is triggered by criteria such as clinical management impact (the AI drives, suggests, or changes diagnosis/treatment/triage), automation/agentic behavior (any tool not relying on human-in-the-loop design), high severity if wrong (failure could plausibly cause patient harm, a major privacy/security incident, or major reputational/legal risk), use of sensitive data (PHI at scale, free-text notes, audio, images, or re-identifiable data), or novel/insufficient evidence. (2) Expedited Review (consent agenda) requires ALL of the following to be true: supportive decision support only (user remains decision-maker), low-to-moderate severity if wrong with clear mitigations (required user sign-off, audit logs, easy rollback), limited data exposure (minimal or no PHI), and prior evidence of safe use in similar settings. (3) Exempt Review (no vote needed) requires ALL of: no patient data (or truly de-identified with minimal re-ID risk), no impact on patient care/clinical decisions, and commodity functionality (e.g., generic meeting transcription not used for clinical documentation). The TGH Assessment team comprises SMEs from 6 evaluation domains: (1) Cybersecurity, (2) Utility & Validity, (3) Compliance, (4) Risk, (5) Ethics, and (6) Educational Impact. Full Product Review requires assessments from all 6 domains plus a discussion period and a committee vote at the monthly meeting; Expedited Review requires all 6 domain assessments but has no discussion period and is approved/denied via a consent agenda vote."
+    },
+    {
+      "title": "Risk & Impact Assessment Phases as Governance Decision Gates",
+      "body": "An illustrative example highlighting how an organization may establish a formal decision gate within its governance framework, including a defined decision required to advance, a named accountable owner, and documented evidence of completion."
+    }
+  ],
+  "keyTakeaways": [
+    "Risk management for health AI has four phases — Categorization, Assessment, Mitigation, and Monitoring — that scale rigor to the level of risk.",
+    "Categorize risk per specific AI solution and use case (not the underlying foundation model), classifying each as Low, Medium, or High across domains like Life & Patient Safety, Technology & Data, Financial, Legal, Operational, and Reputational.",
+    "Risk Categorization triages all solutions pre-deployment; a deeper Risk Assessment and a system-level Impact Assessment apply to higher-risk solutions using thresholds the organization defines.",
+    "Account for risk modifiers and how risk can stack, multiply, or attenuate from operational context and aggregate use of multiple AI systems in the same workflow or population.",
+    "Document everything — evidence, rationale, residual risk acceptance sign-off — and retain and review it on a defined cadence so categorization and assessment stay current.",
+    "Higher-risk solutions should trigger defined governance gates and explicit conditions under which a solution will not proceed to deployment, decided by the designated AI governance authority."
+  ],
+  "quiz": [
+    {
+      "q": "What is the primary purpose of the pre-deployment Risk Categorization assessment (Control 4.2.1)?",
+      "options": [
+        "To define a single, organization-wide definition of 'High Risk'",
+        "To perform a high-level triage that determines the appropriate level of oversight and rigor for subsequent assessments",
+        "To replace the need for any further risk assessment",
+        "To finalize vendor contracts and indemnification terms"
+      ],
+      "answer": 1,
+      "explanation": "Risk Categorization is a high-level triage step that assigns Low/Medium/High risk to prioritize resources and determine the rigor needed for later assessments and controls."
+    },
+    {
+      "q": "According to the playbook, at what level should risk categorization and assessment be conducted?",
+      "options": [
+        "At the level of the underlying foundation model",
+        "At the enterprise level only",
+        "At the level of the specific AI solution and its defined use case",
+        "At the level of the vendor's product portfolio"
+      ],
+      "answer": 2,
+      "explanation": "Categorization and assessment should be done for the specific AI solution and its defined use case, not the underlying foundation model, so that use-case-specific risks are fully evaluated."
+    },
+    {
+      "q": "Which two risk domains are identified as high-priority in the playbook?",
+      "options": [
+        "Financial and Reputational",
+        "Life & Patient Safety and Technology & Data",
+        "Legal and Operational",
+        "Autonomy and Irreversibility"
+      ],
+      "answer": 1,
+      "explanation": "High-priority risk domains include components contributing to Life & Patient Safety and Technology & Data; Financial, Legal, Operational, and Reputational are listed as additional domains to consider."
+    },
+    {
+      "q": "Per ISO 14971:2019 as cited in the playbook, what is 'residual risk'?",
+      "options": [
+        "The combination of probability and severity of harm",
+        "A potential source of harm",
+        "The risk remaining after risk control measures have been implemented",
+        "Injury or damage to the health of people"
+      ],
+      "answer": 2,
+      "explanation": "ISO 14971:2019 defines residual risk as the risk remaining after risk control measures have been implemented."
+    },
+    {
+      "q": "How does an AI System Impact Assessment differ from a Risk Assessment?",
+      "options": [
+        "It focuses narrowly on identifying and mitigating specific hazards",
+        "It is required for every AI solution regardless of risk level",
+        "It evaluates broader, system-level consequences and the balance of risks and benefits across stakeholders",
+        "It only assesses cybersecurity vulnerabilities"
+      ],
+      "answer": 2,
+      "explanation": "While risk assessments focus on specific hazards, an Impact Assessment evaluates broader system-level consequences and the risk-benefit balance across stakeholders, including organizational culture, values, patient needs, and financial incentives."
+    },
+    {
+      "q": "Which of the following is an explicit condition under which an AI solution should NOT proceed to deployment?",
+      "options": [
+        "The solution is categorized as Low Risk",
+        "Residual risk exceeding predefined organizational tolerance thresholds",
+        "The vendor provides a complete model card",
+        "A human is involved in reviewing AI outputs"
+      ],
+      "answer": 1,
+      "explanation": "Defined non-deployment conditions include residual risk exceeding predefined tolerance thresholds, unmitigated high-severity harm potential, vendor refusal to provide required documentation, and self-calibrating systems lacking defined governance procedures."
+    },
+    {
+      "q": "In the Tampa General Hospital example, when is a Full Product Review (discussion and vote) triggered?",
+      "options": [
+        "Only when the tool uses no patient data and has no clinical impact",
+        "When the AI drives, suggests, or changes diagnosis/treatment/triage, exhibits automation/agentic behavior, or has high severity if wrong",
+        "For all commodity functionality such as generic meeting transcription",
+        "Whenever a tool has prior evidence of safe use in similar health systems"
+      ],
+      "answer": 1,
+      "explanation": "TGH's Full Product Review is triggered by criteria such as clinical management impact, automation/agentic behavior, high severity if wrong, sensitive data use, or novel/insufficient evidence; the other options describe Exempt or Expedited paths."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "4.2-c1",
+      "text": "Conduct a pre-deployment Risk Categorization for each AI solution, classifying it as Low, Medium, or High risk across defined risk domains and accounting for contextual and cumulative (aggregate-use) factors.",
+      "control": "4.2.1"
+    },
+    {
+      "id": "4.2-c2",
+      "text": "Formally define and document AI-related risk appetite and tolerance thresholds across risk domains, set by the designated AI governance authority in coordination with Enterprise Risk Management.",
+      "control": "4.2.1"
+    },
+    {
+      "id": "4.2-c3",
+      "text": "Track emerging agentic-AI risk domains (Autonomy, Irreversibility, Agent-to-Agent) and associated modifiers such as decision-making authority, scope creep potential, and defined stop conditions.",
+      "control": "4.2.1"
+    },
+    {
+      "id": "4.2-c4",
+      "text": "Standardize and retain the evidence and rationale for each categorization decision (e.g., vendor model cards, intake questionnaires) and review it on a defined cadence.",
+      "control": "4.2.2"
+    },
+    {
+      "id": "4.2-c5",
+      "text": "Establish a vendor AI Intake process as part of procurement and define the documentation vendors must provide to support ongoing risk categorization and auditability.",
+      "control": "4.2.2"
+    },
+    {
+      "id": "4.2-c6",
+      "text": "For higher-risk solutions, conduct a rigorous Risk Assessment analyzing probability and magnitude of harm, evaluate risk modifiers, implement mitigation controls, and re-evaluate whether residual risk is acceptable.",
+      "control": "4.2.3"
+    },
+    {
+      "id": "4.2-c7",
+      "text": "Evaluate applicable regulatory frameworks (FDA SaMD, CMS CfCs/CoPs, HIPAA) and integrate the analysis into the formal risk assessment.",
+      "control": "4.2.3"
+    },
+    {
+      "id": "4.2-c8",
+      "text": "Define explicit conditions under which an AI solution will not proceed to deployment, with halt decisions made by the AI governance authority and a documented appeal/reconsideration pathway.",
+      "control": "4.2.3"
+    },
+    {
+      "id": "4.2-c9",
+      "text": "Document risk assessment results, data gaps, and mitigation effectiveness, and update the documentation whenever the system undergoes significant changes such as retraining or a use-case shift.",
+      "control": "4.2.4"
+    },
+    {
+      "id": "4.2-c10",
+      "text": "Require documented, time-bound residual risk acceptance sign-off by the designated governance authority for higher-risk AI systems.",
+      "control": "4.2.4"
+    },
+    {
+      "id": "4.2-c11",
+      "text": "Define how the organization will measure whether risk and mitigation controls are working (e.g., override rates, incident/near-miss reports, drift indicators, stakeholder surveys, pre/post-mitigation metrics).",
+      "control": "4.2.4"
+    },
+    {
+      "id": "4.2-c12",
+      "text": "Define internal thresholds (risk level, scale of deployment, patient-facing functionality) that distinguish when a full AI System Impact Assessment is required versus a lighter-weight review.",
+      "control": "4.2.5"
+    },
+    {
+      "id": "4.2-c13",
+      "text": "Conduct and document an AI System Impact Assessment evaluating risks and benefits across stakeholders, including bias/disparity, accessibility, and financial-incentive effects, aligned with existing PIA/DPIA processes.",
+      "control": "4.2.5"
+    },
+    {
+      "id": "4.2-c14",
+      "text": "Periodically review cumulative, portfolio-level AI risk across deployed systems at defined intervals and report it to the designated governance authority.",
+      "control": "4.2.5"
+    }
+  ]
+}

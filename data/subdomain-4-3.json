@@ -1,0 +1,418 @@
+{
+  "id": "subdomain-4-3",
+  "code": "4.3",
+  "type": "subdomain",
+  "title": "Responsible Data Management and Use",
+  "fullTitle": "Subdomain 4.3: Responsible Data Management and Use",
+  "tagline": "Guiding responsible AI adoption",
+  "summary": "Data is the foundation of every AI system, and its quality, governance, and ethical sourcing directly determine whether healthcare AI can be trusted. This playbook builds on existing obligations under HIPAA, the 21st Century Cures Act, and state privacy laws to introduce AI-specific recommendations for documenting, contracting for, de-identifying, evaluating, and preparing data used in AI systems.",
+  "atAGlance": [
+    "Data is the foundation of every AI system; its quality, governance, and ethical sourcing determine whether healthcare AI can be trusted",
+    "Healthcare organizations already manage data under rigorous frameworks including HIPAA, 21st Century Cures, and state privacy laws",
+    "This playbook builds on existing obligations while introducing AI-specific recommendations for responsible data management",
+    "HDOs likely already have data management processes in place; the guidance helps update and modify them based on AI-specific considerations"
+  ],
+  "overview": "Responsible Data Management and Use addresses the controls and processes required to ensure responsible data management for AI systems in healthcare. It builds on existing regulatory obligations (HIPAA, 21st Century Cures, state privacy laws) while introducing AI-specific recommendations. Before implementing the controls, organizations need to identify what types of data their AI systems use and what legal agreements apply, since the data type determines the governing framework, required contract provisions, and safeguards. The three primary data classifications relevant to AI in HDOs are Protected Health Information (PHI), requiring a Business Associate Agreement or HIPAA exception; Limited Data Sets (LDS), requiring a Data Use Agreement or HIPAA exception; and De-identified Data (DID), where a DUA or other contractual controls are not required by HIPAA but strongly recommended for AI contexts. CHAI recommends a risk-based approach that weighs both the risk of the AI solution and the sensitivity of the data sources, and that aligns data management procedures with responsible lifecycle management SOPs and AI policies so that policy implementation and enforcement are enabled.",
+  "estimatedMinutes": 31,
+  "controls": [
+    {
+      "id": "4.3.1",
+      "title": "Establish and maintain a structured data acquisition register for data used in AI systems.",
+      "whatItMeans": "Before an organization can govern how data is used in AI, it must know what data it has, where it came from, and what it is being used for. Healthcare data is often fragmented across EHRs, claims systems, lab platforms, imaging archives, and third-party vendor environments. Without a data acquisition register, organizations cannot identify privacy risks, check alignment with policies, fulfill audit obligations, respond to patient data requests, or assess whether training data is representative of the populations being served. The register is the foundation of every other data management control in this playbook: it enables de-identification validation (Control 3), DUA compliance tracking (Control 2), and bias assessment (Control 4) by providing a single source of truth about what data exists and how it flows through AI systems. Data used in AI systems refers to data used in developing or co-developing solutions, data used to tune solutions, retrospective data used for testing or validation, and data used for inference.",
+      "guidance": [
+        {
+          "heading": "Types of Metadata",
+          "body": "Different categories of metadata may be important to capture in a data register. The maturity of the organization and its documentation methods, the risk of the AI system, and the sensitivity of the data should determine the breadth and depth of information captured. Descriptive metadata covers the type of data and where it comes from (dataset name, description and purpose; data source such as EHR, claims database, or wearable device; date and method of acquisition; geographic or institutional scope; data sensitivity classification such as PHI, de-identified, synthetic, or publicly available; and linked AI systems or models). Structural metadata covers how data is organized (file format, schema and field definitions; variable types, units, and coding standards such as ICD-10, SNOMED, LOINC; number of records and time period covered). Administrative metadata covers ownership, access, and lifecycle (data owner and steward; access controls and authorized users; legal basis for use such as BAA, DUA, IRB approval, or patient consent; retention period and disposition plan; version history). Provenance and lineage metadata covers the history of transformations (where data originated and how it moved, what transformations or de-identification were applied, which models used it, links to derived outputs). Quality metadata covers known characteristics and limitations (gaps and missingness rates, population represented and representativeness limitations, validation status, and cautioned uses)."
+        },
+        {
+          "heading": "Minimum Recommended Fields",
+          "body": "Documenting all metadata fields can be challenging. For AI governance, the most critical starting point is usually elements of provenance (where data came from, how it was collected), structural basics (what it contains, time period, population), and administrative fields (legal basis, who owns it, what AI systems use it). The rest can be built out as maturity grows.",
+          "steps": [
+            "Data source name and type (e.g., EHR, claims, lab, imaging, external registry, wearable device)",
+            "Date of acquisition and method (e.g., EHR extract, vendor API, manual upload)",
+            "Data owner (the organizational unit or individual responsible for the source system)",
+            "Data steward (the individual(s) accountable for governance of this dataset)",
+            "Legal basis for use (e.g., Business Associate Agreement, Data Use Agreement, de-identification, patient consent)",
+            "Sensitivity classification (PHI, de-identified, synthetic, publicly available), noting heightened-protection categories such as behavioral health, substance use disorder, reproductive health, HIV/AIDS-related data, or data about minors",
+            "Linked AI systems or models using this dataset",
+            "Retention period and disposition plan (when data will be destroyed or archived)"
+          ]
+        },
+        {
+          "heading": "Implementation Steps",
+          "body": "Build the register incrementally using a risk-based approach to reduce burden and enable scalable processes over time.",
+          "steps": [
+            "Inventory existing AI-related data, beginning with higher-risk tools or tools that touch sensitive data sources, including vendor-deployed tools where data is transmitted to the vendor.",
+            "Select a register format appropriate to your size and capacity: a structured spreadsheet for smaller or less mature organizations; dedicated data catalog tools for larger or more mature ones.",
+            "Assign data stewards, with a named individual responsible for keeping each record accurate (may be an existing IT lead, data analyst, or compliance officer).",
+            "Integrate with the AI Inventory Registry maintained under Domain 3, so each AI solution (or at minimum each higher-risk tool) references the datasets it touches.",
+            "Establish a review cadence and triggers for updates (new AI tools procured, vendors change data practices, new data sources accessed), aligning frequency to risk level.",
+            "Establish a retention period for the data register after the AI solution itself is decommissioned."
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: Why Metadata Matters for AI Governance",
+          "body": "Metadata is information about a dataset's origin, scope, structure, and limitations that makes data interpretable and auditable over time. For AI governance, it enables organizations to assess whether training or inference data is representative, trace the source of errors or unexpected model behavior, access appropriate data sources as inputs, and satisfy audit requests. Unlike traditional data management where risk is contained to the data itself, AI systems can encode patient information into model weights, infer identities from de-identified data through statistical linkage, and generate derivative artifacts that persist long after the original data is returned or destroyed. Registers ideally document data across training, fine-tuning, testing, and operational use, but most organizations only reliably capture the first two, since training/validation data is a discrete extract while inference data (the continuous daily flow through deployed models) is the least documented and carries the biggest governance gaps. Most feasible now: inventorying vendor-facing data flows and confirming BAAs/DUAs cover AI training restrictions. Most challenging: documenting operational inference data, monitoring vendor-side fine-tuning and model updates, and governing unstructured or multimodal data. For systems whose data scope shifts at runtime, comprehensive access logging (Control 5, Section 8) complements the register: the register documents what the system is authorized to access; logs record what it actually accessed."
+        },
+        {
+          "title": "Note: Data Registers for AI Systems with Ongoing or Real-Time Data Flows",
+          "body": "Traditional registers are designed around discrete, development-time datasets, but many AI systems acquire and process data continuously after deployment. Organizations deploying such systems should expand their register practice to capture: real-time inference inputs (which sources and fields are accessed, the legal basis, and what happens when fields are missing or anomalous); continuously learning or periodically retrained models (the mechanism by which new data enters, the cadence and criteria for updates, and who approves them); retrieval corpora for RAG-based systems (what sources are included, inclusion criteria, and update cadence, since a stale corpus introduces the same risks as a poorly prepared training dataset); data categories permitted in prompts or context windows (permitted and prohibited categories, plus the legal basis for including PHI); persistent memory stores (their own register entry with access controls, retention period, and confirmed BAA coverage); and authorized runtime data sources for agentic systems (which systems, databases, and external APIs the agent may access, reviewed whenever capabilities or integrations change)."
+        },
+        {
+          "title": "Note: Imaging Data",
+          "body": "Imaging files contain extensive embedded metadata beyond the 18 HIPAA Safe Harbor identifiers, including equipment serial numbers, operator IDs, acquisition parameters, and institution names. Standard Safe Harbor de-identification focused on structured data fields misses many of these. Full DICOM tag scrubbing requires specialized tools rather than general-purpose de-identification approaches (an example tool from Stanford is referenced)."
+        },
+        {
+          "title": "Note: Feedback Loops",
+          "body": "In some cases, such as an AI system that continuously learns, outputs from the AI system (e.g., predictions, coded claims, clinical notes) may be used as inputs for model retraining, calibration, or performance scoring. If feedback loops exist, organizations may want to additionally document the secondary data flow, its legal basis, and whether the feedback loop generates new types of data."
+        }
+      ],
+      "resources": [
+        { "label": "TEFCA", "detail": "Trusted Exchange Framework and Common Agreement" },
+        { "label": "Microsoft Purview", "detail": "Example data cataloging tool (not an endorsement)" },
+        { "label": "Collibra Data Catalog", "detail": "Example data cataloging tool (not an endorsement)" },
+        { "label": "Alation Data Catalog", "detail": "Example data cataloging tool (not an endorsement)" },
+        { "label": "Databricks Unity Catalog", "detail": "Example data cataloging tool (not an endorsement)" },
+        { "label": "Acryl DataHub", "detail": "Example data cataloging tool (not an endorsement)" },
+        { "label": "FAIR Data Principles", "detail": "Standards for making data findable, accessible, interoperable, and reusable" }
+      ]
+    },
+    {
+      "id": "4.3.2",
+      "title": "Establish comprehensive agreements defining terms for permissible/non-permissible uses, re-identification and redistribution preferences, requirements for vendor security compliance, audit rights, and data return/destruction terms.",
+      "whatItMeans": "In healthcare AI, virtually every tool deployment involves some form of data sharing. Even solutions that appear to operate only within the organization's environment may transmit data to vendor cloud platforms, model APIs, or third-party analytics services. Data Use Agreements (and Business Associate Agreement addenda) are the legal mechanism for governing these flows, defining what vendors can and cannot do with healthcare data. Because it is rare for HDOs to successfully negotiate shared liability for data misuse, getting the DUA right at the outset is critical.",
+      "guidance": [
+        {
+          "heading": "Key DUA Provisions for AI",
+          "body": "Subdomain 4.4 (Third Party Management) covers the full set of roles, responsibilities, and accountability structures; the data-specific components below should be addressed in AI-specific DUAs and/or BAA addenda using a risk-based approach.",
+          "steps": [
+            "Permissible use definition: explicitly list what the vendor may do with the data; general language such as 'for services purposes' is insufficient and may permit unauthorized model training.",
+            "AI training restriction: if the vendor may not train or fine-tune models on your data, state this explicitly; if training is permitted, define its scope and resulting IP rights.",
+            "Re-identification prohibition: contractually forbid attempts to re-identify de-identified data or to link datasets in ways enabling re-identification.",
+            "Data minimization: require use of only the minimum data necessary and prohibit retention beyond what is required.",
+            "Security requirements: specify minimum standards including encryption at rest and in transit, role-based access controls, and regular independent security assessments (e.g., SOC 2 Type II, HITRUST).",
+            "Audit rights: reserve the right to audit vendor compliance, including access logs, security practices, and data handling procedures.",
+            "Penalties for non-compliance: define remedies for breach, including termination and financial damages.",
+            "Data return and destruction: require return or certified destruction of all raw datasets, cessation of further training, and deletion of any models fine-tuned on your data upon contract termination.",
+            "Subcontractor disclosure: require disclosure of subcontractors or downstream processors with data access and extend DUA obligations to them.",
+            "Incident Response Plan: develop and maintain a plan to address data breaches and security incidents promptly."
+          ]
+        },
+        {
+          "heading": "BAA Key Provisions for AI Using PHI",
+          "body": "A BAA is required whenever a vendor creates, receives, maintains, or transmits PHI on behalf of a covered entity. Essential provisions for AI tools include: permitted uses and disclosures limited to defined functions (e.g., data hosting, analytics) with AI-specific uses explicitly listed; administrative, physical, and technical safeguards consistent with the HIPAA Security Rule; timely breach notification (typically within 10-15 days); flow-down of all BAA obligations to subcontractors who access PHI; return or destruction of PHI upon termination, including AI model weights or embeddings trained on PHI; and indemnification and liability caps, which are heavily negotiated but should not be waived entirely."
+        },
+        {
+          "heading": "DUA Key Provisions for Limited Data Sets",
+          "body": "A DUA is required under HIPAA before sharing a Limited Data Set and must specify: permitted uses and disclosures only for research, public health, or health care operations with AI-specific use cases explicitly identified; recipient obligations (no re-identification or contact of individuals, use only for specified purposes, safeguards against unauthorized use); reporting obligations to notify the covered entity of any misuse or unauthorized disclosure; and data flow control binding subcontractors or third parties (including AI subprocessors) to equivalent DUA terms."
+        },
+        {
+          "heading": "De-identified Data Contractual Controls",
+          "body": "HIPAA does not require a BAA or DUA for de-identified data, but AI contexts introduce risks that make contractual controls essential. Include use and re-identification prohibitions even when HIPAA does not require them; define ownership and derivative rights (who owns new datasets, trained models, or insights); require non-re-identification warranties and reserve monitoring and audit rights; prioritize data minimization to reduce re-identification through linkage or statistical inference; and ensure contracts reflect applicable state privacy regimes such as California (CCPA/CPRA), Washington (My Health My Data Act / MHMDA), and Colorado (CPA), several of which impose obligations beyond HIPAA."
+        },
+        {
+          "heading": "Implementation Steps",
+          "body": "Move from auditing existing contracts to standardized, trackable provisions.",
+          "steps": [
+            "Audit existing vendor contracts against the provisions above; identify gaps and prioritize remediation by risk level and data volume.",
+            "Develop a standard AI DUA and/or BAA addendum that can be appended to existing agreements rather than renegotiating all contracts.",
+            "Establish or modify a vendor security assessment process with a standardized questionnaire reviewed by IT security and legal.",
+            "Create a contract review checklist of AI-specific provisions for procurement and legal to verify before signing.",
+            "Track DUA/BAA compliance in the data acquisition register (status, expiration date, last audit date)."
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: Contracting Challenges",
+          "body": "Vendor contract enforcement is one of the most significant challenges in healthcare AI data governance. Vendors often resist strict data use terms, including audit clauses and penalties for non-compliance, making negotiations challenging, even more so for smaller health centers or less-resourced HDOs. It is rare for HDOs to successfully negotiate shared liability for data misuse, which makes getting the DUA right at the outset critical."
+        },
+        {
+          "title": "Note: Data Sharing is a Decision, Not a Default",
+          "body": "Before negotiating a DUA, confirm that sharing data with a vendor is the right approach for the specific use case. Some AI tools can operate with de-identified or synthetic data, or without patient-level data at all; others may need only a subset of the data elements initially requested. Asking 'what is the minimum data this vendor actually needs for the contracted service?' before legal review often yields a narrower scope, lower compliance risk, and stronger negotiating leverage. The DUA should codify this decision, not be the first place it is made. A practical first step is to require vendors requesting patient data to document, in writing, the specific data elements needed and why each is required."
+        },
+        {
+          "title": "Note: Considerations on Derivative Rights",
+          "body": "AI training restrictions govern whether a vendor may use your data to build or improve models; a related but distinct question is what rights your organization retains in models, features, or analytical outputs derived from your data (derivative rights or data-derived IP). There is no standard approach, ranging from no rights in vendor-developed models, to audit rights, to licensing or revenue-sharing when the vendor's product is materially improved using your data. For most organizations the practical priority is ensuring the vendor cannot use the data in ways that harm patients or the organization. IP co-ownership or revenue-sharing may be worth pursuing for organizations with unique data assets and legal capacity, but with realistic expectations about leverage, particularly for smaller HDOs or CHCs. Useful questions include how derivatives are defined, whether models themselves count, whether vendors can retain embeddings/feature vectors/synthetic data, whether product improvement relies materially on your data, and what happens to derivatives if the contract terminates."
+        }
+      ],
+      "resources": [
+        { "label": "Data Use Agreement Discussion Worksheet", "detail": "Reference resource (does not constitute legal advice)" },
+        { "label": "HHS Model Business Associates Agreement", "detail": "Reference resource (does not constitute legal advice)" }
+      ]
+    },
+    {
+      "id": "4.3.3",
+      "title": "Establish written HIPAA-compliant de-identification policies; evaluate PHI datasets to select the appropriate method; validate de-identification before AI training use; maintain oversight of linked datasets.",
+      "whatItMeans": "De-identification is one of the most technically demanding requirements in healthcare AI. HIPAA establishes two methods, but AI-specific challenges go well beyond standard research de-identification: AI models trained on patient data can learn to re-identify individuals from seemingly non-identifiable patterns, language and embedding models are particularly sensitive, and linking multiple sources of de-identified data elevates re-identification risk. A de-identification failure in an AI context could mean patient data is exposed through model outputs, incorporated into vendor training pipelines without consent, or made accessible through model inversion attacks. Strong de-identification controls combined with Data Use Agreements (Control 2) are crucial for maintaining the privacy of health data. HIPAA's de-identification requirements are triggered by use and disclosure, not by the sensitivity of the data itself: if the recipient or use falls within the covered entity's existing authorization framework (treatment, payment, operations, or a BAA), de-identification is generally not required though it may still be advisable; if not, de-identification or explicit patient authorization is the necessary condition for the activity to be permissible.",
+      "guidance": [
+        {
+          "heading": "HIPAA De-identification Methods",
+          "body": "HIPAA provides two accepted pathways. Safe Harbor requires removing all 18 HIPAA-specified identifiers, including names; geographic subdivisions smaller than state; dates more specific than year (and ages for individuals over 89); telephone and fax numbers; email addresses; Social Security numbers; medical record and health plan beneficiary numbers; account and certificate/license numbers; vehicle and device identifiers; URLs; IP addresses; biometric identifiers; full-face photographs; and any other unique identifying number, code, or characteristic (45 C.F.R. 164.514(b)). Safe Harbor is operationally simpler but may be insufficient for AI training data, particularly unstructured clinical notes where combinations of clinical details can re-identify individuals. Expert Determination has a qualified statistician or scientific expert analyze the dataset and apply statistical or scientific principles to determine the risk of identifying an individual is very small, documenting the methods and results (45 C.F.R. 164.514(c)). It is more rigorous and better suited to AI training data, but is more costly and requires qualified expertise; smaller organizations may access it through regional or state HIEs or contracted privacy consultants."
+        },
+        {
+          "heading": "AI-Specific De-identification Considerations",
+          "body": "Text embeddings produced from clinical notes can encode patient-identifiable information undetectable through standard review; any text embeddings or LLM fine-tuning inputs derived from patient data should be treated as patient-level data. Synthetic data generation (statistically representative but entirely artificial records) is an increasingly viable alternative that reduces re-identification risk while preserving statistical properties. Linkage risk increases substantially when de-identified datasets are combined: two datasets that individually meet standards may become re-identifiable together, so each linkage event should trigger a fresh risk assessment. State privacy laws (e.g., California CMIA, Washington My Health My Data Act) may go beyond HIPAA and should be accounted for across all states where the organization operates or patients reside. Unstructured data and medical imaging often need specialized NLP-based de-identification; DICOM headers contain identifiers beyond the 18 Safe Harbor fields (institution name, acquisition date, equipment identifiers, operator names) that must be stripped, and pixel-level data such as full-face photographs or some dermatology, ophthalmology, or plastic surgery images may directly re-identify patients. Data involving vulnerable and sensitive populations (behavioral health, substance use disorder, HIV/AIDS, reproductive health, minors, or small groups) may carry elevated re-identification risk even after standard de-identification, warranting more conservative approaches, stricter access controls, and explicit contractual restrictions."
+        },
+        {
+          "heading": "Implementation Steps",
+          "body": "Move from policy to dataset-level assessment, validation, and ongoing linkage management.",
+          "steps": [
+            "Establish a written de-identification policy documenting which method (Safe Harbor, Expert Determination, or synthetic data) is used for which scenarios and who may approve de-identification for AI training use.",
+            "Create a dataset assessment process: for each new AI use case involving patient data, evaluate the dataset and intended use to select the appropriate method and document the assessment.",
+            "Validate de-identification before use with automated tools plus privacy officer or qualified expert review, documenting results and linking them to the data acquisition register (Control 1).",
+            "Track and manage linkage risk: when datasets are combined or linked, conduct a formal re-assessment and update HIPAA risk documentation.",
+            "Address unstructured data separately with specific procedures for clinical notes, imaging reports, and other free text using NLP-based tools and additional validation."
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: AI-Specific Re-identification Risks, Considerations, and Solutions",
+          "body": "Non-negligible re-identification risks persist even after removing all 18 Safe Harbor identifiers, and are more likely with powerful deep learning and language models; statistical de-identification through Expert Determination is costly and resource intensive. Safe Harbor may not be enough, irrespective of dataset size, for: rare conditions or procedures (an unusual diagnosis combined with age range, state, and year of service can be uniquely identifiable); small geographic areas (HHS requires suppressing zip codes for populations under 20,000, and even state-level geography with a rare condition can be identifying); and high-dimensional data (the 'mosaic effect,' where no single variable is identifying but combinations across a large dataset are, especially with high- and multi-dimensional GenAI data). Generative AI risks include training data memorization (LLMs reproducing verbatim PHI), quasi-identifier synthesis (combining enough details to identify a real patient without reproducing any single record), and synthetic data risk (AI-generated data retaining statistical properties making re-identification feasible for rare conditions). Agentic AI risks include cross-context aggregation (agents assembling re-identifying profiles across EHR, billing, scheduling, and labs), persistent memory stores (ungoverned repositories outside HIPAA-scoped systems), and tool-call exfiltration (patient context passed to external APIs reconstructing identifiable profiles). Because Safe Harbor and Expert Determination were designed for structured data, not LLMs, RAG retrieval, or agentic reasoning, helpful methods include k-anonymity (each record indistinguishable from at least k-1 others; k=5 a common minimum, k=10+ preferred for sensitive conditions), cell suppression (suppressing or perturbing subgroups where fewer than 10-15 individuals share attributes), and differential privacy (a mathematically formal guarantee limiting any individual record's influence on model outputs, emerging as the appropriate standard for large-scale AI training and used by Apple, Google, and the U.S. Census Bureau)."
+        }
+      ],
+      "resources": [
+        { "label": "HHS Guidance Regarding Methods for De-identification of PHI in Accordance with the HIPAA Privacy Rule", "detail": "Key tool and resource for de-identification methods" },
+        { "label": "Re-identification Risks in HIPAA Safe Harbor Data", "detail": "Study of data from one environmental health study" }
+      ]
+    },
+    {
+      "id": "4.3.4",
+      "title": "Establish a process and owner for recurring AI data quality and bias evaluation to help identify quality gaps and known sources of bias.",
+      "whatItMeans": "Data quality and bias are two sides of the same patient safety concern: poor data quality produces unreliable AI models, while biased training data produces models that perform well for some and poorly for others. Subgroups extend beyond demographics to disability status, insurance status, preferred language, and use-case-dependent factors such as hospital location, device company, outpatient vs. inpatient, or pediatric vs. adult care. It is rare for healthcare datasets to be truly unbiased, and not all bias leads to harm: every dataset reflects choices about what to measure, who to include, when to collect, and how to label (EHR data reflects who sought and had access to care, what clinicians documented, and what billing codes are incentivized). The goal is not bias-free data but ensuring organizations know what data they have and for whom, so biases are identified, disclosed, and managed and their effects on model outputs are understood and minimized over time. For safety-net organizations this carries particular weight, as they disproportionately serve populations underrepresented in AI training datasets developed at larger institutions, so deploying AI built on non-representative data without evaluation risks worsening health disparities.",
+      "guidance": [
+        {
+          "heading": "Sources of Bias in Healthcare AI Data",
+          "body": "Understanding where bias originates is the first step to managing it. The most commonly encountered types are: Representation Bias (training data over-represents certain populations such as insured, English-speaking, or urban patients and underrepresents others, so models may perform well on average but poorly for marginalized groups); Label Bias (using proxies when ground truth is costly or subjective, e.g., predicting 'health need' from health care cost inherits historical inequities in care access, per Obermeyer et al., 2019); Temporal Bias (models trained on historical data may reinforce outdated care patterns and fail to account for changes in guidelines, prevalence, or demographics); Survivorship & Selection Bias (patients with complete longitudinal records are not representative; the sickest, those who disengage, or those with coverage gaps are underrepresented, causing models to underestimate risk for high-need populations); and Measurement Bias (proxies for non-medical drivers of health such as zip code for socioeconomic status or insurance type for income introduce systematic error that compounds across iterations)."
+        },
+        {
+          "heading": "Dimensions of Data Quality for AI",
+          "body": "Five dimensions matter for AI. Completeness: are all required fields populated or is missing data handled appropriately? Some missingness is systematic and can introduce bias and reduce reliability. Accuracy: is the data correctly recorded? Errors in diagnoses, medication orders, lab values, or demographics directly affect performance. Consistency: is data recorded consistently across facilities, providers, time periods, and EHR systems? Inconsistency is common in multi-site organizations. Timeliness: is the data current enough for the use case? Models trained on pre-pandemic data may not generalize to post-pandemic patterns. Representativeness: does the training data reflect the actual patient population the model will serve? Datasets drawn predominantly from commercially insured populations may not generalize to Medicaid, dual-eligible, or uninsured patients, since payer type correlates with care access patterns, documentation practices, and social risk factor capture; this is particularly relevant for safety-net organizations and FQHCs deploying tools trained primarily on commercially insured populations."
+        },
+        {
+          "heading": "Implementation Steps",
+          "body": "Treat bias assessment as recurring rather than a one-time gate, proportionate to risk.",
+          "steps": [
+            "Define data quality standards (thresholds for completeness, accuracy, and consistency) before model development or procurement, and include them in vendor procurement requirements.",
+            "Conduct a representativeness assessment comparing the dataset's demographic distribution to the population the model will serve; document gaps without assuming a mismatch disqualifies a tool.",
+            "Identify and document sources of bias for each dataset or tool (representation, label, temporal, selection, measurement) and how they may affect outputs.",
+            "Evaluate and monitor AI tool performance across relevant subgroups, not relying solely on aggregate metrics, recognizing data biases do not necessarily mean output differences.",
+            "Establish a recurring bias monitoring schedule with assessments at data ingestion, during training/validation, at deployment, and at post-deployment intervals, proportionate to tool risk and data sensitivity."
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: Start Somewhere",
+          "body": "If you are overwhelmed about where to start, the answer is somewhere; there is a lot we do not know about how to evaluate data and models for bias. Understanding your data helps make more informed choices about which solutions are right for your organization and what steps are needed to make them right. This should not be a barrier to adoption but a facilitator. Consider which subgroups are particularly important for your population and use case and start there. For example, a community health center serving primarily non-English speakers may want to look at how its Ambient AI solution performs by language subgroups and capture metadata associated with data language."
+        }
+      ],
+      "resources": [
+        { "label": "IBM AIF360", "detail": "Open-source fairness toolkit to reduce assessment costs" },
+        { "label": "Fairlearn", "detail": "Open-source tool for assessing and improving fairness" },
+        { "label": "Aequitas", "detail": "Open-source bias and fairness audit tool" }
+      ]
+    },
+    {
+      "id": "4.3.5",
+      "title": "Establish a standard operating procedure (SOP) for AI data preparation including rules for data cleaning, encoding practices, normalization/standardization methods, and partitioning procedures.",
+      "whatItMeans": "How data is prepared for AI training has a profound effect on model reliability, reproducibility, and governance. In many organizations data preparation is ad hoc: different data scientists make different choices about handling missing values, encoding categorical variables, or splitting training and test data, and these choices are rarely documented, making it impossible to reproduce results, audit decisions, or hand models off between teams. For traditional ML, SOPs cover data cleaning rules, encoding practices, normalization/standardization methods, and train/validate/test partitioning with appropriate patient-level and temporal separation. For generative and agentic AI, SOPs cover prompt and context management, retrieval corpus preparation, fine-tuning data curation where applicable, and governance of data sources accessible to agentic systems. Not all organizations will use data to develop or train models, but all must still have preparation SOPs for data input into the model for use, used to fine-tune the model, or shared with third-party vendors.",
+      "guidance": [
+        {
+          "heading": "Data Cleaning, Encoding, Normalization, and Partitioning (Traditional ML)",
+          "body": "Data cleaning should ensure data integrity while maintaining alignment with the intended model deployment data environment; traditional methods of handling missing data or outliers do not always work against live production data and can impact performance, and rules should document how to reconcile conflicting values across EHR modules, facilities, or encounter types. Encoding practices should define when to use one-hot vs. label encoding vs. learned embeddings for categorical variables; document code mapping, aggregation, and normalization rules for clinical codes (ICD, CPT, SNOMED, RxNorm); and define how dates, times, and intervals are encoded, including handling of dates for patients over age 89 (a HIPAA Safe Harbor requirement). For normalization and standardization, document which continuous variables are transformed and by what method (min-max scaling, z-score standardization, log transformation), with the critical rule that normalization parameters must be calculated only on training data and applied to validation and test data; calculating on the full dataset before splitting constitutes data leakage. For partitioning, random splits are generally insufficient for healthcare data: use temporal separation (test set from a later period than training), patient-level separation (the same patient must not appear in both training and test sets, a common error that inflates metrics), and site-level separation (hold out one or more sites for external validation), documenting split ratios (e.g., 70/15/15) and the rationale."
+        },
+        {
+          "heading": "Prompt and Context Window Management (GenAI/Agentic)",
+          "body": "What data is included in prompts or context windows should be treated as a data preparation decision; for many LLM deployments the prompt is the only 'data' the model receives, making its construction the functional equivalent of a training data pipeline. SOP considerations: define what categories of clinical data may be included in prompts or context, including whether PHI is permitted and under what conditions; establish prompt templates for common clinical use cases, treated as versioned, governed artifacts rather than ad hoc text; document rules for truncation and summarization when records exceed context window limits, since truncation affects what information the model acts on; and specify logging requirements for prompt content, particularly prompts that include PHI, to support audit and incident investigation."
+        },
+        {
+          "heading": "Retrieval Corpus Preparation (RAG Systems)",
+          "body": "For RAG systems, the quality and governance of the retrieval corpus is the functional equivalent of training data quality, and poorly curated corpora introduce the same reliability and bias risks but are less visible because they sit outside the model. These considerations apply to in-house and co-developed solutions and may inform vendor discussions (e.g., knowing the metadata of a vendor RAG tool's data sources and the minimum necessary data it must access). SOP considerations: define criteria for which documents or records are eligible/ineligible for inclusion (e.g., only verified clinical guidelines or defined date ranges); document chunking and embedding strategies, since how documents are divided and indexed affects what is retrieved and generated; establish a freshness and update cadence, since stale corpora produce outdated outputs; define access controls for the corpus (what patient data is indexed and who can query it); and document metadata tagging standards to support filtering, auditing, and corpus management."
+        },
+        {
+          "heading": "Fine-Tuning Data Curation (GenAI/Agentic)",
+          "body": "When organizations fine-tune models on local data, traditional ML preparation requirements apply with additions specific to fine-tuning: document the process for creating, reviewing, and validating instruction-response pairs, with clinical pairs reviewed by domain experts before inclusion; document the data mix ratio of domain-specific to general data, since over-reliance on domain-specific data can cause loss of general reasoning capability; apply heightened memorization risk scrutiny to rare-condition cases, since models fine-tuned on small clinical datasets are more susceptible to memorization and re-identification (see Control 3); and document the legal basis for using patient data in fine-tuning, since fine-tuning is a new use that should be explicitly covered by existing consents, BAAs, or DUAs."
+        },
+        {
+          "heading": "Agentic Tool and Data Access Governance (GenAI/Agentic)",
+          "body": "For agentic AI that can query multiple sources, call external APIs, and take actions autonomously, data preparation governance extends beyond model inputs: the data sources an agent can access and how it processes their outputs constitute a runtime data environment requiring the same intentional governance as a training dataset. SOP considerations: define and document which systems, APIs, and data sources the agent is authorized to query (the agentic equivalent of a training data inventory); establish least-privilege data access so agents only query systems relevant to the authorized task, with cross-system aggregation requiring explicit justification; document how tool-call outputs are validated before use in further reasoning, since unvalidated external outputs can introduce errors or adversarial content; specify logging requirements for all tool calls and data queries (not just final outputs), including data source access and human approvals/overrides; govern agentic memory by bringing any persistent cross-session memory under formal data governance (access controls, retention policies, BAA coverage); establish human oversight and access controls proportionate to system risk and data sensitivity, defining which actions require human review before execution and including meaningful review in initial deployment phases; and establish escalation and halt procedures defining when the system should pause, escalate, or decline to act, with a clearly documented escalation path that frontline users and operators know how to initiate."
+        },
+        {
+          "heading": "Implementation Steps",
+          "body": "Standardize, review, version, and link preparation practices.",
+          "steps": [
+            "Document current practices by interviewing data scientists and analysts to understand how preparation is done and where practices differ across teams, tools, or use cases.",
+            "Draft an SOP template starting with the core elements, adapting to common use cases; a one-page checklist suffices for smaller organizations, while larger ones may need detailed playbooks by use case type.",
+            "Review with clinical or other end-user experts (e.g., rules for handling missing lab values, encoding diagnosis codes, or selecting date windows, and time-series vs. single-time-point data).",
+            "Version-control all data preparation code, with each model version referencing a specific documented version of the preparation code.",
+            "Link preparation documentation to model cards (Domain 3, Control 3), recording the SOP version and any deviations to enable future audits and model updates."
+          ]
+        }
+      ],
+      "notes": [],
+      "resources": []
+    }
+  ],
+  "challenges": [
+    {
+      "challenge": "Vendor Contract Enforcement",
+      "details": "Vendors often resist strict data use terms, including audit clauses and penalties for non-compliance. It is rare for HDOs to get vendors to share liability risk, and contracts are often ambiguous about when modified or derived data counts as redistribution.",
+      "mitigation": "Use a standard AI DUA addendum as a non-negotiable baseline rather than negotiating from a blank page. Pursue coalition-level negotiations through state hospital associations, HCCNs, or GPOs to increase leverage. Scope audit rights narrowly (e.g., access logs and data handling records) to reduce vendor resistance. Define 'modification' and 'derivative data' explicitly. Document all vendor deviations from standard terms in the AI Inventory Registry."
+    },
+    {
+      "challenge": "Provenance and Lineage Tracking",
+      "details": "Creating and maintaining data provenance logs and implementing integrated lineage tracking software is technically difficult and resource-intensive. Existing data lineage tools often lag in capturing AI model lineage effectively.",
+      "mitigation": "Start with a manual data acquisition register (Control 1) before investing in automated lineage tools. Adopt platforms with native lineage support (e.g., Databricks Unity Catalog, Microsoft Purview) when upgrading infrastructure. Require vendors to provide data lineage documentation as a procurement condition. Use model cards (Domain 3, Control 3) to capture model-level lineage even when infrastructure-level automation is not yet in place."
+    },
+    {
+      "challenge": "Data Quality and Bias Validation",
+      "details": "Obtaining representative datasets and conducting recurring validation and testing pipelines, especially alongside third-party recipients, is burdensome. Incomplete data is a common challenge in healthcare, particularly for race, ethnicity, language, and non-medical drivers of health variables.",
+      "mitigation": "Require vendors to provide subgroup performance data before contract execution rather than post-deployment. Use open-source tools (IBM AIF360, Fairlearn, Aequitas) to reduce assessment costs. Partner with regional data networks or state HIEs for more representative datasets. Accept and document known limitations explicitly rather than skipping assessment. Participate in UDS+ or equivalent data quality initiatives to address upstream gaps."
+    },
+    {
+      "challenge": "De-identification Expertise & Cost",
+      "details": "Engaging qualified, independent experts for validation of HIPAA Expert Determinations is costly and these experts are scarce, which may slow projects and innovation. Smaller organizations often lack internal expertise for Safe Harbor de-identification of unstructured text.",
+      "mitigation": "Default to Safe Harbor de-identification for most AI use cases, since it is more accessible and does not require expert validation. Reserve Expert Determination for cases where Safe Harbor is too restrictive and the use case justifies the cost. Explore shared service models through HCCNs, regional HIEs, or state hospital associations for pooled expertise. Work with vendors to accept de-identified data rather than PHI wherever feasible."
+    },
+    {
+      "challenge": "Minimum Necessary Data",
+      "details": "Organizations often export or share more data than is essential for AI development or use, creating compliance, privacy, and governance risks. Both internal teams and vendors frequently default to requesting broader datasets, requiring strong discipline to limit data to what is strictly needed.",
+      "mitigation": "Implement a formal data request review process requiring documented justification for every data element requested. Embed minimum necessary assessments into the data acquisition register so each entry documents why each field is needed. Use the AI DUA addendum to contractually require vendors to justify the data elements they request. Establish a privacy officer or data steward review gate for any AI data export exceeding a defined volume or sensitivity threshold."
+    },
+    {
+      "challenge": "Keeping Pace with State Privacy Law Changes",
+      "details": "The state health privacy law landscape is rapidly evolving. New laws in Washington (MHMDA), California (CPRA), Colorado (CPA), and other states impose obligations on de-identified or pseudonymized data that go beyond HIPAA, requiring ongoing contract and policy updates.",
+      "mitigation": "Designate a privacy officer or legal counsel owner responsible for monitoring state law developments. Use a modular DUA addendum structure so state-specific provisions can be updated without renegotiating the full agreement. Subscribe to resources such as the IAPP State Privacy Law Tracker or HHS OCR guidance updates. Build state law review into the annual contract monitoring cycle."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Data Acquisition Registers by Organization Size",
+      "body": "Small clinics, critical access hospitals, or community health centers might maintain a shared spreadsheet register with 10-15 fields per dataset, with the EHR coordinator or IT lead as steward, reviewed quarterly and focused on documenting data flows to external AI vendors and ensuring BAAs are in place. Mid-size or regional systems might use a data catalog integrated with the EHR, with department-level stewards, automated metadata capture supplementing manual entries, and quarterly IT-governance review. Large health systems or academic medical centers might run an enterprise data catalog fully integrated with the MLOps platform and AI inventory, with AI Domain Stewards tracking lineage from source system to deployment and registers linked to IRB protocols, model cards, and DUA status, reviewed in real time via dashboards."
+    },
+    {
+      "title": "Real-World: Tiered Data Governance with an AI Domain Steward",
+      "body": "A large multi-state health system implemented a tiered data governance structure with designated Domain Trustees, Domain Stewards, Technical Domain Stewards, and a newly created AI Domain Steward role. The AI Domain Steward assesses data requirements for classification and quality, facilitates model adoption by partnering with use case owners, ensures proper documentation of use cases and implementation procedures, and coordinates compliance with responsible AI principles. Governance domains span Consumer, Clinical, Finance, Payer, Provider, Workforce, Location, and Technical Artifact categories, coordinated through a central Data Governance Council; inflow includes Trustees, Stewards, and SMEs, and outflow includes policies, standards, training, and reporting."
+    },
+    {
+      "title": "Real-World: Patient-Level Data Export Restrictions",
+      "body": "A large academic medical center affiliated organization maintains strict patient-level data restriction policies across four categories governing what can leave their secure data environment: (1) no patient-level or row-level data may be exported regardless of perceived re-identification risk; (2) all PII elements, including previously obfuscated or pseudonymized ones, are prohibited from export; (3) only aggregated metrics representing 10 or more patients may be exported, with no proportions that could derive a value under 10; and (4) text embeddings or any ingredients used to train or tune language models are prohibited from export. Every export request undergoes manual review, a consistent denial rate above 25% results in a temporary block from data access, and all exported files must include a README documenting column names, source, description, and patient count per row."
+    },
+    {
+      "title": "Real-World: Data Governance and AI Guiding Principles",
+      "body": "A large multi-state health system's Data Governance principles include 'Quality' as a core pillar, stating that all data must be of appropriate quality for its use and that quality should be measured and monitored. Their AI Guiding Principles include 'Human-Centric & Societally Beneficial' (AI use serves consumers and is designed with consideration of systematic bias, ethical concerns, and societal well-being, with a commitment to continuously mitigating bias) and 'Actively Monitored' (all AI solutions are actively monitored for performance and intended outcomes)."
+    },
+    {
+      "title": "De-identification Practices by Organization Size",
+      "body": "Smaller organizations might rely primarily on Safe Harbor de-identification using EHR vendor built-in tools, leveraging state HIEs, regional HCCNs, or contracted privacy consultants for Expert Determination, with a privacy officer reviewing all AI data use cases. Mid-size systems might have a written policy covering both Safe Harbor and Expert Determination, use tools for unstructured text de-identification, perform validation through the IT data governance team in consultation with the Privacy Officer, log validated datasets in the register, and document linkage risk assessments. Large systems might run a dedicated privacy engineering team using Expert Determination with independent statistical validation for all AI training data, explore synthetic data generation (e.g., Syntegra, Synthea) for sensitive populations, and treat text embeddings and LLM inputs as patient-level data prohibited from leaving the secure environment, consistent with Mayo Clinic Platform's approach."
+    }
+  ],
+  "keyTakeaways": [
+    "A structured data acquisition register is the foundation of every other data management control; you cannot govern data you have not documented.",
+    "The data type (PHI, Limited Data Set, or De-identified Data) determines the required legal agreement: a BAA for PHI, a DUA for an LDS, and contractual controls strongly recommended (though not HIPAA-required) for de-identified data.",
+    "HIPAA offers two de-identification methods: Safe Harbor (remove all 18 identifiers, operationally simpler) and Expert Determination (statistical analysis, more rigorous but costly); neither was designed for LLMs, RAG, or agentic reasoning.",
+    "Re-identification risk persists even after Safe Harbor, especially for rare conditions, small geographies, and high-dimensional AI data (the mosaic effect); methods like k-anonymity, cell suppression, and differential privacy can help.",
+    "The goal of data quality and bias work is not bias-free data but knowing what data you have and for whom, so biases are identified, disclosed, and managed across recurring evaluations.",
+    "Data preparation must be standardized in an SOP covering cleaning, encoding, normalization (computed only on training data to avoid leakage), and partitioning with patient-level, temporal, and site-level separation."
+  ],
+  "quiz": [
+    {
+      "q": "According to the playbook, why is a data acquisition register described as the foundation of every other data management control?",
+      "options": [
+        "It automatically de-identifies all patient data before AI training",
+        "It provides a single source of truth about what data exists and how it flows, enabling de-identification validation, DUA compliance tracking, and bias assessment",
+        "It replaces the need for Business Associate Agreements with vendors",
+        "It guarantees that training data is fully representative of all patient populations"
+      ],
+      "answer": 1,
+      "explanation": "The register provides a single source of truth about what data exists and how it flows through AI systems, which enables Control 3 (de-identification validation), Control 2 (DUA compliance), and Control 4 (bias assessment)."
+    },
+    {
+      "q": "Which legal agreement does HIPAA require before sharing a Limited Data Set?",
+      "options": [
+        "A Business Associate Agreement (BAA)",
+        "An IRB approval only",
+        "A Data Use Agreement (DUA)",
+        "No agreement is required for a Limited Data Set"
+      ],
+      "answer": 2,
+      "explanation": "A Limited Data Set, where direct identifiers are removed but some geographic data, dates, and ages remain, requires a Data Use Agreement (DUA) or a HIPAA exception."
+    },
+    {
+      "q": "What distinguishes the HIPAA Expert Determination method from Safe Harbor?",
+      "options": [
+        "Expert Determination removes all 18 specified identifiers using a fixed checklist",
+        "Expert Determination has a qualified statistician or scientific expert apply statistical principles to determine re-identification risk is very small, and is more rigorous but costlier",
+        "Expert Determination is only valid for imaging data",
+        "Expert Determination requires no documentation of methods or results"
+      ],
+      "answer": 1,
+      "explanation": "Expert Determination (45 C.F.R. 164.514(c)) uses a qualified expert applying statistical or scientific principles to determine the risk of identifying an individual is very small; it is more rigorous and better suited to AI training data but more costly than Safe Harbor."
+    },
+    {
+      "q": "What is the 'mosaic effect' described in the playbook?",
+      "options": [
+        "A method for stitching together medical images from multiple scanners",
+        "A bias that occurs when training data over-represents urban patients",
+        "A situation where no single variable is re-identifying, but combinations of variables across a large, high-dimensional dataset can be",
+        "An encryption technique used to protect data at rest"
+      ],
+      "answer": 2,
+      "explanation": "The mosaic effect arises in AI and genomic contexts where no single variable identifies a patient, but combinations of many variables across a large high-dimensional dataset can enable re-identification."
+    },
+    {
+      "q": "According to Control 4.3.4, what is the stated goal of data quality and bias evaluation?",
+      "options": [
+        "To produce completely bias-free datasets before any AI deployment",
+        "To ensure organizations know what data they have and for whom, so biases are identified, disclosed, and managed",
+        "To eliminate the need for subgroup performance monitoring",
+        "To prove that healthcare datasets are unbiased to vendors"
+      ],
+      "answer": 1,
+      "explanation": "The playbook states it is rare for healthcare datasets to be truly unbiased; the goal is not bias-free data but ensuring organizations know what data they have and for whom so biases are identified, disclosed, and managed over time."
+    },
+    {
+      "q": "In the AI data preparation SOP, what is the 'critical rule' for normalization and standardization?",
+      "options": [
+        "All continuous variables must be normalized using min-max scaling only",
+        "Normalization parameters must be calculated only on training data and then applied to validation and test data, since calculating on the full dataset before splitting constitutes data leakage",
+        "Normalization should always be performed after the train/test split is discarded",
+        "Standardization is unnecessary for healthcare data"
+      ],
+      "answer": 1,
+      "explanation": "Normalization parameters (min, max, mean, standard deviation) must be calculated only on training data and applied to validation and test data; calculating them on the full dataset before splitting constitutes data leakage."
+    },
+    {
+      "q": "Which partitioning practice does the playbook identify as a common error that inflates performance metrics?",
+      "options": [
+        "Using a 70/15/15 train/validate/test split",
+        "Holding out one or more sites for external validation",
+        "Allowing the same patient's data to appear in both the training and test sets",
+        "Using temporal separation where the test set is from a later period"
+      ],
+      "answer": 2,
+      "explanation": "Patient-level separation requires that the same patient's data not appear in both training and test sets; failing to do so is a common error that inflates performance metrics because the model has effectively 'seen' those patients during training."
+    }
+  ],
+  "checklist": [
+    { "id": "4.3-c1", "text": "Inventory existing AI-related data, starting with higher-risk tools and vendor-deployed tools where data is transmitted externally, and record provenance, structural, and administrative metadata.", "control": "4.3.1" },
+    { "id": "4.3-c2", "text": "Select a register format appropriate to organizational maturity, assign named data stewards, and integrate the register with the Domain 3 AI Inventory Registry.", "control": "4.3.1" },
+    { "id": "4.3-c3", "text": "Establish a review cadence and update triggers for the register, and define a retention period for the register after the AI solution is decommissioned.", "control": "4.3.1" },
+    { "id": "4.3-c4", "text": "Audit existing AI vendor contracts and develop a standard AI DUA and/or BAA addendum covering permissible uses, AI training restrictions, re-identification prohibition, data minimization, security requirements, audit rights, penalties, and data return/destruction.", "control": "4.3.2" },
+    { "id": "4.3-c5", "text": "Establish a vendor security assessment questionnaire and a contract review checklist, and track DUA/BAA status, expiration, and last audit date in the data acquisition register.", "control": "4.3.2" },
+    { "id": "4.3-c6", "text": "Confirm that sharing data with a vendor is necessary and define the minimum data elements required before negotiating a DUA.", "control": "4.3.2" },
+    { "id": "4.3-c7", "text": "Establish a written HIPAA-compliant de-identification policy specifying when to use Safe Harbor, Expert Determination, or synthetic data, and who may approve de-identification for AI training.", "control": "4.3.3" },
+    { "id": "4.3-c8", "text": "Create a dataset assessment process to select and document the appropriate de-identification method for each AI use case, and validate de-identification before training use.", "control": "4.3.3" },
+    { "id": "4.3-c9", "text": "Conduct a fresh re-identification risk assessment whenever de-identified datasets are linked or combined, and develop specialized procedures for unstructured text and medical imaging.", "control": "4.3.3" },
+    { "id": "4.3-c10", "text": "Define data quality standards (completeness, accuracy, consistency) before model development or procurement and include them in vendor requirements.", "control": "4.3.4" },
+    { "id": "4.3-c11", "text": "Conduct a representativeness assessment and document likely sources of bias (representation, label, temporal, selection, measurement) for each dataset or tool.", "control": "4.3.4" },
+    { "id": "4.3-c12", "text": "Assign an owner and establish a recurring bias monitoring schedule with subgroup performance evaluation at ingestion, training/validation, deployment, and post-deployment intervals proportionate to risk.", "control": "4.3.4" },
+    { "id": "4.3-c13", "text": "Draft an AI data preparation SOP covering data cleaning, encoding, normalization (computed only on training data), and train/validate/test partitioning with patient-level, temporal, and site-level separation.", "control": "4.3.5" },
+    { "id": "4.3-c14", "text": "Extend the SOP to GenAI/agentic concerns: prompt and context management, RAG retrieval corpus governance, fine-tuning data curation, and agentic tool/data-access governance with least-privilege, logging, memory governance, and escalation/halt procedures.", "control": "4.3.5" },
+    { "id": "4.3-c15", "text": "Version-control all data preparation code and link the SOP version and any deviations to the model card.", "control": "4.3.5" }
+  ]
+}

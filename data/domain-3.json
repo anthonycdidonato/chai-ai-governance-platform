@@ -1,0 +1,461 @@
+{
+  "id": "domain-3",
+  "code": "3",
+  "type": "domain",
+  "title": "Organizational Resources",
+  "fullTitle": "Domain 3: Organizational Resources",
+  "tagline": "Guiding responsible AI adoption",
+  "summary": "Domain 3 ensures an organization has intentionally accounted for the resources AI systems depend on, including data infrastructure, tooling, computing capacity, human expertise, and documentation, and that those resources are governed, documented, and secured. Without deliberate resource governance, organizations risk deploying AI on unstable foundations that expose patients, staff, and institutions to avoidable harm.",
+  "atAGlance": [
+    "Data infrastructure and security",
+    "Tooling and assessment resources",
+    "Computing capacity",
+    "Human expertise and competency",
+    "Documentation practices"
+  ],
+  "overview": "AI systems do not operate in a vacuum. They require the right data infrastructure, tools, computing capacity, human expertise, and documentation practices to function safely and responsibly. Without deliberate resource governance, organizations risk deploying AI on unstable foundations, exposing patients, staff, and institutions to avoidable harm. The Domain 3: Organizational Resources playbook is about ensuring your organization has intentionally accounted for the resources AI systems depend on, and that those resources are governed, documented, and secured. Baseline operational controls were consensus-defined by Healthcare Delivery Organizations (HDOs) as must-haves for health AI governance; the accompanying implementation guidance offers suggestions based on known practices, and implementation will appropriately differ based on organizational goals, resources, and maturity. When identifying and documenting tools, resources, and processes, organizations should take a risk-based approach: not all solutions need the same level of rigor in documentation, evaluation, or monitoring, which reduces burden on governance teams and ensures resources are appropriately allocated.",
+  "estimatedMinutes": 28,
+  "controls": [
+    {
+      "id": "3.1",
+      "title": "Identify and document security infrastructure and methods (e.g. HITRUST, SOC 2, NIST CSF, CISA) available and needed to protect data; including methods for encrypting data at rest and in transit.",
+      "whatItMeans": "Healthcare data is among the most sensitive information in existence, and AI systems routinely access, process, and act on patient data, making robust security infrastructure a non-negotiable foundation for responsible AI governance. Beyond HIPAA requirements, organizations must align their AI security posture with established cybersecurity frameworks that address modern threats, including AI-specific risks such as data poisoning, model inversion attacks, and inadvertent re-identification.",
+      "guidance": [
+        {
+          "heading": "Task 1: Establish a Security Baseline Aligned with Recognized Frameworks",
+          "body": "Identify and document the security infrastructure your organization currently uses for AI-related data: encryption solutions, access control systems, network segmentation, cloud security configurations, and any certifications or attestations. Map this infrastructure against at least one recognized framework; even if you are not yet certified, these frameworks provide concrete implementation checklists you can work toward progressively. Start with a gap analysis against HIPAA Security Rule technical safeguards as a minimum baseline and obtain and review the vendor's security posture and certifications. The most commonly used frameworks include HHS 405b HICP, HITRUST CSF, NIST Cybersecurity Framework (CSF) 2.0, SOC 2 Type II (third-party audited vendor assurance), HIPAA Security Risk Assessment, and CISA guidance (AI-specific threat vectors). Document your current state and note gaps.",
+          "action": "Complete a security gap analysis comparing your current AI data handling against HIPAA Security Rule requirements and one additional framework or approach. Document your current state and prioritize gaps by risk level."
+        },
+        {
+          "heading": "Task 2: Document Encryption Standards for AI Data Flows",
+          "body": "For each AI system, document: (1) what data is stored or processed (including PHI sensitivity level); (2) encryption method at rest (AES-256 or equivalent); (3) encryption in transit (TLS 1.2 or 1.3 for all API connections); and (4) whether encryption extends to model artifacts, training data backups, and inference logs. For vendor-managed AI, obtain and document vendor encryption documentation as part of procurement. Flag any data flows where encryption standards are not yet confirmed."
+        },
+        {
+          "heading": "Task 3: Address AI-Specific Data Security Risks",
+          "body": "AI systems introduce security risks not captured by traditional IT security frameworks. These include: (1) Re-identification risk, where de-identified data used in AI training can sometimes be re-identified via model outputs or membership inference attacks; (2) Data poisoning, where adversarial actors manipulate training data to degrade performance or introduce bias; (3) Model inversion attacks, where adversaries extract sensitive training data through repeated queries; and (4) Indirect Prompt Injection, where adversarial content planted in clinical free-text fields (chief complaints, patient messages, referral notes, prior visit summaries) is later processed by an AI system that may treat embedded instructions as legitimate guidance and act on them. Agentic AI raises the stakes: as AI moves from passive summarization toward taking actions (ordering, routing, documenting), the consequences of successful injection escalate from misleading outputs to unauthorized clinical actions."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: Community Health Centers (CHCs)",
+          "body": "Cybersecurity certification often requires meaningful upfront investment and internal documentation capacity that many CHCs lack. SOC 2 Type II is largely a vendor credential, not a healthcare delivery credential, and formal NIST CSF adoption at a documented level requires IT staff time and governance capacity that some small CHCs lack. What CHCs actually rely on: HRSA's annual HIPAA Security Risk Assessment (SRA), legally required as a condition of federal funding, functions as the de facto baseline and is often their most rigorous annual security touchpoint. EHR vendor cloud security carries a substantial portion of the burden, since most CHCs use hosted EHR environments (athenahealth, eClinicalWorks, Epic, Greenway) whose security posture largely defines the CHC's PHI security posture as a compensating control. HHS 405(d) Health Industry Cybersecurity Practices (HICP) is arguably the most appropriate and realistic framework for smaller organizations: it was designed for limited-resource providers, is tiered, and is free. Health Center Controlled Networks (HCCNs) and Primary Care Associations (PCAs) provide shared IT security services, assessment tools, and shared purchasing in some states. Managed Security Service Providers (MSSPs) are increasingly common among mid-size CHCs for vulnerability scanning, endpoint detection, and monitoring."
+        }
+      ],
+      "resources": [
+        { "label": "NIST Cybersecurity Framework (CSF) 2.0", "detail": "Free; comprehensive framework with healthcare implementation guides" },
+        { "label": "HITRUST CSF", "detail": "Healthcare-specific framework; integrates HIPAA, NIST, ISO, and more" },
+        { "label": "CISA Guidelines", "detail": "AI-specific security guidance" },
+        { "label": "OWASP AI Security and Privacy Guide", "detail": "Open-source AI threat library" },
+        { "label": "HHS Office for Civil Rights - HIPAA Security Rule Guidance", "detail": "Regulatory baseline" },
+        { "label": "Microsoft Rural Health Resiliency Program", "detail": "Free AI and cloud readiness assessments for rural hospitals and CAHs; supports NIST AI RMF and governance committee setup" },
+        { "label": "HHS 405b HICP", "detail": "Free, federally developed, tiered cybersecurity guidance for healthcare organizations of all sizes, including those with limited IT resources" },
+        { "label": "NACHC AI Action Guide", "detail": "Practical 7-page guide for community health centers on AI implementation and governance (National Association of Community Health Centers)" }
+      ]
+    },
+    {
+      "id": "3.2",
+      "title": "Identify and document the tooling and data resources available and needed to conduct regular security assessments and vulnerability scans to identify and address risks.",
+      "whatItMeans": "Deploying AI in clinical environments creates a dynamic attack surface that must be continuously evaluated. Before an organization can conduct effective security assessments, it must understand what tools and data access are available and identify gaps that need to be addressed. This control requires taking stock of current scanning and assessment capabilities, documenting those resources, and planning for gaps.",
+      "guidance": [
+        {
+          "heading": "Task 1: Inventory Existing Security Assessment Tools and Data Access",
+          "body": "Document what security assessment and vulnerability scanning capabilities your organization currently has: commercial tools (e.g., Tenable, Qualys), open-source options (e.g., OpenVAS, NIST NVD), access to third-party testing firms, and which teams can perform assessments. Also document which AI-connected data environments and systems can be scanned. Note any access restrictions, particularly vendor-managed systems where scanning rights may be limited.",
+          "action": "Complete a capabilities inventory that lists available tools, their licensing status, scope of coverage, and responsible team. Identify AI systems or infrastructure that cannot currently be scanned and flag these as gaps."
+        },
+        {
+          "heading": "Task 2: Identify Gaps and Resource Needs",
+          "body": "Compare your current scanning capabilities against your AI system inventory (see Control 6). For each AI system, determine whether it is scanned and, if not, why not and what would be needed to include it. Common gaps include: (1) no scanning rights for vendor-managed cloud AI (address through contract language at procurement); (2) no staff expertise for AI-specific vulnerability assessment; (3) no budget for third-party penetration testing. Document these gaps and prioritize remediation by risk level.",
+          "action": "Produce a gap assessment document that maps each AI system or infrastructure component to available scanning coverage and identifies what additional tools, access, or expertise would be needed to close gaps."
+        },
+        {
+          "heading": "Task 3: Establish and Document an Assessment Cadence",
+          "body": "Define and document the minimum assessment cadence for AI systems: prior to deployment, annually for all active AI systems, following significant changes, and after any security incident. For vulnerability scans, many organizations run automated scans monthly or quarterly. Where assessments cannot yet be conducted directly, document compensating controls (e.g., obtaining vendor SOC 2 reports, requiring third-party pen test summaries)."
+        }
+      ],
+      "notes": [],
+      "resources": [
+        { "label": "NIST National Vulnerability Database (NVD)", "detail": "Free vulnerability reference database" },
+        { "label": "CISA Known Exploited Vulnerabilities Catalog", "detail": "Free; prioritized vulnerability list" },
+        { "label": "HITRUST Third-Party Risk Management Program", "detail": "Vendor assurance framework" },
+        { "label": "HHS 405(d) Health Industry Cybersecurity Practices", "detail": "Free healthcare-specific cybersecurity guidance" }
+      ]
+    },
+    {
+      "id": "3.3",
+      "title": "Maintain comprehensive records of AI-related assets including datasets, models, and tools to ensure traceability.",
+      "whatItMeans": "Resource documentation is the connective tissue of AI governance. Model cards document individual AI systems, the inventory registry tracks what is deployed, and security assessments document vulnerabilities and remediations. But governance also requires documentation of the underlying assets these systems depend on: the datasets used for training and validation, the tools used for development, evaluation, and monitoring, and the versions and configurations that determined system behavior at any point in time. Without comprehensive asset records, organizations cannot trace the root cause of an AI-related adverse event, demonstrate compliance to regulators, conduct meaningful audits, or make informed decisions about AI system updates or decommissioning.",
+      "guidance": [
+        {
+          "heading": "Implementation Approach",
+          "body": "Maintain records of AI-related assets so that datasets, tools, versions, and configurations are traceable over time. Smaller organizations may use a single SharePoint site as an AI documentation hub with folders for each AI system containing the model card, vendor contract, security assessment summary, and a brief data source description, owned by the clinical informatics or IT lead, using the existing document retention policy as a starting point with compliance officer review. Mid-size organizations may implement a structured documentation template per AI system covering datasets, tools, and versions, stored in SharePoint and linked from the AI inventory registry, with a semi-annual documentation audit. Large organizations may implement a formal AI Asset Management System integrating model cards, dataset documentation, version histories, and audit logs, with automated version control capturing changes to model artifacts and configurations."
+        }
+      ],
+      "notes": [],
+      "resources": [
+        { "label": "Datasheets for Datasets (Gebru et al., 2021) - Communications of the ACM", "detail": "Foundational framework for dataset documentation" }
+      ]
+    },
+    {
+      "id": "3.4",
+      "title": "Identify and document tools, resources, and methods available and needed to implement AI cybersecurity evaluation (penetration testing, adversarial robustness, etc.).",
+      "whatItMeans": "AI systems present a distinct and expanding cybersecurity attack surface that extends beyond traditional IT security. Adversaries can attempt to manipulate model outputs (adversarial attacks), extract training data (model inversion), steal model intellectual property (model theft), or cause clinical AI to malfunction at critical moments. Before an organization can conduct AI cybersecurity evaluation, it must know what tools and methods are available and identify where it has gaps. Tools for AI cybersecurity evaluation are still maturing, making intentional resource documentation even more important.",
+      "guidance": [
+        {
+          "heading": "Task 1: Document Available AI Cybersecurity Evaluation Tools and Expertise",
+          "body": "Identify and document what tools and expertise are currently available to conduct AI cybersecurity evaluations: penetration testing capabilities (internal team, external firm), adversarial robustness testing frameworks, API security testing tools, and relevant staff expertise. Note which AI systems can currently be tested and which cannot (e.g., vendor-managed systems where testing rights have not been negotiated).",
+          "action": "Produce a cybersecurity evaluation capabilities inventory, noting available tools, who can use them, which AI systems are in scope, and testing rights status for each vendor."
+        },
+        {
+          "heading": "Task 2: Define Required Evaluation Scope and Identify Gaps",
+          "body": "Using a risk-based approach, determine what cybersecurity evaluation should cover for each AI system: (1) penetration testing of inference endpoints and APIs; (2) adversarial robustness (particularly relevant for image-based AI such as radiology); (3) API security (authentication, rate limiting, logging); (4) data encryption verification throughout the AI pipeline; (5) model theft protections; and (6) input validation against malformed or out-of-distribution inputs. Compare this required scope against available tools and capabilities and document gaps, prioritizing gaps for high-risk clinical AI systems."
+        },
+        {
+          "heading": "Task 3: Document Vendor Evaluation Arrangements and Contract Requirements",
+          "body": "For vendor-managed AI systems, document what cybersecurity evaluation evidence the vendor currently provides (SOC 2 reports, pen test summaries, vulnerability disclosures) and whether contractual testing rights have been negotiated. Where gaps exist (vendors that restrict testing and provide no assessment evidence), document these as procurement remediation items. Include AI security evaluation rights as a required contract provision going forward."
+        }
+      ],
+      "notes": [],
+      "resources": [
+        { "label": "OWASP Machine Learning Security Top 10", "detail": "Open-source ML threat taxonomy" },
+        { "label": "MITRE ATLAS - Adversarial Threat Landscape for AI Systems", "detail": "AI-specific threat matrix (analogous to MITRE ATT&CK)" },
+        { "label": "CISA - Securing AI: Similar Approaches, Familiar Challenges", "detail": "Federal AI security guidance" },
+        { "label": "NIST AI RMF Playbook - GOVERN and MEASURE", "detail": "AI risk management including cybersecurity dimensions" },
+        { "label": "CHAI Privacy & Cybersecurity Profile based on NIST", "detail": "Page 130 of CHAI's Responsible AI Guide" }
+      ]
+    },
+    {
+      "id": "3.5",
+      "title": "Identify and document tools and resources available and needed for standard documentation of all AI systems and for integrating them into an AI inventory, such as adopting a Model Card.",
+      "whatItMeans": "A Model Card is a structured documentation artifact that captures critical information about an AI system: what it does, how it performs, what data it was trained on, how it should (and should not) be used, and what its known limitations are. In healthcare, model cards are an essential tool for enabling clinicians, governance committees, and compliance teams to make informed decisions about AI use. CHAI has developed an Applied Model Card (AMC) specifically designed for HDOs, providing a standardized, healthcare-contextualized template that reduces documentation burden while ensuring coverage of key governance fields.",
+      "guidance": [
+        {
+          "heading": "Task 1: Adopt and Customize a Standard Model Card Template",
+          "body": "Start with an existing model card template rather than building from scratch; CHAI's Applied Model Card (AMC) is recommended as it is designed specifically for healthcare delivery contexts. At minimum, each model card should capture: Model ID and version; intended use and primary end users; out-of-scope uses; training data sources and any known biases; performance metrics (overall and across relevant subgroups); safety considerations and known failure modes; monitoring and alerting information; and vendor/developer contact information."
+        },
+        {
+          "heading": "Task 2: Establish a Model Card Completion Workflow",
+          "body": "Designate model card reviewers responsible for reviewing and updating cards for each AI system. Initial model cards should be submitted by the developer or vendor; initial review may be the responsibility of the AI governance lead or equivalent, and updates may be the responsibility of a health informatics analyst or whoever is closest to monitoring the AI solution. For vendor-supplied AI, require model card information as part of procurement (many vendors will provide this in response to formal requests even if they do not proactively share it). For internally developed AI, require card completion as a mandatory step in your AI development or approval workflow. Consider making model card completion status a prerequisite for deployment approval (i.e., no model card = no deployment clearance). See the CHAI Model Card Registry (Beta) for examples of completed model cards; you can also submit cards or request that vendors submit them to the registry."
+        },
+        {
+          "heading": "Task 3: Integrate Model Cards with Your AI Inventory",
+          "body": "Model cards are most useful when linked to your AI inventory registry (see Control 6) rather than maintained as standalone documents. This integration allows governance staff to quickly access documentation during vendor reviews, incident investigations, or AI governance committee meetings. Even a simple shared drive organized by model name and linked from your inventory spreadsheet is a meaningful first step, and integration can make it easier to update documentation as new versions are deployed."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: Adoption Variability",
+          "body": "Workshop feedback indicated that many health systems want to adopt model cards but face practical barriers: vendor resistance to sharing information, lack of standardized formats, and capacity constraints. Governance platforms overwhelmingly see model cards as essential infrastructure for ecosystem-wide accountability."
+        }
+      ],
+      "resources": [
+        { "label": "CHAI Applied Model Card (AMC)", "detail": "Healthcare-specific model card template developed and maintained by CHAI (Digital Model Card Submission Link)" },
+        { "label": "CHAI Model Card Registry (Beta)", "detail": "Examples of completed model cards; vendors can submit cards" },
+        { "label": "Google Model Cards (Original Framework)", "detail": "Foundation documentation for model card concept" },
+        { "label": "FDA Transparency for Machine Learning-Enabled Medical Devices", "detail": "Regulatory guidance on AI documentation" },
+        { "label": "Health AI Partnership - AI Model Cards Inventory", "detail": "Case study and guidance on building a model card library (features Michigan Medicine CIC)" }
+      ]
+    },
+    {
+      "id": "3.6",
+      "title": "Identify and document the tools and resources available and needed to implement and maintain an AI inventory registry to track internal and third party solutions.",
+      "whatItMeans": "The AI inventory registry is the foundational operational tool for AI governance, but before it can be built and maintained, organizations must identify what tools and infrastructure are available to support it. This control requires documenting current inventory capabilities, identifying gaps, and defining what resources would be needed to achieve a sustainable, current, and comprehensive registry. Organizations flagged shadow AI (unauthorized or undisclosed use of AI solutions) as a significant governance challenge that inventory processes must address. Some organizations choose not to deploy clinical or operational AI solutions until they are fully registered in a centralized AI inventory.",
+      "guidance": [
+        {
+          "heading": "Task 1: Define the Scope and Fields of Your Inventory",
+          "body": "Document what your AI inventory should include. At minimum, capture: model/system name and unique identifier; vendor or developer name and contact; intended use and clinical/operational domain; deployment status; primary end users; data inputs (including PHI sensitivity); risk tier; contract/license renewal date; link to model card or documentation; governance approval status and date; and last review date. Document whether your inventory covers only clinical AI or also operational/administrative AI; many organizations start broad and refine scope over time."
+        },
+        {
+          "heading": "Task 2: Identify and Document Available Inventory Tools",
+          "body": "Document what tools are available to support your inventory: a shared spreadsheet (Excel or Google Sheets), a SharePoint-based list, a purpose-built AI governance platform (see Platforms in CHAI's Partnership Ecosystem), or integration with an existing CMDB or vendor management system. Document the current tool in use, its limitations, and whether it meets key capabilities needed: searchable and accessible to governance stakeholders, version-controlled, linked to contract management for renewal alerts, and integrated with model cards. A well-maintained spreadsheet is a legitimate starting point."
+        },
+        {
+          "heading": "Task 3: Document Shadow AI Detection Mechanisms and Intake Process",
+          "body": "An AI inventory should include a documented process for identifying and auditing shadow AI use. Mechanisms can include: (1) a required intake process where no AI solution may be used without being registered; (2) a regular audit cycle (at minimum annually) to verify entries are current and detect undisclosed use; and (3) a mechanism for staff to report AI solutions they are using that may not be in the inventory (tied to AI policy dissemination and shadow AI awareness efforts). Document who owns the intake process, how it is communicated to staff, and how compliance is monitored. Include inventory review as a standing agenda item for your AI Governance Committee."
+        }
+      ],
+      "notes": [],
+      "resources": [
+        { "label": "CHAI Partnership Ecosystem (Platforms)", "detail": "Purpose-built AI governance platforms to support inventory registries" }
+      ]
+    },
+    {
+      "id": "3.7",
+      "title": "Identify and document the tools, resources, and infrastructure available and needed to carry out validation testing and monitoring for relevant AI models, including responsible AI baseline tests.",
+      "whatItMeans": "A model may perform well on benchmark datasets and poorly on your patient population. Validation testing is the process of independently verifying that an AI system performs as expected and does not cause harm in the context of your organization. Solutions may also perform as expected initially but degrade in performance or be subject to misuse over time, and tracking KPIs related to ROI or outcomes often requires longer-term monitoring. Monitoring helps prevent undesirable shifts in performance and use that can impact safety or operational integrity, and helps track KPIs and outcomes over time. A risk-based approach to rigor is recommended; validation and monitoring can be conducted with or without vendor assistance, but the tools and resources must be available. Testing should go beyond accuracy to include usefulness and usability, security/privacy, and clinical workflow integration; at its core, does the solution solve the problem it was intended to solve?",
+      "guidance": [
+        {
+          "heading": "Task 1: Inventory Validation Tools and Expertise",
+          "body": "Document what validation and monitoring capabilities your organization has: internal data science or clinical informatics expertise, access to statistical analysis tools, structured testing frameworks (CHAI T&E Frameworks, AHRQ evaluation toolkits), EHR-based performance reporting, and any external validation partners (academic medical center, regional consortium). Note which AI systems have been validated using which tools and which have not yet been validated. Flag validation gaps, particularly for high-risk clinical AI, as priority remediation items. Validation and monitoring rigor may vary by organization and risk level: some organizations consider a desk review the first step, following it with a small-scale pilot or phased deployment monitoring performance, errors, and satisfaction; others use retrospective data to test performance before the model touches live data streams. Higher-risk solutions should be validated and monitored with greater rigor."
+        },
+        {
+          "heading": "Task 2: Define Required Validation Scope and Testing Resources",
+          "body": "For each AI system, and depending on risk, document what validation and monitoring should cover. Organizations should consider: (1) Usefulness, does the tool improve outcomes in your context; (2) Fairness, does performance differ across subgroups (race/ethnicity, age, sex, language, insurance status); (3) Safety, what are the consequences of incorrect outputs and are fail-safes in place; (4) Transparency, can end users appropriately use, trust, or distrust outputs; and (5) Security/Privacy, does the tool protect PHI. Document who is responsible for each validation dimension and what data samples or testing environments are needed.",
+          "action": "Produce a validation and monitoring requirements document for each AI system specifying required validation and monitoring dimensions, minimum sample sizes and subgroup requirements, who approves results, and any external resources needed (e.g., third-party validation, vendor data provision)."
+        },
+        {
+          "heading": "Task 3: Address the Vendor-Testing Gap and Document Compensating Resources",
+          "body": "Many healthcare organizations lack the data science expertise to conduct rigorous validation independently. Document available options to bridge this gap: (1) require vendors to provide third-party validation reports and monitoring dashboards; (2) partner with a nearby academic medical center, health system, or HCCN to share validation and monitoring resources; (3) use EHR vendor built-in performance reporting and monitoring tools as a starting point for post-pilot evaluation; (4) for vendor-managed cloud AI, contractually require performance reporting disaggregated by key subgroups; (5) partner with a third-party governance service that provides validation testing for health systems during their RFP process; and (6) partner with the vendor to share resources for validation and monitoring. Document which approach is used for each AI system and any gaps that remain."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: What to Do When Validation Fails",
+          "body": "When validation fails, organizations have options: Vendor/Solution remediation, document the specific failure and formally request the vendor/developer address it before wider deployment, with a defined timeline and re-validation criteria. Conditional deployment with enhanced monitoring, deploy in a limited, constrained context with explicit safeguards, heightened monitoring, and a defined re-evaluation date, with conditions documented and enforced. Phased pilot with a defined off-ramp, begin with a structured pilot (single department, limited cohort, fixed time window) with a formal decision gate and pre-defined criteria for halting. Defer pending additional evidence, pause deployment while gathering more data, most appropriate when failure reflects insufficient local data rather than a clear performance problem. Reject the tool, decline deployment entirely, the right answer when failures involve patient safety, systematic bias, or when a vendor refuses transparency or remediation. Organizations should define success and failure thresholds based on solution risk level and use-case-specific considerations."
+        }
+      ],
+      "resources": [
+        { "label": "CHAI T&E Frameworks", "detail": "Structured testing and evaluation frameworks for AI validation" },
+        { "label": "AHRQ evaluation toolkits", "detail": "Evaluation resources for AI validation" }
+      ]
+    },
+    {
+      "id": "3.8",
+      "title": "Identify and document the computing resources available and needed to conduct recurring cybersecurity audits of AI infrastructure; enforce access controls, and HIPAA compliance.",
+      "whatItMeans": "AI infrastructure, the hardware, cloud services, software environments, and networks that power AI systems, represents a distinct and critical governance responsibility. Compromising AI infrastructure can impact clinical decision support, patient safety, and operations at critical moments, expose large volumes of training data, or allow adversaries to manipulate model behavior at scale. Before an organization can conduct effective computing infrastructure audits, it must know what infrastructure it has and what resources are needed to audit it systematically.",
+      "guidance": [
+        {
+          "heading": "Task 1: Inventory Your AI Computing Infrastructure",
+          "body": "Before you can audit AI computing infrastructure, you must know what it consists of. Maintain a computing resource inventory documenting: physical hardware (servers, GPUs, AI accelerators) used for AI training or inference; cloud service dependencies (which AI systems run on AWS, Azure, Google Cloud, or private cloud); software environments and dependencies (libraries, frameworks, containers); network connections between AI systems and clinical data sources; and third-party API integrations. Many organizations overlook this step, treating AI infrastructure as just IT infrastructure; AI workloads have distinct characteristics (large data volumes, specialized hardware, API-heavy architectures) that may not be captured by standard IT asset management."
+        },
+        {
+          "heading": "Task 2: Identify Audit Resources and Define Audit Scope",
+          "body": "Document what resources are available to audit AI computing infrastructure: internal IT security staff, external security firm, SIEM (Security Information and Event Management) platform, and automated monitoring tools. Define audit scope: (1) access control review, who has access to AI models, training data, and inference environments; (2) patch and vulnerability management, are AI software dependencies kept up to date; (3) backup and recovery, can AI systems be restored after ransomware or system failure and what is the RTO; and (4) logging and monitoring, are AI system activities logged to enable anomalous behavior detection. Document gaps between required audit scope and available resources."
+        },
+        {
+          "heading": "Task 3: Align Computing Resources with HIPAA and Business Continuity",
+          "body": "Document how AI computing infrastructure is incorporated into your broader HIPAA Security Rule compliance program (HIPAA Technical Safeguard requirements apply fully to AI infrastructure). Ensure AI systems are incorporated into Business Continuity and Disaster Recovery (BCDR) plans; the failure of a clinical AI system during an outage should be anticipated, not improvised. Document which AI systems are covered under vendor Business Associate Agreements, what recovery procedures exist for each AI system, and what computing resources are reserved for AI system restoration."
+        }
+      ],
+      "notes": [],
+      "resources": []
+    },
+    {
+      "id": "3.9",
+      "title": "Establish an AI workforce competency framework (or related document) that defines: roles and responsibilities of AI governance personnel, minimum qualifications and/or certification. Include ongoing training programs to update personnel on governance concepts such as AI safety and bias mitigation.",
+      "whatItMeans": "Governance controls without clear human ownership do not get implemented. Organizations consistently identified roles and responsibilities, both internal and contracted, as the area they struggle with most, including defining competencies for who does what in AI governance. This control asks organizations to build a structured, documented answer: who is responsible for AI governance activities, what qualifications or training they need, and how the organization ensures those capabilities are maintained over time. It is typical that there will be variation in who owns activities like vendor AI evaluations or security assessments, but a competency framework and RACI matrix make these accountabilities explicit and sustainable.",
+      "guidance": [
+        {
+          "heading": "Task 1: Define AI Governance Roles and Responsibilities",
+          "body": "Document the roles involved in AI governance and their specific responsibilities. Roles commonly include: AI Governance Committee Chair or lead; Clinical AI Champion(s) (by department or care area); AI Inventory Owner; AI Security Lead (often IT or CISO function); Compliance/Legal representative; and Vendor Management Lead. For each role, document who currently fills it (by title, not name), their specific governance responsibilities, and whether the role is staffed, shared, or a gap. Consider using a RACI matrix (Responsible, Accountable, Consulted, Informed) to make ownership explicit for each control in this playbook.",
+          "action": "Produce a Governance Roles and Responsibilities document (or RACI matrix) mapping each Domain 3 control to a responsible role. This document becomes the accountability anchor for your governance program."
+        },
+        {
+          "heading": "Task 2: Define Minimum Qualifications and Competencies",
+          "body": "For each AI governance role, document minimum qualifications or competencies. These need not require formal certification for most roles, but should be explicit. Examples: AI Inventory Owner, familiarity with IT asset management and contract management; AI Security Lead, existing cybersecurity expertise plus AI-specific threat awareness (OWASP AI Security Top 10, MITRE ATLAS); Clinical AI Champion, clinical domain expertise, AI literacy training, CHAI Responsible AI principles; Compliance Representative, HIPAA expertise, working knowledge of FDA AI guidance, awareness of emerging state AI regulations. For organizations subject to state AI regulations (e.g., Texas requiring AI training), document those requirements and how the competency framework addresses them."
+        },
+        {
+          "heading": "Task 3: Establish Ongoing AI Governance Training Programs",
+          "body": "AI governance is not a static skill set; the technology, regulatory environment, and risk landscape evolve continuously. Document a plan for ongoing training of AI governance personnel: (1) initial onboarding training for new governance personnel; (2) annual refresher training covering updates to AI safety practices, bias mitigation, and regulatory changes; (3) role-specific training pathways (clinical champions may need different training than IT security staff); and (4) resources for training, such as CHAI educational materials, AMA AI guidance, academic CME programs on health AI, and vendor-specific training. Track completion and tie training to governance role renewal."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: Highly Recommended Human Resources Controls",
+          "body": "Controls related to Human Resources (3.9 and 3.10) did not originally meet the cutoff (>=67%) for inclusion based on must-have determination from both governance platforms and health systems; however, during playbook work group feedback (Phase 2 feedback), it was determined that these should be included. They are therefore highly recommended but not required."
+        }
+      ],
+      "resources": [
+        { "label": "Sample RACI for Domain 3: Organizational Resources", "detail": "Template mapping Domain 3 controls to responsible roles" }
+      ]
+    },
+    {
+      "id": "3.10",
+      "title": "Identify when clinicians and staff need to be trained on specific AI solutions prior to implementation; also, determine if certain AI solutions require regular training/competency assessments.",
+      "whatItMeans": "AI solutions do not deliver safe, effective care on their own; they depend on clinical users who understand how to interpret their outputs, recognize their limitations, and know when not to rely on them. Workshop participants, including representatives from organizations with active AI governance programs, emphasized that clinician time is constrained, making training requirements that are poorly designed or disproportionate to risk likely to fail. This control asks organizations to develop a structured, risk-tiered approach: identifying which AI solutions require training before use, what that training should cover, and whether ongoing competency assessment is warranted. For further details, refer to the Domain 4.5 Education, Training, and Feedback Playbook.",
+      "guidance": [
+        {
+          "heading": "Task 1: Identify AI Solutions Requiring Pre-Implementation Training",
+          "body": "For each AI system, determine whether pre-implementation training is required for clinical users or operational staff. Not all AI solutions require formal training; a scheduling optimization tool may need only basic orientation, while a clinical decision support tool used at the bedside may require formal clinical training and competency demonstration. Document the training requirement for each AI system in the AI inventory (see Control 6) at the time of deployment review. Factors that increase training necessity: direct clinical decision support, outputs that clinicians may over-rely on, novel interfaces or workflows, high-risk patient populations, or evidence of common misinterpretation in literature."
+        },
+        {
+          "heading": "Task 2: Define Training Content and Format by AI Solution",
+          "body": "For each AI solution requiring training, document what the training should cover: (1) what the AI does and does not do (intended use and out-of-scope uses); (2) how to interpret the tool's outputs, including confidence scores or probability estimates; (3) known limitations and failure modes (when to distrust the output); (4) what action clinicians should take if the output appears incorrect or unusual; (5) how to report performance concerns or adverse events related to the AI tool; and (6) applicable regulatory requirements (e.g., documentation requirements for AI-assisted decisions). Where vendor training materials are available, evaluate them against these criteria and supplement where needed."
+        },
+        {
+          "heading": "Task 3: Determine Ongoing Training and Competency Assessment Requirements",
+          "body": "Some AI solutions warrant periodic retraining or competency assessment, particularly when the AI model is updated, when clinical evidence about the tool's performance changes, or when the clinical context of use shifts. Document for each AI solution: whether ongoing training is required, at what cadence (annual, following model updates, following significant clinical events), whether formal competency assessment is warranted, and who is responsible for managing training completion. For high-risk clinical AI, consider mirroring the annual check-in model (similar to IRB continuing review) in which ongoing clinical value, user feedback, and usage statistics are reviewed at defined intervals. Training boosters may be required if monitoring reveals misuse or lack of use."
+        }
+      ],
+      "notes": [],
+      "resources": [
+        { "label": "Domain 4.5: Education, Training, and Feedback Playbook", "detail": "Further detail on clinician and staff training for AI solutions" }
+      ]
+    }
+  ],
+  "challenges": [
+    {
+      "challenge": "Data Infrastructure Costs",
+      "details": "High upfront costs and complexity of upgrading legacy systems to support AI; particularly acute for smaller organizations.",
+      "mitigation": "Start with EHR-native or vendor-managed cloud AI to leverage existing infrastructure before investing in custom infrastructure."
+    },
+    {
+      "challenge": "Data Security Complexity",
+      "details": "Maintaining security standards across AI systems is complex, particularly for generative AI that may output unexpected content containing PHI.",
+      "mitigation": "Require vendors to document their security architecture and provide SOC 2 reports; apply output filtering for generative AI."
+    },
+    {
+      "challenge": "Security Assessment Restrictions",
+      "details": "Vendors frequently restrict or decline permission for penetration testing and vulnerability scans.",
+      "mitigation": "Include testing rights in contract language at the procurement stage; retrofitting contracts is significantly harder."
+    },
+    {
+      "challenge": "Shadow AI",
+      "details": "Staff use of unauthorized AI solutions (public generative AI, consumer tools) is widespread and difficult to detect.",
+      "mitigation": "Focus AI policy dissemination on making the governance process easy and visible; create a simple, low-friction intake pathway so staff want to use the official process."
+    },
+    {
+      "challenge": "Staffing and Expertise Gaps",
+      "details": "Shortage of staff with both technical and governance expertise; particularly acute in smaller organizations and for specialized skills like AI security and bias evaluation.",
+      "mitigation": "Leverage shared services models, regional health system consortia, and primary care/health center controlled networks. Working with regional organizations interested in similar solutions can reduce or share burden, and sharing learnings across trade and membership organizations can help."
+    },
+    {
+      "challenge": "Immature AI Cybersecurity Tools",
+      "details": "Commercial tools for AI-specific security testing (adversarial robustness, model theft detection) are less mature than traditional IT security tools.",
+      "mitigation": "Use existing frameworks to structure evaluations even where dedicated tools don't yet exist."
+    },
+    {
+      "challenge": "Computing Resource Documentation",
+      "details": "AI computing infrastructure is frequently underdocumented or not tracked separately from general IT assets.",
+      "mitigation": "Start with a simple AI infrastructure addendum to existing IT asset management processes."
+    },
+    {
+      "challenge": "Documentation Burden",
+      "details": "Data scientists and clinical staff resist detailed documentation requirements as burdensome.",
+      "mitigation": "Integrate documentation into existing workflows (e.g., auto-populate model card fields from MLOps platforms); start with minimum viable fields and expand over time."
+    },
+    {
+      "challenge": "Outdated Documentation",
+      "details": "Vendors and developers may not always communicate updates to their AI systems, rendering model cards and registry information outdated.",
+      "mitigation": "Make notification of material changes a contractual obligation at procurement rather than relying on vendor goodwill. AI vendor contracts and BAAs should include a defined notification SLA requiring the vendor to notify the organization within a specified timeframe whenever a material change occurs or a new version is deployed. Material changes should be explicitly defined to include changes to intended use, scope of use, or out-of-scope uses, added features, known performance changes or degradations, and changes to underlying infrastructure or subprocessors. Because many AI solutions are updated frequently, it is often not feasible to update organizations every time training data is updated or model changes are made."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Michigan Medicine - Model Card Library (Academic Medical Center)",
+      "body": "Michigan Medicine's Clinical Integration Center (CIC) has published a Model Card Library documenting AI models approved for use across the health system. Hosted on an internal SharePoint list, the library includes 24 models and captures standardized information about each AI system's purpose, performance metrics, ethical considerations, and limitations. The CIC requires model card completion as part of the endorsement process for any AI system brought forward for clinical use. (Source: Health AI Partnership, 'Building Transparency: Artificial Intelligence Model Cards Inventory,' May 29, 2025.)"
+    },
+    {
+      "title": "Mercy - Vendor Model Card Requirement (Large Multi-State Health System)",
+      "body": "Mercy's Responsible AI team stated that their procurement process requires completed model cards from vendors and internal developers of AI solutions procured or used within their system."
+    },
+    {
+      "title": "Intermountain Health - Centralized AI Inventory (Large Integrated Health System)",
+      "body": "Intermountain Health manages a centralized AI inventory of more than 300 active AI solutions and over 4,000 automated processes. The organization established a Data Science and Artificial Intelligence Center of Excellence to oversee AI governance, maintain inventory currency, and ensure ethical standards are applied consistently across deployments. Its governance-led approach is explicitly designed to scale AI oversight across a large, geographically distributed system. (Source: Healthcare IT News, March 2025; Becker's Hospital Review, November 2025.)"
+    },
+    {
+      "title": "AltaMed Health Services - FQHC AI Review",
+      "body": "AltaMed Health Services, a large FQHC network serving Southern California, integrated an AI-based predictive algorithm directly within its EHR workflow. The initiative is led by AltaMed's Medical Director of Clinical Informatics, who oversees vetting and approving new AI solutions, a role analogous to an AI inventory governance function. AltaMed illustrates how FQHCs with dedicated clinical informatics leadership can implement structured AI review processes at scale. (Source: Healthcare IT News, November 18, 2025.)"
+    },
+    {
+      "title": "Stale Application - Why Monitoring Matters",
+      "body": "One organization shared that an AI solution for ECG interpretation stopped working after an ECG machine was replaced because the model was triggered on hardware metadata. No one noticed for 6 months; the software license continued to be paid even though the solution was silently inactive and risk predictions stopped reaching the EHR. This illustrates how AI solutions can silently stop working when monitoring is not ongoing or relies purely on manual checks."
+    },
+    {
+      "title": "Annual Evaluation Requirements - Academic Medical Center",
+      "body": "A large academic medical center requires a mandatory annual evaluation of all deployed AI solutions that includes: (1) a stakeholder check-in to confirm ongoing value; (2) self-reporting of issues or red flags modeled after an IRB annual review approach; and (3) review of usage statistics and outcome variables where applicable. This defined-interval review goes beyond ongoing performance and bias monitoring, serving as an opportunity to evaluate whether the solution is still in use, having the intended impact, whether a better solution is available, or how it may need to be improved."
+    }
+  ],
+  "keyTakeaways": [
+    "AI systems depend on governed resources, data infrastructure, tooling, computing capacity, human expertise, and documentation, and these must be intentionally accounted for, documented, and secured.",
+    "Take a risk-based approach: not all AI solutions need the same rigor in documentation, evaluation, or monitoring, which reduces burden and allocates resources appropriately.",
+    "AI introduces security risks beyond traditional IT, including re-identification, data poisoning, model inversion, and indirect prompt injection, with stakes rising as AI becomes agentic.",
+    "Model cards (such as CHAI's Applied Model Card) and an AI inventory registry are core documentation tools; linking them and requiring completion before deployment supports accountability and combats shadow AI.",
+    "Negotiate security testing, validation reporting, and material-change notification rights in contracts at procurement; retrofitting contracts later is significantly harder.",
+    "Clear human ownership matters: a competency framework and RACI matrix make governance accountabilities explicit, and risk-tiered training prepares clinicians to use AI safely."
+  ],
+  "quiz": [
+    {
+      "q": "Which framework does the playbook describe as the most appropriate and realistic, free, and tiered option designed for smaller, limited-resource healthcare organizations?",
+      "options": [
+        "HITRUST CSF Certification",
+        "SOC 2 Type II",
+        "HHS 405(d) Health Industry Cybersecurity Practices (HICP)",
+        "NIST Cybersecurity Framework 2.0"
+      ],
+      "answer": 2,
+      "explanation": "The CHC note states HHS 405(d) HICP was explicitly designed with limited-resource providers in mind, provides a tiered approach, and is free."
+    },
+    {
+      "q": "What is 'indirect prompt injection' as described in Control 3.1?",
+      "options": [
+        "Adversaries extracting training data through repeated model queries",
+        "Malicious or accidental instructions embedded in clinical free-text fields that an AI later processes and may act on",
+        "Manipulating training data to degrade model performance",
+        "Re-identifying de-identified patients from model outputs"
+      ],
+      "answer": 1,
+      "explanation": "The playbook defines indirect prompt injection as adversarial content planted in clinical free-text (chief complaints, messages, referral notes) that an AI may treat as legitimate guidance and act on."
+    },
+    {
+      "q": "According to the model card guidance, what practice makes a model card most useful?",
+      "options": [
+        "Maintaining it as a standalone document separate from other systems",
+        "Storing it only in the developer's repository",
+        "Linking it to the AI inventory registry",
+        "Publishing it in peer-reviewed literature"
+      ],
+      "answer": 2,
+      "explanation": "Task 3 of Control 3.5 states model cards are most useful when linked to the AI inventory registry, allowing quick access during reviews, investigations, and committee meetings."
+    },
+    {
+      "q": "The playbook recommends which approach to setting the level of rigor for validation, monitoring, and documentation across AI solutions?",
+      "options": [
+        "Apply identical maximum rigor to every AI solution",
+        "Take a risk-based approach so rigor scales with risk",
+        "Defer entirely to each vendor's recommendation",
+        "Only document solutions that are internally developed"
+      ],
+      "answer": 1,
+      "explanation": "The playbook repeatedly recommends a risk-based approach, noting not all solutions need the same rigor, which reduces burden and allocates resources appropriately."
+    },
+    {
+      "q": "What is the recommended mitigation for vendors restricting penetration testing and vulnerability scans?",
+      "options": [
+        "Avoid deploying any vendor-managed AI",
+        "Conduct testing without vendor permission",
+        "Include testing rights in contract language at the procurement stage",
+        "Rely solely on internal staff to perform all scans"
+      ],
+      "answer": 2,
+      "explanation": "The challenges table advises including testing rights in contract language at procurement because retrofitting contracts is significantly harder."
+    },
+    {
+      "q": "Why is monitoring important, per the 'stale application' real-world example?",
+      "options": [
+        "It guarantees vendors will lower licensing costs",
+        "AI solutions can silently stop working without anyone noticing, as when an ECG model failed for 6 months after a machine was replaced",
+        "It is only needed for generative AI tools",
+        "It replaces the need for pre-deployment validation"
+      ],
+      "answer": 1,
+      "explanation": "The example describes an ECG interpretation model that silently stopped working for 6 months after a hardware change while the license kept being paid, showing why ongoing monitoring matters."
+    },
+    {
+      "q": "What tool does Control 3.9 recommend to make AI governance accountabilities explicit for each control?",
+      "options": [
+        "A RACI matrix (Responsible, Accountable, Consulted, Informed)",
+        "A SOC 2 Type II report",
+        "A datasheet for datasets",
+        "A MITRE ATLAS threat matrix"
+      ],
+      "answer": 0,
+      "explanation": "Task 1 of Control 3.9 recommends using a RACI matrix to make ownership explicit for each control and produce a roles and responsibilities document as the accountability anchor."
+    }
+  ],
+  "checklist": [
+    { "id": "3-c1", "text": "Complete a security gap analysis comparing current AI data handling against HIPAA Security Rule requirements and at least one additional recognized framework, prioritizing gaps by risk level.", "control": "3.1" },
+    { "id": "3-c2", "text": "Document encryption at rest and in transit for each AI system, including model artifacts, training data backups, and inference logs, and obtain vendor encryption documentation in procurement.", "control": "3.1" },
+    { "id": "3-c3", "text": "Complete a capabilities inventory of security assessment and vulnerability scanning tools and flag AI systems that cannot currently be scanned as gaps.", "control": "3.2" },
+    { "id": "3-c4", "text": "Define and document a minimum security assessment cadence (pre-deployment, annual, after significant changes, after incidents) and document compensating controls where direct assessment is not possible.", "control": "3.2" },
+    { "id": "3-c5", "text": "Maintain comprehensive, traceable records of AI-related assets including datasets, models, tools, versions, and configurations.", "control": "3.3" },
+    { "id": "3-c6", "text": "Produce an AI cybersecurity evaluation capabilities inventory and include AI security evaluation rights as a required contract provision for vendors.", "control": "3.4" },
+    { "id": "3-c7", "text": "Adopt and customize a standard model card template (e.g., CHAI Applied Model Card) and establish a completion workflow, making completion a prerequisite for deployment approval.", "control": "3.5" },
+    { "id": "3-c8", "text": "Define the scope and minimum fields of an AI inventory registry and select an available tool to maintain it.", "control": "3.6" },
+    { "id": "3-c9", "text": "Document a shadow AI detection process including a required intake, an annual audit cycle, and a staff reporting mechanism, with inventory review as a standing AI Governance Committee agenda item.", "control": "3.6" },
+    { "id": "3-c10", "text": "Produce a validation and monitoring requirements document for each AI system covering usefulness, fairness, safety, transparency, and security/privacy, with sample sizes, approvers, and external resources needed.", "control": "3.7" },
+    { "id": "3-c11", "text": "Maintain an AI computing infrastructure inventory (hardware, cloud dependencies, software environments, network connections, third-party APIs) and incorporate AI systems into HIPAA compliance and BCDR plans.", "control": "3.8" },
+    { "id": "3-c12", "text": "Produce a Governance Roles and Responsibilities document or RACI matrix mapping each Domain 3 control to a responsible role, with minimum qualifications defined per role.", "control": "3.9" },
+    { "id": "3-c13", "text": "Establish ongoing AI governance training (onboarding, annual refreshers, role-specific pathways) and track completion tied to role renewal.", "control": "3.9" },
+    { "id": "3-c14", "text": "For each AI solution, determine and document pre-implementation training requirements, training content, and any ongoing competency assessment cadence in the AI inventory at deployment review.", "control": "3.10" }
+  ]
+}

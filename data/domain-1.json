@@ -1,0 +1,271 @@
+{
+  "id": "domain-1",
+  "code": "1",
+  "type": "domain",
+  "title": "AI Policy",
+  "fullTitle": "Domain 1: AI Policy",
+  "tagline": "Guiding responsible AI adoption",
+  "summary": "This playbook guides Healthcare Delivery Organizations through developing a formal, operational AI policy that establishes clear accountability and defines the scope of AI governance. It covers securing executive buy-in, defining key AI concepts and scope, and assigning designated oversight so the policy stays current as the technology and regulatory landscape evolve.",
+  "atAGlance": [
+    "Formalize Documentation & Secure Executive Buy-in",
+    "Define Key AI Concepts & Scope",
+    "Assign Oversight & Maintain Policy"
+  ],
+  "overview": "This Domain 1: AI Policy Playbook is designed to guide HDOs through the steps of developing a formal, operational AI policy that establishes clear accountability and defines the scope of AI governance within the organization. It offers actionable guidelines, real-world examples, and essential tools to navigate the complexities of modern governance. Baseline operational controls were consensus-defined by Healthcare Delivery Organizations (HDOs) as 'must-haves' for health AI governance; the accompanying implementation guidance offers suggestions based on known practices, and it is assumed that implementation will differ based on organizational goals, resources, and maturity.",
+  "estimatedMinutes": 18,
+  "controls": [
+    {
+      "id": "1.1",
+      "title": "Develop a formal AI Policy document, approved by organizational leadership, and make accessible to all relevant staff.",
+      "whatItMeans": "A formal, organization-wide policy standardizes the ethical and safe development (when applicable), evaluation, implementation, use, and monitoring of AI solutions. Establishing it requires executive sponsorship, cross-functional review and approval, and effective dissemination so that all relevant staff can find and apply it.",
+      "guidance": [
+        {
+          "heading": "Task 1: Secure Executive Commitment",
+          "body": "Policy development requires executive sponsorship to ensure compliance and resource allocation. If necessary, address the challenge of change management in leadership by preparing a business case focused on risk mitigation, protecting the workforce, and patient safety, not just technology.",
+          "action": "Schedule strategic planning sessions and one-on-one meetings with the CEO, CMO, CNO, CNE, or CIO (or related roles) to secure written commitment and an initial budget (or resource repurposing) for governance. This commitment is necessary for subsequent executive approval."
+        },
+        {
+          "heading": "Task 2: Obtain Formal Approval",
+          "body": "The draft policy should undergo cross-functional review with legal/compliance, IT, ethics, operations, and clinical teams to ensure it does not conflict with existing organizational policies (e.g., cybersecurity or data governance) or existing state, local, or federal requirements (see Control 2 implementation guidance for more on what is important to include in a policy). Obtain approval from the highest level of organizational leadership (e.g., the Board or Executive Committee). Consider engaging your defined governance body to help with the development and approval of the policy (see Domain 2: Organizational Structures Playbook).",
+          "artifact": "Obtain executive leadership approval for the final AI policy document and log this approval."
+        },
+        {
+          "heading": "Task 3: Ensure Accessibility & Inform Staff",
+          "body": "Once approved, the policy should be disseminated and accessible to all relevant staff, and communication should effectively convey the value of the policy. Beyond establishing a policy, it may be important to develop processes for its implementation, adoption, and enforcement, as appropriate. This may include adding incentives and safeguards to ensure the policy is being followed, developing methods for identifying breaches, hosting staff town halls to answer questions and concerns, and embedding AI policy training into standing training processes.",
+          "action": "Publish the final AI policy to all staff via internal portals, the organizational website, and incorporate key sections into role-specific training materials for relevant staff."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: Prioritization for Securing Executive Buy-in",
+          "body": "Executive investment in establishing an AI governance process and program can face several challenges, due to resource constraints, low AI literacy/trust, different motivating factors, or general change management concerns. Given the multi-stakeholder nature of effective AI governance, it may be necessary to gain buy-in from executives across multiple departments (e.g., CEO, Innovation, IT, Operations, Clinical), and approaches should ideally be personalized to each executive role and their priorities. Steps that have helped organizations gain executive buy-in include: (1) Leading with organizational risk rather than a pitch for new technology, framing governance as enabling patient safety protection, workforce protection, regulatory and liability risk mitigation, reputational risk prevention, financial risk prevention, and bias mitigation. (2) Using real failure stories and near-misses, since examples of AI failure, misuse, or unintended consequences (internal or external) make the risk tangible and urgent. (3) Demonstrating how governance can lead to faster and safer adoption, not slower, by enabling triage of low-risk solutions, speeding up safe approvals, and preventing bottlenecks caused by ad-hoc reviews. (4) Showing how governance protects clinicians and staff by clarifying responsibility and protecting clinicians, patients, and staff from unsafe AI solutions or unsafe use of AI solutions; workforce impacts (burnout, trust in AI, workflow disruption, and accountability burden on clinicians) were repeatedly cited as a strong executive motivator. (5) Providing clear Return on Investment (ROI) and Value on Investment (VOI) framing tied to risk and sustainability, focused on avoiding costly failures, reducing rework and failed pilots, protecting investments by stopping poor AI solutions early, improving prioritization of limited capital, and the workforce impacts above."
+        },
+        {
+          "title": "Note: Getting In Front of Shadow AI",
+          "body": "When disseminating AI policies, repetition and approachable forums to share questions and concerns are key. Some organizations assign an appropriate champion to take the policy to department and staff town halls and meetings to inform staff; others include a policy attestation as part of dissemination to ensure relevant staff have seen the policy and understood its implications. This dissemination process may also be a good opportunity to attach a 'usage request form' to identify things like shadow AI. Shadow AI is any AI system, feature, or capability that is developed, procured, embedded, or used by staff without going through the organization's established AI intake, risk assessment, and approval processes. Examples include: a department using a public generative AI tool to summarize patient notes; a vendor turning on an AI feature inside the EHR or another system without a separate governance review; a team building a small prediction or triage model locally using operational or clinical data; staff uploading documents or data into third-party AI solutions outside approved systems; and use of copilot or direct-to-consumer AI products to assist with tasks at work. A usage request form can help organizations identify (a) which AI solutions are currently being used by staff (a starting place for testing out the AI policy and governance process) and (b) which AI solutions are being requested by staff. Other complementary methods for identifying shadow AI include network-level and data loss prevention controls that identify, monitor, and block the unauthorized sharing, transfer, or use of sensitive information. When AI solutions are included as part of an update/embedded product within an existing vendor platform (e.g., EHR), it may be important to update or add an addendum to existing contractual terms or internal standard operating procedures to ensure appropriate notification and governance due diligence (see Domain 4.4: Third Party Management Playbook)."
+        }
+      ],
+      "resources": []
+    },
+    {
+      "id": "1.2",
+      "title": "Define key concepts in the AI Policy (e.g., definition of AI, scope of AI solution use, AI approval process).",
+      "whatItMeans": "An AI policy should define the concepts and scope that determine which solutions require governance and how they are approved. Clear definitions and a defined scope reduce ambiguity, support a risk-based approach, and help staff know when and how the policy applies.",
+      "guidance": [
+        {
+          "heading": "Minimum Policy Sections",
+          "body": "At minimum, an AI policy should include the following sections. To avoid developing overly restrictive AI policies early, organizations new to their AI governance journeys might consider including just the minimum policy sections with high-level, flexible descriptors, and updating with greater detail as their organization and capabilities mature.",
+          "steps": [
+            "1. Introduction & Purpose",
+            "2. Scope & Applicability: Description of when/which tools require governance (internally developed, vendor developed, system embedded, clinical, research, operational, administrative, etc.) and when they do not, as well as a description of permitted and prohibited uses (e.g., prohibition of use of PHI in public AI tools).",
+            "3. Relevant Definitions & Terminology",
+            "4. Governance Structure: Who is involved in the governance committee, how it is structured, how reporting occurs, and how often they meet (see Domain 2: Organizational Structures Playbook for which roles and responsibilities are important to include here).",
+            "5. Responsible AI Lifecycle Management: A description of the risk-based governance processes and procedures for approval across the AI lifecycle, including intake and monitoring documentation requirements for vendors/development teams (see Subdomain 4.1: AI Lifecycle Management and Subdomain 4.4: Third Party Management Playbooks)."
+          ]
+        },
+        {
+          "heading": "Ingestion Modalities & Differentiating by AI Type",
+          "body": "AI solutions enter organizations through different ingestion modalities, and governance requirements should reflect those differences (see the Background Context for Subdomain 4.1: Responsible AI Lifecycle Management Playbook for more on each ingestion modality). In alignment with a risk-based approach, organizations may want to differentiate policy considerations across different types of AI (e.g., traditional machine learning, generative AI, agentic AI) or different levels of decision autonomy (e.g., fully autonomous agentic solutions that make decisions versus those that make recommendations that a human ultimately decides on). Other sources, such as the AMA's Governance for Augmented Intelligence Guide, include policy components such as risks of AI use, recording retention policy, transparency guidelines for patients/users, and training requirements. Some of these additions may be more use-case specific and variable, and may be more appropriate as updates to new or existing policies and standard operating procedures (e.g., recording retention as part of a data management policy, transparency as part of an existing consent or disclosure policy). Where possible, update existing processes, policies, and procedures to minimize resource strain."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: Risk-Based Approach",
+          "body": "It is recommended that organizations take a risk-based approach to governance, identifying what kinds of solutions are in or out of scope of formal governance and the rigor of governance required depending on the risk of the AI solution. The 'Scope' and 'Governance Structure' sections of the policy should help individuals know which solutions will need to go through a governance/approval process, and if governance applies, how triage of solutions will go. There are different ways organizations approach this, but the benefit of a risk-based process is that it reduces burden on the governance structure and ensures the right information is gathered early to avoid bottlenecks in the future. An example risk-based process is available from Tampa General Hospital. The same is true for governance structures: it may not be feasible to include an entirely separate committee responsible for intake, evaluation, and monitoring of AI solutions, but identifying which roles might be required for different parts of AI lifecycle management is important."
+        },
+        {
+          "title": "Note: Definitions Vary by Context of Use",
+          "body": "Even across regulatory and standard frameworks, there is considerable variability in how the term 'Artificial Intelligence' is defined, in part due to differences in their focus (e.g., regulatory, risk management, ethics, health IT certification). Definitions therefore vary by context of use, and a list of commonly used terms and definitions is available for reference."
+        },
+        {
+          "title": "Recommended Reading: Health Systems Only Govern the Tip of the Iceberg",
+          "body": "Recommended reading on the scope of AI governance in health systems: 'Health Systems Only Govern the Tip of the Iceberg.'"
+        }
+      ],
+      "resources": [
+        { "label": "Policy Worksheet with Examples", "detail": "CHAI Tools and Resources" },
+        { "label": "CHAI Partnered Governance Platforms", "detail": "CHAI Tools and Resources" },
+        { "label": "Illustrative Examples of how policies can evolve across maturity", "detail": "CHAI Tools and Resources" },
+        { "label": "AMA Governance Playbook (Step 4 Policy)", "detail": "Other resources to help with AI policy development" },
+        { "label": "AI Career Pro Policy Development Resources by James Kavanagh", "detail": "Other resources to help with AI policy development" },
+        { "label": "Developing AI Policies for Public Health Organizations: A Template & Guidance", "detail": "Other resources to help with AI policy development" },
+        { "label": "Example Responsible AI Policy", "detail": "Other resources to help with AI policy development" },
+        { "label": "HCA Healthcare: Responsible AI Policy", "detail": "Other resources to help with AI policy development" }
+      ]
+    },
+    {
+      "id": "1.3",
+      "title": "Establish an appropriate individual or individuals with designated oversight for policy changes.",
+      "whatItMeans": "Policies without a named owner tend to be updated informally, inconsistently, or not at all. Control 1.3 ensures that responsibility for maintaining the AI policy is explicitly assigned, not assumed. A designated policy owner creates a clear point of accountability for initiating reviews, incorporating regulatory or operational changes, and ensuring the policy remains aligned with the organization's evolving AI portfolio. Without this role, even well-written policies can become outdated.",
+      "guidance": [
+        {
+          "heading": "Implementation Steps",
+          "body": "The rapidly evolving landscape of AI regulations necessitates review and maintenance of AI and related policies. Designated oversight ensures timely updates are triggered by changes in laws, new AI adverse events, or new/emerging technologies. For example, while traditional machine learning technologies have been around for many years, generative AI and LLM-based technologies only became more common in the last few years, requiring definitions and scope to be updated; the same will likely be true as agentic AI becomes more widely adopted in healthcare.",
+          "steps": [
+            "1. Designate someone to oversee AI policy changes: this individual should ideally be a senior leader with expertise in digital health, AI, or legal and compliance.",
+            "2. Establish a regular review cadence: define what triggers a policy review and update. Policies should, at minimum, be reviewed annually. Other triggers may include when new federal or state AI laws are passed, or adverse events arise where AI was used.",
+            "3. Document changes: use version control and log what was changed, why the change was made, and who approved it and when, for accountability and auditability.",
+            "4. Communicate changes to necessary stakeholders."
+          ]
+        }
+      ],
+      "notes": [],
+      "resources": [
+        { "label": "Pacific AI Policies Suite", "detail": "Resource for tracking regulatory policies and updates (healthcare inclusive, but not exclusive)" },
+        { "label": "Manatt Health AI Policy & Regulatory Tracker", "detail": "Resource for tracking regulatory policies and updates" }
+      ]
+    }
+  ],
+  "challenges": [
+    {
+      "challenge": "Rapidly Evolving Landscape",
+      "details": "Difficulty in keeping policies current due to fast-moving regulatory and product changes.",
+      "mitigation": "Use a modular policy structure that separates stable principles from technology-specific guidance, so only targeted sections need updating. Assign a policy owner to monitor regulatory changes on a defined cadence (e.g., semi-annual review)."
+    },
+    {
+      "challenge": "Accessibility and Communication",
+      "details": "Challenge of making policies accessible and communicating their value effectively.",
+      "mitigation": "Create tiered policy materials: a full governance document, a plain-language staff summary, and role-specific one-pagers for clinical and executive audiences. Pair policy with decision trees that help staff determine whether and how the policy applies to a specific tool. Designate departmental AI liaisons to serve as translators and maintain a recurring communication cadence."
+    },
+    {
+      "challenge": "Leadership Engagement and Literacy",
+      "details": "Low AI literacy in leadership hinders endorsement and commitment.",
+      "mitigation": "Establish a recurring AI literacy program for board and C-suite (e.g., annual education day, quarterly committee updates). Frame governance in terms leadership already owns: patient safety risk, regulatory liability, and reputational exposure. Use real-world AI failure case studies as evidence and connect governance metrics to existing organizational performance dashboards."
+    },
+    {
+      "challenge": "Scope and Granularity",
+      "details": "Balancing scope (all AI vs genAI) and granularity (high-level vs detailed).",
+      "mitigation": "Build a tiered structure: one universal high-level policy covering all AI, with supplemental annexes for higher-risk categories (e.g., GenAI, clinical decision support). Use risk stratification to calibrate documentation and review burden to the risk level of the tool, avoiding full review requirements for low-risk administrative solutions. Pair with a scope decision tree to reduce interpretive ambiguity."
+    },
+    {
+      "challenge": "Alignment with Existing Policies",
+      "details": "Ensuring AI Policy does not conflict with cybersecurity, safety, quality, or data governance policies.",
+      "mitigation": "Conduct a policy alignment audit before finalizing, mapping AI policy provisions against existing cybersecurity, data governance, quality oversight, and patient safety policies. Involve cross-functional stakeholders (IT security, legal, compliance, clinical informatics, quality, etc.) in drafting. Use explicit cross-referencing language to defer to existing domain policies rather than restating or contradicting them, and assign a policy coordinator to maintain alignment over time."
+    },
+    {
+      "challenge": "Defining AI Concepts",
+      "details": "Lack of consensus on formal and operational definitions of AI.",
+      "mitigation": "Anchor definitions to an established external standard (e.g., NIST AI RMF, ISO/IEC 22989:2022, FDA definitions, academic/industry literature) and acknowledge that definitions are subject to revision. Supplement formal definitions with a practical decision tree translating the definition into yes/no questions staff can apply to a specific tool. Include illustrative examples of what is and is not in scope to reduce interpretive variance."
+    },
+    {
+      "challenge": "Maintenance and Oversight",
+      "details": "Burden of frequent review, re-evaluation, oversight, sunset clauses, and change logs.",
+      "mitigation": "Assign named policy ownership with a documented review calendar. Use a tiered review schedule (lightweight annual check vs. comprehensive biennial review). Maintain a standardized change log within the document. Use language that triggers a required review, not automatic expiration, to prevent the policy from becoming outdated without deliberate action."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Varying Definitions of 'Artificial Intelligence' Across Frameworks",
+      "body": "Definitions of AI vary considerably across regulatory and standards frameworks. FDA (2024): a machine-based system that can, for a given set of human-defined objectives, make predictions, recommendations, or decisions influencing real or virtual environments; such systems use machine- and human-based inputs to perceive environments, abstract perceptions into models through automated analysis, and use model inference to formulate options for information or action (FDA Digital Health and Artificial Intelligence Glossary). NIST AI RMF (2023): engineered or machine-based systems that can, for a given set of objectives, generate outputs such as predictions, recommendations, or decisions influencing real or virtual environments. World Health Organization (2021): technology designed to perform tasks typically requiring human intelligence, including learning, reasoning, problem solving, and adapting to new situations, with emphasis on ethical deployment in healthcare. Office of the National Coordinator for Health IT (2024): technology 'supplied by' certified health IT vendors that use computational techniques to analyze data and make predictions or recommendations. ISO 22989 (2022): research and development of mechanisms and applications of engineered systems that generate outputs such as content, forecasts, recommendations, or decisions for a given set of human-defined objectives."
+    },
+    {
+      "title": "Examples of Shadow AI",
+      "body": "Shadow AI shows up in many forms: a department uses a public generative AI tool to summarize patient notes; a vendor turns on an AI feature inside the EHR or another system without a separate governance review; a team builds a small prediction or triage model locally using operational or clinical data; staff upload documents or data into third-party AI solutions outside approved systems; or staff use copilot or direct-to-consumer AI products to assist with tasks at work."
+    },
+    {
+      "title": "Starting Minimal and Expanding Policies by Maturity",
+      "body": "Organizations new to AI governance can start with just the minimum policy sections written as high-level, flexible descriptors, and then expand them with greater detail as the organization and its capabilities mature. CHAI provides illustrative examples of how policies can evolve across maturity, and Tampa General Hospital offers an example risk-based process."
+    }
+  ],
+  "keyTakeaways": [
+    "A formal, leadership-approved AI policy standardizes the safe development, evaluation, implementation, use, and monitoring of AI solutions across the organization.",
+    "Secure executive buy-in by leading with organizational risk (patient safety, workforce, regulatory, reputational, and financial) rather than pitching new technology.",
+    "Disseminate the policy widely and use attestation and usage request forms to surface 'shadow AI' that bypasses intake, risk assessment, and approval.",
+    "Take a risk-based approach so the rigor of governance scales with the risk of the AI solution and avoids unnecessary bottlenecks.",
+    "Definitions of AI vary by context and source (FDA, NIST, WHO, ONC, ISO), so anchor to an external standard and acknowledge definitions will evolve.",
+    "Assign a named policy owner and a review cadence (at minimum annual) with version control, so the policy stays current as laws and technologies change."
+  ],
+  "quiz": [
+    {
+      "q": "According to the playbook, what is the most effective way to secure executive buy-in for AI governance?",
+      "options": [
+        "Pitch the newest AI technology and its features",
+        "Lead with organizational risk such as patient safety, regulatory, and reputational risk",
+        "Promise the lowest possible implementation cost",
+        "Delegate the decision entirely to the IT department"
+      ],
+      "answer": 1,
+      "explanation": "The playbook recommends leading with organizational risk, not a pitch for new technology, framing governance as protecting patient safety, the workforce, and mitigating regulatory, reputational, and financial risk."
+    },
+    {
+      "q": "What is 'shadow AI' as defined in the playbook?",
+      "options": [
+        "AI used only after business hours",
+        "AI built exclusively by external vendors",
+        "Any AI system, feature, or capability used without going through the organization's established intake, risk assessment, and approval processes",
+        "AI that has been formally deprecated by the governance committee"
+      ],
+      "answer": 2,
+      "explanation": "Shadow AI is any AI system, feature, or capability developed, procured, embedded, or used by staff without going through the organization's established AI intake, risk assessment, and approval processes."
+    },
+    {
+      "q": "Which of the following is NOT listed as one of the minimum sections an AI policy should include?",
+      "options": [
+        "Scope & Applicability",
+        "Governance Structure",
+        "Marketing & Public Relations Plan",
+        "Responsible AI Lifecycle Management"
+      ],
+      "answer": 2,
+      "explanation": "The minimum sections are Introduction & Purpose, Scope & Applicability, Relevant Definitions & Terminology, Governance Structure, and Responsible AI Lifecycle Management. A marketing plan is not among them."
+    },
+    {
+      "q": "Why does the playbook emphasize a risk-based approach to AI governance?",
+      "options": [
+        "It guarantees every AI tool receives the same full review",
+        "It reduces burden on the governance structure and gathers the right information early to avoid future bottlenecks",
+        "It eliminates the need for any executive approval",
+        "It removes the requirement to define AI terms"
+      ],
+      "answer": 1,
+      "explanation": "A risk-based process reduces burden on the governance structure and ensures the right information is gathered early in the process to avoid bottlenecks in the future."
+    },
+    {
+      "q": "What does the playbook say about how 'Artificial Intelligence' is defined across frameworks?",
+      "options": [
+        "All major frameworks share one identical definition",
+        "Only the FDA has published a usable definition",
+        "There is considerable variability in how AI is defined, partly due to differing focus (regulatory, risk, ethics, health IT)",
+        "Definitions are irrelevant to AI policy"
+      ],
+      "answer": 2,
+      "explanation": "Even across regulatory and standards frameworks there is considerable variability in how AI is defined, in part due to differences in focus such as regulatory, risk management, ethics, and health IT certification."
+    },
+    {
+      "q": "Under Control 1.3, how often should an AI policy be reviewed at minimum?",
+      "options": [
+        "Once every five years",
+        "Only when a new CEO is hired",
+        "At minimum annually, with additional triggers such as new laws or AI adverse events",
+        "Never, once approved"
+      ],
+      "answer": 2,
+      "explanation": "Policies should, at minimum, be reviewed annually, with other triggers including new federal or state AI laws or adverse events where AI was used."
+    },
+    {
+      "q": "From whom should an organization obtain formal approval of the final AI policy?",
+      "options": [
+        "Any single department manager",
+        "The highest level of organizational leadership, such as the Board or Executive Committee",
+        "An external consulting firm only",
+        "The vendor supplying the AI tools"
+      ],
+      "answer": 1,
+      "explanation": "The playbook directs organizations to obtain approval from the highest level of organizational leadership (e.g., the Board or Executive Committee) and to log that approval."
+    }
+  ],
+  "checklist": [
+    { "id": "1-c1", "text": "Prepare a business case for the AI policy focused on risk mitigation, workforce protection, and patient safety, and secure written executive commitment plus an initial budget or repurposed resources.", "control": "1.1" },
+    { "id": "1-c2", "text": "Conduct cross-functional review of the draft policy with legal/compliance, IT, ethics, operations, and clinical teams to check for conflicts with existing policies and regulatory requirements.", "control": "1.1" },
+    { "id": "1-c3", "text": "Obtain approval of the final AI policy from the highest level of organizational leadership (e.g., Board or Executive Committee) and log the approval.", "control": "1.1" },
+    { "id": "1-c4", "text": "Publish the approved policy to all relevant staff via internal portals and the organizational website, and embed key sections into role-specific training materials.", "control": "1.1" },
+    { "id": "1-c5", "text": "Use champions, town halls, policy attestations, and a usage request form to disseminate the policy and surface shadow AI.", "control": "1.1" },
+    { "id": "1-c6", "text": "Define scope and applicability, including which tools require governance, permitted and prohibited uses, and the AI approval process.", "control": "1.2" },
+    { "id": "1-c7", "text": "Include the minimum policy sections: Introduction & Purpose, Scope & Applicability, Relevant Definitions & Terminology, Governance Structure, and Responsible AI Lifecycle Management.", "control": "1.2" },
+    { "id": "1-c8", "text": "Adopt and document AI definitions anchored to an established external standard (e.g., FDA, NIST, WHO, ONC, ISO 22989), acknowledging definitions may be revised.", "control": "1.2" },
+    { "id": "1-c9", "text": "Apply a risk-based approach that calibrates governance rigor and documentation to the risk and type of each AI solution.", "control": "1.2" },
+    { "id": "1-c10", "text": "Designate a senior policy owner with expertise in digital health, AI, or legal and compliance to oversee AI policy changes.", "control": "1.3" },
+    { "id": "1-c11", "text": "Establish a regular review cadence (at minimum annual) and define triggers such as new laws or AI adverse events.", "control": "1.3" },
+    { "id": "1-c12", "text": "Use version control to document what changed, why, and who approved it and when, and communicate changes to necessary stakeholders.", "control": "1.3" }
+  ]
+}

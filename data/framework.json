@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "title": "CHAI AI Governance Education Platform",
+    "subtitle": "Guiding responsible AI adoption in healthcare",
+    "source": "CHAI AI Governance Playbooks (Version 1.0)",
+    "basedOn": "ISO/IEC 42001: Artificial Intelligence Management Systems, adapted for healthcare delivery organizations",
+    "license": "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)",
+    "whyText": "Effective AI governance enables healthcare organizations to make consistent, accountable decisions about AI use while protecting patient safety, workforce trust, and regulatory compliance.",
+    "frameworkText": "CHAI's Governance Framework consists of four core domains (AI Policy, Organizational Structures, Organizational Resources, and Organizational Processes), with five subdomains under Organizational Processes. All playbooks in this series are designed for healthcare delivery leaders from organizations of all sizes, who want to build or expand on capabilities and governance focused on the implementation and use of AI within their organizations."
+  },
+  "howToUse": [
+    "Each Playbook includes baseline operational controls, which were consensus-defined by healthcare delivery organizations as “must-haves” for health AI governance.",
+    "The implementation guidance that accompanies the governance controls are recommendations based on known practices. It is assumed and appropriate that implementation will differ based on organizational goals, resources, and maturity.",
+    "Some recommended controls may not require entirely new processes, but rather the adaptation or expansion of existing structures already in place. The framework presents controls in isolation for clarity — not to imply each control needs a net-new implementation.",
+    "Organizations should adopt a risk-based framework across all controls: higher-risk AI solutions require more in-depth processes and documentation; lower-risk solutions can follow more simplified processes."
+  ],
+  "domains": [
+    {
+      "id": "domain-1", "code": "1", "type": "domain", "title": "AI Policy",
+      "color": "#003E56",
+      "short": "Establish a formal, approved AI policy that defines scope, key concepts, and ownership.",
+      "controlIds": ["1.1", "1.2", "1.3"]
+    },
+    {
+      "id": "domain-2", "code": "2", "type": "domain", "title": "Organizational Structures",
+      "color": "#006689",
+      "short": "Stand up the people, committee, and escalation pathways that run AI governance.",
+      "controlIds": ["2.1", "2.2", "2.3", "2.4"]
+    },
+    {
+      "id": "domain-3", "code": "3", "type": "domain", "title": "Organizational Resources",
+      "color": "#FF9933",
+      "short": "Identify and document the security, tooling, inventory, and workforce resources governance needs.",
+      "controlIds": ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10"]
+    },
+    {
+      "id": "subdomain-4-1", "code": "4.1", "type": "subdomain", "parent": "Organizational Processes", "title": "Responsible AI Lifecycle Management and Use",
+      "color": "#6C9B35",
+      "short": "Assess intended use, define and evaluate Responsible AI principles, and monitor solutions over their lifecycle.",
+      "controlIds": ["4.1.1", "4.1.2", "4.1.3", "4.1.4", "4.1.5", "4.1.6"]
+    },
+    {
+      "id": "subdomain-4-2", "code": "4.2", "type": "subdomain", "parent": "Organizational Processes", "title": "Risk and Impact Assessments",
+      "color": "#D91F26",
+      "short": "Categorize risk, run rigorous assessments on higher-risk solutions, and evaluate system-level impact.",
+      "controlIds": ["4.2.1", "4.2.2", "4.2.3", "4.2.4", "4.2.5"]
+    },
+    {
+      "id": "subdomain-4-3", "code": "4.3", "type": "subdomain", "parent": "Organizational Processes", "title": "Responsible Data Management and Use",
+      "color": "#006689",
+      "short": "Govern data acquisition, agreements, de-identification, quality/bias review, and preparation for AI.",
+      "controlIds": ["4.3.1", "4.3.2", "4.3.3", "4.3.4", "4.3.5"]
+    },
+    {
+      "id": "subdomain-4-4", "code": "4.4", "type": "subdomain", "parent": "Organizational Processes", "title": "Third Party Management",
+      "color": "#9ED4E5",
+      "short": "Disclose model limitations and risks, assign roles, and build contractual and operational risk mitigations for vendor AI.",
+      "controlIds": ["4.4.1"]
+    },
+    {
+      "id": "subdomain-4-5", "code": "4.5", "type": "subdomain", "parent": "Organizational Processes", "title": "Education, Training, and Feedback",
+      "color": "#FFD880",
+      "short": "Train staff, inform and obtain consent from patients, and run AI incident reporting and whistleblower protections.",
+      "controlIds": ["4.5.1", "4.5.2", "4.5.3", "4.5.4", "4.5.5", "4.5.6"]
+    }
+  ],
+  "controls": {
+    "1.1": "Develop a formal AI Policy document, approved by organizational leadership, and make accessible to all relevant staff.",
+    "1.2": "Define key concepts in the AI Policy (e.g., definition of AI, scope of AI solution use, AI approval process).",
+    "1.3": "Establish an appropriate individual or individuals with designated oversight for policy changes.",
+    "2.1": "Ensure your organization has appropriately trained staff assigned to critical roles and responsibilities (as defined by your organization). These can be existing or new staff, at the organization- or network-level, and can have one staff responsible for one-to-many roles/responsibilities.",
+    "2.2": "Establish an AI Governance Committee - a formal committee structure bringing together all governance stakeholders and responsibilities as defined by the organization.",
+    "2.3": "Establish an intake and monitoring process for thorough investigation of prospective solutions and mechanisms for incident detection, feedback, and follow-up.",
+    "2.4": "Establish protocols for escalating and communicating concerns/incidents for resolution to the governance structure.",
+    "3.1": "Identify and document security infrastructure and methods (e.g. HITRUST, SOC 2, NIST CSF, CISA) available and needed to protect data; including methods for encrypting data at rest and in transit.",
+    "3.2": "Identify and document the tooling and data resources available and needed to conduct regular security assessments and vulnerability scans to identify and address risks.",
+    "3.3": "Maintain comprehensive records of AI-related assets including datasets, models, and tools to ensure traceability.",
+    "3.4": "Identify and document tools, resources, and methods available and needed to implement AI cybersecurity evaluation (penetration testing, adversarial robustness, etc.).",
+    "3.5": "Identify and document tools and resources available and needed for standard documentation of all AI systems and for integrating them into an AI inventory, such as adopting a Model Card.",
+    "3.6": "Identify and document the tools and resources available and needed to implement and maintain an AI inventory registry to track internal and third party solutions.",
+    "3.7": "Identify and document the tools, resources, and infrastructure available and needed to carry out validation testing and monitoring for relevant AI models, including responsible AI baseline tests.",
+    "3.8": "Identify and document the computing resources available and needed to conduct recurring cybersecurity audits of AI infrastructure; enforce access controls, and HIPAA compliance.",
+    "3.9": "Establish an AI workforce competency framework (or related document) that defines: roles and responsibilities of AI governance personnel, minimum qualifications and/or certification. Include ongoing training programs to update personnel on governance concepts such as AI safety and bias mitigation.",
+    "3.10": "Identify when clinicians and staff need to be trained on specific AI solutions prior to implementation; also, determine if certain AI solutions require regular training/competency assessments.",
+    "4.1.1": "Develop and maintain a process that appropriately assesses and documents intended use of each AI solution.",
+    "4.1.2": "Define responsible AI principles, as aligned with the organization's mission and goal (e.g., usefulness, fairness, safety, transparency, security, privacy); document the objectives and processes that the organization will use to align with these principles across relevant lifecycle steps.",
+    "4.1.3": "Operationalize a process to evaluate defined responsible AI principles (e.g., usefulness, fairness, safety, transparency, security, privacy) and reference industry recommended evaluation frameworks where available.",
+    "4.1.4": "Define a process to monitor the safety, performance, and responsible use of AI solutions.",
+    "4.1.5": "Establish a monitoring mechanism or process for ongoing performance reporting; monitoring mechanisms or processes should flag unexpected patterns for review by responsible parties.",
+    "4.1.6": "Establish a process to inform relevant stakeholders about responsible AI principles and processes (e.g., definitions, evaluation, monitoring).",
+    "4.2.1": "Conduct a Risk Categorization assessment (pre-deployment) to categorize risk in the context of the organization's AI use case scope.",
+    "4.2.2": "Document how Risk Categorization is evaluated, recorded, retained, and reviewed.",
+    "4.2.3": "Leverage a rigorous Risk Assessment to evaluate AI solutions that are categorized as higher risk (as defined by the organization).",
+    "4.2.4": "Document how Risk Assessment is evaluated, recorded, retained, and reviewed.",
+    "4.2.5": "Conduct and document an AI System Impact Assessment that includes evaluation of risks and benefits for AI solutions.",
+    "4.3.1": "Establish and maintain a structured data acquisition register for data used in AI systems.",
+    "4.3.2": "Establish comprehensive agreements defining terms for permissible/non-permissible uses, re-identification and redistribution preferences, requirements for vendor security compliance, audit rights, and data return/destruction terms.",
+    "4.3.3": "Establish written HIPAA-compliant de-identification policies; evaluate PHI datasets to select the appropriate method; validate de-identification before AI training use; maintain oversight of linked datasets.",
+    "4.3.4": "Establish a process and owner for recurring AI data quality and bias evaluation to help identify quality gaps and known sources of bias.",
+    "4.3.5": "Establish a standard operating procedure (SOP) for AI data preparation including rules for data cleaning, encoding practices, normalization/standardization methods, and partitioning procedures.",
+    "4.4.1": "Outline requirements for disclosure of known model limitations and risks; define roles and responsibilities pertinent to the AI solution and known risks; include contractual and operational risk mitigation provisions to de-risk the use of the solution.",
+    "4.5.1": "Develop a process to ensure all relevant staff receive training on AI solutions, including their purpose, limitations, and related information. Reinforce training via recurring briefings and optional seminars for deeper engagement.",
+    "4.5.2": "Provide all patients, no later than the date of first service delivery, with a comprehensive Notice of Privacy Practices (NPP), including how protected health information (PHI) may be used by AI solutions, in compliance with HIPAA.",
+    "4.5.3": "Develop a process for patient transparency and/or consent where appropriate for relevant AI solutions.",
+    "4.5.4": "Develop a process to document, escalate, and notify relevant parties about AI incidents. Ensure it is clearly communicated that all parties involved in an AI incident share responsibility for reporting any voluntary or mandatory incidents.",
+    "4.5.5": "Ensure information included in AI incident communication falls under relevant federal and state laws and protections.",
+    "4.5.6": "Provide whistleblower protections for both internal and external reporting, including anonymity, confidentiality, non-retaliation assurances, and clear disclosure of data retention policies."
+  }
+}

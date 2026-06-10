@@ -1,0 +1,353 @@
+{
+  "id": "subdomain-4-4",
+  "code": "4.4",
+  "type": "subdomain",
+  "title": "Third Party Management",
+  "fullTitle": "Subdomain 4.4: Third Party Management",
+  "tagline": "Guiding responsible AI adoption",
+  "summary": "This playbook helps Healthcare Delivery Organizations (HDOs) document and manage the roles, responsibilities, and accountability structures that govern relationships with third party AI vendors and partners. Because contractual protections established at intake set the foundation for governing AI across its entire lifecycle, third party management is one of the most actionable risk-mitigation steps an organization can take. It covers vendor disclosure obligations, AI addenda and BAA provisions, SLAs and enforcement tiering, role allocation, and operational safeguards.",
+  "atAGlance": [
+    "Define and document roles, responsibilities, and accountability structures between the HDO and third party AI vendors",
+    "Require disclosure of known model limitations and risks",
+    "Embed contractual and operational risk mitigation provisions to de-risk use of the solution"
+  ],
+  "overview": "The increasing integration of artificial intelligence into healthcare delivery has changed the nature of vendor relationships. AI solutions enter HDOs through different ingestion pathways, two of which are relevant here: (1) vendor or co-developed models/solutions and (2) AI-enhanced features in existing health IT systems. Subdomain 4.4 addresses how HDOs should document and manage the roles, responsibilities, and accountability structures that govern relationships with third party AI vendors and partners. The second pathway, AI-enhanced features in existing health IT systems, accounts for a rapidly growing share of the AI footprint, and HDOs often have limited leverage over these embedded capabilities, particularly when they activate as part of routine platform updates. For that pathway, the contractual objective shifts toward obtaining the vendor's commitment to continually inform the customer of new features and significant updates before they become active, and ensuring acceptable blanket SOPs govern any solution introduced through the platform. The AI lifecycle begins with intake and procurement, and this is precisely where third party management has significant impact: contractual controls serve as enforceable mechanisms across the AI lifecycle. CHAI does not recommend restructuring existing vendor management, legal, compliance, or procurement processes; instead, this playbook provides guidance on amending or supplementing existing frameworks to incorporate AI-specific components, such as adding an AI Appendix or Addendum to BAAs, incorporating AI-specific intake questions, updating contract templates, and assigning AI governance oversight within existing functions.",
+  "estimatedMinutes": 102,
+  "controls": [
+    {
+      "id": "4.4.1",
+      "title": "Outline requirements for disclosure of known model limitations and risks; define roles and responsibilities pertinent to the AI solution and known risks; include contractual and operational risk mitigation provisions to de-risk the use of the solution.",
+      "whatItMeans": "Existing healthcare liability frameworks were not designed with AI in mind, so prospective contractual risk allocation, not litigation, is currently the most practical tool for managing AI liability in healthcare. This makes third party contract review one of the most actionable steps an HDO can take. The control applies to all third party relationships, where an 'AI vendor contract' includes any agreement governing the use, access, or integration of an AI solution, including vendor contracts, subscription agreements, software licenses, data sharing and use agreements, BAAs, and DUAs.",
+      "guidance": [
+        {
+          "heading": "Third Party Management Workflow",
+          "body": "Most organizations move through four phases when bringing an AI solution from interest to in-use governance. The phases are not strictly linear; later phases regularly feed back into earlier ones, especially when a vendor updates the model, monitoring surfaces a new risk, or a use case expands. AI Intake gathers vendor attestations and evidence against a common set of AI controls and intake questions to inform risk assessment and later contracting. Risk Assessment classifies the solution against the organization's own risk tolerance and applies its organizational positions. Contracting locks in the agreed expectations between the HDO and vendor; AI addenda are starting points whose substance is shaped by intake and risk assessment. Operational Controls handle the risks the contract did not, or could not, fully resolve and are owned by the deploying organization. After go-live, monitoring and re-review feed back into intake whenever there is a material change to the model, the use case, or the regulatory picture.",
+          "steps": [
+            "Phase 1: AI Intake - the first organized look at the solution; ask the same structured questions of every AI vendor.",
+            "Phase 2: Risk Assessment - classify the solution against organizational risk tolerance and decide what to mitigate, transfer, accept, or decline.",
+            "Phase 3: Contracting - convert disclosure, monitoring, change-notice, data-use, and responsibility expectations into enforceable obligations.",
+            "Phase 4: Operational Controls - workflow-level safeguards owned by the HDO to manage residual risk."
+          ]
+        },
+        {
+          "heading": "Phase 1: AI Intake and AI Inventory",
+          "body": "Before intaking any individual solution, it helps to build a working AI inventory of all current AI vendor relationships; this is the foundation for prioritizing which vendors to intake first and identifying contractual gaps. Review existing vendor contracts, software licenses, subscription agreements, BAAs, and DUAs to identify vendors that provide or enable AI functionality. AI Intake is the first conversation with the vendor and a structured way to ask the same questions of every AI vendor so that the governance structure responsible for risk assessment, contracting, and operational controls works from the same evidence. HDOs typically have a 2-part intake process: Part 1 is an initial, light-touch set of questions to triage solutions, and Part 2 is a more robust set for higher-risk solutions. The goal is a single evidence package the governance structure can reference without redundant duplicate questionnaires.",
+          "steps": [
+            "Review existing contracts, licenses, subscriptions, BAAs, and DUAs to identify vendors that provide or enable AI.",
+            "For each AI vendor relationship, document: name of the AI solution, ingestion modality (standalone product vs. embedded feature), use case type (clinical, operational, administrative), applicable contract(s), and contract expiration/renewal date.",
+            "Pay particular attention to AI-enhanced features within existing EHR, imaging, care-management, or revenue cycle platforms, which are frequently overlooked because the AI arrives as an update rather than a new procurement.",
+            "Collect vendor attestations and supporting evidence (model cards, validation summaries, certifications, BAA templates, monitoring plans)."
+          ]
+        },
+        {
+          "heading": "Phase 2: Risk Assessment",
+          "body": "After intake, assess the solution against the organization's own risk tolerance, applying organizational positions to the intake responses and evidence to produce a risk assessment that drives the next two phases. A risk assessment is most useful when it explicitly identifies which risks the organization plans to mitigate (through contracting in Phase 3 or workflow design in Phase 4), which it plans to transfer, and which it plans to accept; in some cases it determines that the organization will not move forward with a solution given its risk profile. HDOs should review Subdomain 4.2: Risk and Impact Assessments for structure related to risk stages. The risk assessment phase is an appropriate gate before contracting."
+        },
+        {
+          "heading": "Phase 3: Contracting - AI Addendum",
+          "body": "Risk assessment informs contracting. In many cases this is an AI addendum, appendix, or amendment to an existing master agreement and BAA rather than a new contract. An AI addendum is a self-contained set of AI-specific terms that attaches to a new or existing contract; its advantage is that it does not require renegotiating the master agreement and it sits within the BAA that already governs PHI handling, while its force depends on its order-of-precedence and how the underlying agreement defines 'services,' 'deliverables,' and 'confidential information.' It is important to check that any addenda do not conflict with existing contract terms. Contracting documents the agreed expectations, creates a record of accountability if the solution later fails, drifts, or is materially modified, and provides hooks the organization can use later (audit rights, notification triggers, performance criteria, termination conditions).",
+          "steps": [
+            "(i) What counts as AI for purposes of the addendum",
+            "(ii) What notice or approval is required before AI is used",
+            "(iii) Data use restrictions",
+            "(iv) Ownership of outputs and derivative data rights",
+            "(v) Representations and warranties",
+            "(vi) Monitoring and incident reporting",
+            "(vii) Change management and material modifications",
+            "(viii) Subcontractor and foundation-model disclosure",
+            "(ix) Audit and reporting rights",
+            "(x) Specification of lifecycle management, operational, and regulatory responsibilities across the parties",
+            "(xi) Disclosure of known model limitations and risks",
+            "(xii) Termination and sunsetting"
+          ]
+        },
+        {
+          "heading": "Disclosure of Known Model Limitations and Risks",
+          "body": "Vendors should be contractually obligated to disclose known limitations, risks, and performance characteristics of their AI solutions, including subgroup performance variability, out-of-distribution behavior, conditions under which the model should not be used, and any known safety concerns identified during validation. This disclosure may take the form of a model card, technical documentation, and/or a contractually specified disclosure schedule. Disclosure obligations should be ongoing: vendors should notify the organization of material changes to the model, including version updates, retraining events, or newly identified limitations. Vendors should also be contractually obligated to notify the HDO if the vendor's FDA classification changes (e.g., moves into SaMD); regulatory reclassification needs to be an explicit disclosure trigger."
+        },
+        {
+          "heading": "Specifying Lifecycle, Operational, and Regulatory Responsibilities",
+          "body": "Specifying lifecycle management, operational, and regulatory responsibilities across the parties is a key component of the contract under control 4.4.1. Where responsibilities are shared, the contract should describe how coordination will occur, and the specification should account for the full AI solution - the model, the technical infrastructure, and the human workflows - and align with applicable regulatory requirements (e.g., FDA guidance on SaMD, ONC decision support regulations). Example lifecycle questions: who validates the solution before deployment and monitors it post-deployment; who oversees staff training on appropriate use; who defines and monitors performance; who manages decommissioning or modifications if performance degrades; who ensures end users understand the scope of their clinical or administrative accountability. Example operational questions: who manages system integration and technical infrastructure; who is the day-to-day internal owner of the vendor relationship; who tracks model version updates and coordinates change management with IT; who handles vendor-requested scope changes. Example regulatory questions: who determines whether the solution qualifies as FDA-regulated SaMD; who owns FDA Mandatory Device Reporting (MDR) submissions for adverse AI-related events; who monitors ONC clinical decision support regulations; who owns patient notification obligations if a solution is found to have caused harm. For incident reporting, the contract should specify which party owns internal event documentation, who is responsible for FDA MDR reporting if classified as SaMD, which party initiates patient notification, and the required timeline for each obligation - a consequential gap in many current vendor agreements."
+        },
+        {
+          "heading": "End User Transparency and Education",
+          "body": "When a third party AI solution is used in direct workflows or patient interactions, the HDO should ensure end users (clinical, operational, or administrative staff, and where appropriate patients) are made aware that a third party AI solution is involved. Transparency disclosures may include the nature of the AI solution and its role in the workflow, the fact that a third party vendor is involved, known limitations relevant to users, and how to report unexpected behavior. Education and training of end users is an important risk-mitigator; see Subdomain 4.5: Education, Training, and Feedback for operationalizing end user education."
+        },
+        {
+          "heading": "Post-Deployment Monitoring as a Contractual Requirement",
+          "body": "Post-deployment monitoring is a distinct and critical contractual requirement. Vendor contracts should include an explicit monitoring plan specifying what performance metrics the vendor will track and report; the frequency and format of monitoring reports shared with the HDO; the vendor's obligations when performance degradation, model drift, or safety signals are detected; the HDO's right to request monitoring data (vendors may resist ongoing monitoring obligations); and the consequences for missed reporting deadlines or inadequate data. Without defined consequences, monitoring obligations are frequently treated as aspirational. Contracts should include concrete remedies such as service credits, fee withholding or refund rights, expanded audit rights, and, for repeat or sustained failures, suspension of new feature activation or new use cases pending remediation. There should also be a direct link between monitoring compliance and contract renewal: renewal should be conditioned on the vendor's demonstrated record of meeting reporting obligations, and KPI performance over the term should be formally considered in the renewal decision."
+        },
+        {
+          "heading": "Service Level Agreement (SLA) Considerations",
+          "body": "SLA discussions in AI contracts often default to generic uptime targets and miss the AI-specific considerations that determine real-world reliability. SLAs should also address: down-time planning and recovery objectives (Recovery Time Objective and Recovery Point Objective defined per AI service, with a graduated approach for critical patient safety solutions); business continuity (defined manual workarounds for each clinical or operational workflow that degrades if the AI is unavailable, which the vendor should surface and document); disaster recovery (geographic redundancy, backup model versions, failover procedures, and the vendor's tested recovery cadence, with recurring disaster recovery summaries); an AI dependency map (a written map of upstream dependencies such as foundation models, hosted inference services, cloud regions, identity providers, data lakes, and third party APIs, identifying what functionality becomes unavailable if each dependency goes offline); and notification timelines for outages and dependency failures, including outages of upstream providers not owned directly by the AI vendor. These items should sit alongside KPIs and performance metrics in the SLA."
+        },
+        {
+          "heading": "SLA Enforcement Tiering (Post-Deployment Enforcement)",
+          "body": "It is important to establish a defined path for what happens when a vendor fails to meet contractual obligations after signing. Contracts should include an explicit tiered enforcement mechanism with defined timelines. Each tier should have pre-defined triggers, decision-makers, and timelines documented in the contract so enforcement does not depend on ad hoc escalation. An Example Template for SLA Enforcement Tiering is provided in the playbook, adapted from model-clause patterns referenced by the Health Sector Coordinating Council (HSCC).",
+          "steps": [
+            "Tier 1 - Notice and Cure: formal written notice of the deficiency, the specific contractual obligation implicated, and a defined cure period during which the vendor should remedy the issue.",
+            "Tier 2 - Remediation Plan: if not cured, the vendor submits and executes a written remediation plan with milestones, owners, and acceptance criteria; the HDO may reject an inadequate plan.",
+            "Tier 3 - Access Suspension: if remediation milestones are missed, the HDO may suspend activation of new features, new use cases, or additional data access, and/or withhold fees until the vendor returns to compliance.",
+            "Tier 4 - Termination for Cause: with defined transition assistance obligations, data return or destruction requirements, and continued cooperation on open incidents."
+          ]
+        },
+        {
+          "heading": "Planning for Vendor Failure: Bankruptcy, Acquisition, Shutdown",
+          "body": "Tiered enforcement assumes a vendor that exists and is operational, so contracts should also plan for cases in which the vendor itself fails. HDOs should consider including: bankruptcy or insolvency triggers (filing of bankruptcy, assignment for the benefit of creditors, or similar action triggering access to source code escrow or operating documentation, accelerated data return/destruction, and the right to terminate without further notice); change-of-control or acquisition provisions (written notice of any proposed change of control, with the right to re-review the deal for AI governance compatibility, terminate without penalty if the governance posture materially worsens, and require the acquirer to ratify the AI addendum in writing); product sunset or discontinuation (defined notice period and required transition support, including export of customer data and configurations in usable form); source code and model escrow for high-risk or critical patient safety solutions (escrow of model weights, inference code, documentation, and/or runbooks with release triggers tied to vendor failure); and support disappearance (if the vendor ceases supporting the product, the customer may continue using the most recent version under a perpetual, royalty-free license for a defined wind-down period, and the vendor cannot remotely disable the product without honoring the wind-down terms)."
+        },
+        {
+          "heading": "Phase 4: Operational Controls",
+          "body": "Operational controls are workflow-level safeguards the HDO puts in place to mitigate risks the contract did not, or could not, fully resolve. They are owned by the deploying organization, not the vendor, and are how residual risk is managed in practice. They are especially important when the vendor will not accept a particular contractual obligation, when the risk lives in human workflow rather than the model, or when the AI is embedded in a platform the organization has limited leverage over. They provide a stable mechanism for human oversight, escalation, and rollback that does not depend on the vendor.",
+          "steps": [
+            "Consent and disclosure at activation: patient or end user consent obtained before use, captured into the record in plain language.",
+            "Default-off for sensitive contexts: disabled by default for encounter types or workflows where risks outweigh benefits, with a documented case-by-case enable procedure.",
+            "Human review of outputs: AI outputs presented as drafts; sign-off requires affirmative human action; override and edit rates tracked.",
+            "Named owner and escalation path: a clinical informatics, IT, or operational owner with documented contact information and vendor-side counterparts.",
+            "Independent rollback procedure: the HDO can disable the solution independently of the vendor for a safety or privacy concern.",
+            "Configuration to minimum data exposure: tenant settings configured to the lowest retention, lowest data sharing, and tightest residency options the vendor permits.",
+            "Periodic re-review: at a defined cadence and on triggers (material modification, foundation model change, incident).",
+            "AI-tagged incident reporting: incidents captured by the HDO with an AI tag for review.",
+            "Agent-specific guardrails for autonomous solutions: action allow-lists, environment isolation, dry-run modes for high-impact actions, and per-action audit logs."
+          ]
+        },
+        {
+          "heading": "Implementation Guiding Questions",
+          "body": "Standard questions HDOs may ask to guide discussion for control 4.4.1: Have you reviewed existing vendor contracts and BAAs to identify whether AI-specific clauses (model disclosure and responsibility) are present or absent? Do you have a process for distinguishing AI solutions that require new contracts from those introduced as AI-enhanced features within existing systems? Which internal stakeholders (legal, compliance, clinical informatics, IT, clinical operations) need to review and approve AI contract language? How will you handle vendors that refuse responsibility for certain risks or decline to disclose limitations, and do you have escalation criteria for walking away? Are you prepared to require model cards or equivalent documentation as a condition of contract execution? Have you defined which roles monitor AI vendor compliance after deployment? Do contracts specify conditions triggering re-negotiation, performance review, or termination? Do you have a mechanism to be immediately notified if a solution's FDA classification changes? Are relevant staff aware of embedded AI capabilities and their accountability? How are you ensuring consistency across departments and is there a central repository for approved clause templates? Have you inventoried embedded AI in enterprise platforms and re-read each platform's data processing terms for model training provisions? Have you addressed vendor failure (bankruptcy, acquisition, shutdown) in standard contract language? For agentic/autonomous solutions, have you documented action scope, reversibility, escalation, and audit-trail expectations?"
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: Embedded AI and Enterprise SaaS at Scale",
+          "body": "Many AI features arrive into HDOs through routine software updates from incumbent vendors (e.g., EHR, imaging, RCM, patient engagement platforms) and frequently bypass traditional procurement gates because no new contract, SOW, or BAA is executed when the feature is enabled. HDOs should: inventory AI features in existing enterprise platforms on a recurring cadence with explicit owners assigned per platform; re-read each platform's data processing terms specifically for AI model training and derivative use provisions, which often differ materially from the general terms of service and may be updated independently of the underlying agreement; apply retroactive governance review to legacy AI features enabled before an AI governance program existed; and define a 'default-off' posture for newly released AI features wherever the platform permits, pending governance review. An illustrative Retroactive Review Workflow: Step 1 Discover (recurring sweep using vendor admin consoles and release notes); Step 2 Triage (categorize by risk per Subdomain 4.2; default-off pending review where permitted); Step 3 Re-read terms (AI-related data processing addendum, model training provisions); Step 4 Assign owner (every embedded AI feature gets a named org owner); Step 5 Document (add to AI Vendor Register with a recurring re-review cadence); Step 6 Invoke contract levers (use change-notification clauses; request written confirmation that organization content is not used to train shared models; request deletion/opt-out where available)."
+        },
+        {
+          "title": "Note: Third Party Code of Conduct",
+          "body": "HDOs that maintain a vendor or third party code of conduct (e.g., for any vendor handling PHI or operating in clinical workflows) should update it to incorporate AI-specific expectations: requirements for vendors to maintain responsible AI governance programs; expectations for transparency about how AI is developed, tested, and monitored; and requirements for vendors to proactively disclose AI incidents that may affect the HDO. An updated code of conduct sets clear expectations at the start of the relationship and can be referenced in vendor contracts and RFPs."
+        },
+        {
+          "title": "A Note on Cross-Functional Accountability",
+          "body": "Third party management is inherently cross-functional and should not be treated as solely a legal or compliance responsibility. It requires active engagement from clinical operations, IT, and business units throughout the vendor relationship lifecycle. Three functional areas carry distinct, complementary roles: (1) Legal and Compliance typically own contractual language and regulatory alignment; (2) Clinical and IT Operations typically own technical and clinical accountability for how AI is integrated, monitored, and used; and (3) Business Units (departments or teams that initiate or use AI solutions) should understand their obligations and loop in legal and use-case-specific governance when issues such as scope creep, unexpected performance, or vendor-driven changes arise. Organizations should define how these functions coordinate, especially outside formal contract renewal cycles. Smaller organizations without large legal departments should plan for this cross-functional role even with limited resources, potentially by designating a single responsible liaison across functions."
+        },
+        {
+          "title": "Note: How To Prepare for Vendor Negotiations",
+          "body": "Before approaching any vendor about accountability and contract terms, HDOs should achieve internal alignment; skipping this is a common reason negotiations stall, as legal, clinical/administrative, and IT arrive with different priorities and vendors exploit the gap. Steps: (1) Convene the internal negotiation team - at minimum a legal/contract representative, a compliance or privacy officer, a clinical or area expert champion who understands how the AI will be used, and an IT representative; establish a single decision-maker or 'owner.' (2) Agree internally on must-haves and walk-away criteria: non-negotiable requirements, preferred-but-flexible terms, and conditions that would cause you to pause or terminate. (3) Assess the HDO's leverage honestly, considering organization size, the vendor's market position, the uniqueness of the solution, and whether alternatives exist; smaller organizations working with large dominant vendors should focus on achievable asks (disclosure, monitoring obligations, model documentation). (4) Complete the AI intake to inform Responsible AI review; intake findings should demonstrably shape the final contract, whether they precede signature or drive a subsequent amendment. (5) Optional: consider a multi-vendor evaluation (RFP or 'bake-off') where feasible to strengthen negotiating position, weighing the resource cost of parallel proofs-of-concept. Tip: Smaller organizations without dedicated AI legal expertise should reach out to their state hospital association, FQHC network, or regional health information exchange, many of which are developing shared AI contract templates and peer networks."
+        },
+        {
+          "title": "Looking Ahead: AI Liability in Healthcare",
+          "body": "Existing healthcare liability frameworks (medical malpractice, products liability, negligence) were not designed with AI in mind, and their application to AI-assisted clinical decisions is actively being litigated and debated. This is why prospective contractual risk allocation, not litigation, is currently the most practical tool for managing AI liability. What we know: contractual allocation of risk between HDOs and vendors is the primary tool available, making third party contract review one of the most actionable steps; regulatory bodies (FDA, ONC, FTC) have issued guidance on AI/ML in specific contexts such as SaMD, but comprehensive federal AI liability law does not yet exist. What remains unsettled: where liability for AI-assisted harm rests (user, organization, vendor, or shared); how 'learned intermediary' doctrine applies when AI outputs influence but do not replace clinical judgment; whether failure to adopt AI or failure to override an AI recommendation could itself constitute negligence; and how state-level AI laws interact with federal frameworks. Recommended Action: consult qualified legal counsel when reviewing AI vendor contracts, particularly provisions on indemnification, limitation of liability, and data ownership."
+        },
+        {
+          "title": "Note: Foundation Models and Open-Source Components",
+          "body": "For vendor-built AI solutions that incorporate a third party foundation model (e.g., large language models licensed externally) or open-source components, the vendor should provide at intake: (a) the identity of the third party model provider; (b) the license terms under which the component is used and any restrictions relevant to healthcare data; (c) any vendor-applied constraints on the foundation model's behavior specific to the healthcare deployment context; and (d) the vendor's process for monitoring and disclosing changes made by the foundation model provider that affect system behavior. HDOs should treat absence of this documentation as equivalent to undisclosed model limitations and factor the depth of available documentation into their risk processes."
+        },
+        {
+          "title": "Looking Ahead: Additional Disclosure Requirements for Agentic and Autonomous AI",
+          "body": "For solutions that operate autonomously or as agents (the AI can take actions across other tools or systems on the user's behalf with limited or asynchronous oversight), the vendor should additionally disclose: scope of autonomy (which actions can be taken without confirmation vs. require human approval); tool and integration access (which systems the agent can read from, write to, or invoke, and which external APIs or third party services it depends on); action reversibility (which actions are reversible and which are not, e.g., medication orders, billing submissions, external communications); escalation and circuit breakers (conditions triggering human escalation or automatic halt); memory and context boundaries (persistent memory retained across sessions and mechanisms to scope or expire it); multi-agent considerations (each orchestrated agent enumerated and governed); and audit trail granularity (logs sufficient for incident reconstruction)."
+        },
+        {
+          "title": "Note: Standard Vendor Management Practices (KPIs and Accountability)",
+          "body": "AI vendor relationships benefit from the same foundational vendor management discipline applied to any critical vendor. Contracts and relationship governance should include: defined KPIs up front in the contract or SOW (e.g., model performance thresholds, incident response times, update cadence, training/support responsiveness); KPIs tied to SLAs with defined remedies such as service credits, fee reductions, and/or termination rights; a recurring accountability cadence at which KPI performance is reviewed, issues escalated, and corrective actions documented, occurring separately from contract renewal; and documented KPI performance as input to contract renewal. Separating KPI review cadence from contract renewal ensures multi-year contracts don't weaken KPI enforcement."
+        },
+        {
+          "title": "Note: FDA SaMD Considerations",
+          "body": "When a third party AI solution may qualify as FDA-regulated Software as a Medical Device (SaMD), responsibility allocation in the vendor contract becomes especially consequential. HDOs should: ensure the contract clearly identifies whether the solution has been or may require FDA clearance or approval; specify which party is responsible for pursuing, maintaining, or reporting changes to FDA authorization; address how responsibility shifts if the tool is modified in ways that change its regulatory classification; and include specific obligations for adverse event reporting to the FDA under 21 CFR Part 803. Legal counsel familiar with FDA SaMD regulations should review any contracts involving tools that may fall under this framework."
+        },
+        {
+          "title": "Note: Integrating AI into Business Associate Agreements (BAAs)",
+          "body": "For AI solutions that involve protected health information (PHI), organizations should ensure the BAA with the vendor includes an AI-specific appendix or addendum covering the components of this playbook. This appendix or addendum should be treated as a living document and updated when the AI solution is materially modified, when the scope of PHI access changes, or when new risks are identified. HDOs should not assume standard BAA language adequately addresses AI model disclosure, roles and responsibilities pertinent to the AI system and known risk, or contractual and operational risk mitigation provisions. A dedicated AI appendix or addendum documents AI-specific obligations within an existing, familiar contractual structure."
+        },
+        {
+          "title": "Note: Risk Assessment as a Gate Before Contracting",
+          "body": "The risk assessment phase is an appropriate gate before contracting. Organizations may consider: embedding the AI governance review (initial intake, risk assessment, evaluations) as a mandatory gate in the procurement approval workflow; linking the responsible AI governance review to contract negotiation so findings such as model limitations, bias or subgroup performance gaps, or unacceptable risk profiles can be used to amend terms before execution; ensuring any standard AI intake questionnaire is reviewed by legal and/or compliance before contract sign-off; and, if a contract is executed before a full AI governance review can be completed, documenting this with a defined timeline for completing the review and a process for contract amendment if needed."
+        },
+        {
+          "title": "Note: Embedding the AI Intake Questionnaire",
+          "body": "Once an AI intake questionnaire is in place, HDOs should consider embedding it formally into the procurement workflow: updating existing vendor intake questionnaires and procurement checklists to include AI-specific questions; requiring AI vendors to provide a model card or equivalent documentation as a condition of contract execution for any AI solution; and integrating AI intake findings into contract negotiations by using identified risks or gaps in vendor documentation to inform specific contract requirements. For smaller organizations, start with the existing EHR vendor: most major EHR platforms have introduced AI features, and reviewing the current agreement reveals what disclosures or governance rights, if any, are already in place."
+        }
+      ],
+      "resources": [
+        { "label": "CHAI AI Intake Questionnaire", "detail": "A standardized set of AI intake questions organized across 11 domains (clinical safety & effectiveness, data integrity & lineage, fairness & non-discrimination, governance structure & oversight, legal & regulatory compliance, model validation & performance monitoring, security & access control, system reliability & resilience, transparency & traceability, user experience & workflow integration, and impact measurement & ROI) for vetting AI vendors during intake. Draft as of May 2026." },
+        { "label": "CHAI Partner Ecosystem", "detail": "Trusted partners delivering AI governance, testing, data management, and advisory services aligned with the CHAI AI Governance Framework." },
+        { "label": "CHAI Applied Model Card (AMC)", "detail": "A standardized documentation framework that describes an AI solution in the context of a specific health use case; used during procurement to confirm adherence to responsible AI principles." },
+        { "label": "Concept of Operations (CONOPS) template", "detail": "Include AI responsibility allocation in CONOPS documents to define accountability across development, deployment, and monitoring and clarify which party owns each lifecycle obligation." },
+        { "label": "Example Template: Assign Roles and Responsibilities", "detail": "A sample set of responsibilities HDOs may build on during vendor contract discussions to clarify role ownership across lifecycle management, operational, and regulatory responsibilities." },
+        { "label": "Example Template: Service Level Agreement (SLA) Enforcement Tiering", "detail": "A starting anchor for procurement teams, legal counsel, and AI governance leads when negotiating AI vendor SLA enforcement; adapted from model-clause patterns referenced by the Health Sector Coordinating Council (HSCC)." },
+        { "label": "AI Terms and Standardized Contract Language", "detail": "AI Terms from Mercy and Kaiser Permanente are included as illustrative references; CHAI recommends organizations develop or adopt a reusable clause library for AI-specific BAA appendices or addenda." }
+      ]
+    }
+  ],
+  "challenges": [
+    {
+      "challenge": "Alignment on Versioning",
+      "details": "Maintaining consistent alignment with vendors on model version updates is difficult, particularly when updates occur automatically within embedded health IT features.",
+      "mitigation": "Require contractual advance notice (e.g., 30 to 90 days) before model version changes. Negotiate version-lock or opt-out rights for clinical applications. Establish internal change management triggers tied to vendor notifications. Note that enterprise vendors typically will not agree to this mitigation."
+    },
+    {
+      "challenge": "Unclear Responsibilities",
+      "details": "Contracts rarely spell out clinical, operational, and regulatory responsibilities clearly enough for deploying organizations to effectively manage risk.",
+      "mitigation": "Develop and require a responsibility assignment matrix (RACI) as a contract resource. Define explicit boundaries for clinical validation, patient safety reporting, and regulatory compliance obligations for each party."
+    },
+    {
+      "challenge": "Contractual and Legal Complexity",
+      "details": "AI-specific clauses are not yet industry standard, and many legal teams lack sufficient AI expertise to negotiate or review them effectively.",
+      "mitigation": "Adopt standard AI terms language. Engage external AI/health IT legal counsel for high-risk procurements. Build internal review checklists with AI-specific red flags."
+    },
+    {
+      "challenge": "Vendor Reluctance on Liability",
+      "details": "Vendors frequently push back on liability clauses or resist disclosure requirements, citing intellectual property or competitive concerns.",
+      "mitigation": "Establish minimum disclosure standards as a condition of vendor consideration, not a negotiating point. Where multiple viable vendors exist, consider a structured RFP or 'bake-off' to create competitive pressure around contractual terms."
+    },
+    {
+      "challenge": "Power Imbalance",
+      "details": "Larger organizations typically have more leverage than smaller systems when negotiating terms with AI vendors. Community health centers and critical-access hospitals may accept unfavorable contract language.",
+      "mitigation": "For Community Health Centers, join regional or national networks to aggregate negotiating leverage. Use publicly available model contract templates to anchor negotiations."
+    },
+    {
+      "challenge": "Burdensome Requirements",
+      "details": "Audit protocols and customer alignment reports may be too resource-intensive for smaller vendors or for internal teams with limited legal and compliance capacity.",
+      "mitigation": "Right-size audit requirements using a risk-tiered framework (e.g., reserve intensive oversight for high-risk clinical AI). Develop lightweight reporting templates that can be completed by clinical informatics or compliance staff without dedicated legal resources."
+    },
+    {
+      "challenge": "Enterprise SaaS & Embedded AI",
+      "details": "AI capabilities embedded in enterprise SaaS platforms (e.g., Microsoft 365 Copilot, Google Workspace AI features, EHR-native AI tools) often do not enter through traditional procurement channels and may have no direct vendor relationship to negotiate, representing a rapidly growing and largely ungoverned category. Organizations may have limited ability to apply standard contract clauses and should rely on platform governance settings, acceptable use policies, and internal controls instead.",
+      "mitigation": "Establish a platform AI governance policy that activates regardless of procurement pathway. Inventory embedded AI features across all enterprise platforms. Apply risk categorization to embedded tools to focus oversight where it matters most. Participate in multi-institution coalitions to engage large platform vendors with greater collective leverage."
+    },
+    {
+      "challenge": "Post-deployment Non-compliance",
+      "details": "Even where pre-contract protections are strong, vendors may fail to meet monitoring, reporting, or remediation obligations after deployment, leaving the organization without a clear path to enforcement.",
+      "mitigation": "Adopt a tiered enforcement ladder (notice & cure → remediation plan → access suspension → termination) with defined timelines embedded in every AI vendor contract. Tie enforcement triggers to documented KPI and monitoring breaches."
+    },
+    {
+      "challenge": "End User Liability Exposure",
+      "details": "When AI informs a decision, residual liability may fall to the staff member making the decision, particularly where AI recommendations are based on incomplete or inaccessible EHR data.",
+      "mitigation": "Invest in end user education that emphasizes the limits of AI outputs and the staff obligation to verify AI outputs for the specific context. Coordinate with Subdomain 4.5: Education, Training, and Feedback."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Illustrative Example #1: Community Health Center",
+      "body": "A rural underserved Community Health Center begins using an AI-powered chronic disease management tool embedded within its EHR that surfaces risk alerts for patients with uncontrolled diabetes. When a care coordinator asks the vendor for documentation on how the model was developed and what populations it was validated on, she is told the information is proprietary. The CHC's part-time compliance manager reviews the existing EHR contract and finds no AI-specific provisions. Working with a regional primary care association, the CHC adopts an AI Appendix template developed by a national CHC network. The appendix requires the EHR vendor to provide a model card within 60 days, disclose any model updates that affect clinical outputs, and acknowledge that the CHC retains oversight authority over how the tool is used. Upon renewal of the EHR agreement, the appendix is formally incorporated. This demonstrates how a resource-constrained organization can leverage shared resources to meet third party management requirements by amending an existing BAA rather than creating a new agreement."
+    },
+    {
+      "title": "Illustrative Example #2: Medium-Size or Regional HDO",
+      "body": "A 250-bed Midwest community hospital system deploys an AI-assisted sepsis early warning system from a third party vendor. Before contract execution, the clinical informatics team conducts a two-part intake review. Part 1 identifies the solution as High Risk (clinical decision support, patient safety-critical). Part 2, completed jointly with the vendor, reveals the model was validated primarily on a population different from the hospital's demographic mix. Legal and compliance negotiate contract language requiring: (1) the vendor to provide updated model cards within 30 days of any retraining or model update; (2) a joint performance review at 6 and 12 months post-deployment; and (3) a shared responsibility matrix specifying that the vendor is accountable for model accuracy and the hospital is accountable for clinical workflow integration and staff training. The matrix is incorporated into the hospital's clinical operations (CONOPS) for the sepsis program. This shows risk-based contracting using intake risk categorization to determine the depth of contractual protections."
+    },
+    {
+      "title": "Illustrative Example #3: Large HDO",
+      "body": "A large regional health system with 12 hospitals and over 3,000 employed clinicians establishes a formal AI Governance Committee with representation from legal, compliance, IT, clinical operations, and patient safety. The committee develops a standardized AI Vendor Contract Addendum and deploys it as a required attachment to all new AI-related vendor agreements system-wide. The addendum includes mandatory model documentation (model card or equivalent, updated annually), a change management notification requirement (30-day advance notice for material changes), and a data access provision allowing the system to audit AI performance metrics on a defined schedule. When a major EHR vendor announces an AI-powered clinical documentation feature as part of a routine software update, the committee invokes the change notification clause and requires the vendor to submit updated documentation before activation. The review identifies a documentation gap (training data sources not disclosed) and the feature's activation is delayed pending remediation. The ability to delay activation is only possible because the contractual right to require documentation was established in advance."
+    },
+    {
+      "title": "AI Terms from Mercy (illustrative)",
+      "body": "Mercy's standardized AI terms include a Short Form and a Long Form. The Short Form prohibits a Service Provider from using AI in performing the Services without prior written notice and Customer's prior written approval where the AI: (a) generates, recommends, or automates any action or decision; (b) generates outputs incorporated into billing, coding, reimbursement, or payor communications; (c) interacts directly with patients/consumers or generates content delivered to them; (d) supports clinical care, scheduling, triage, prioritization, or access to care; (e) processes Personal Data other than passively; or (f) supports regulatory, compliance, audit, or reporting obligations attributable to Customer. AI may be used without approval solely for internal back-office operations under strict conditions (no Customer Data access, outputs not provided to Customer, not within clauses (a)-(f), used exclusively for accounting, HR, facilities, or similar). The Long Form defines AI Technologies, Covered AI Technologies, and Material AI Modification; sets Pre-Deployment Requirements (written notice, a comprehensive model card or equivalent, and Customer's prior express written consent); imposes Ongoing Compliance obligations (continuous testing/validation/monitoring for drift, hallucinations, discriminatory outcomes, and other risks; written notice within two business days of any performance degradation, adverse incident, or regulatory inquiry with a remediation plan; comprehensive documentation of data provenance, model versions, training procedures, validation, configurations, and change history; Customer's sole-discretion right to suspend, restrict, modify, or terminate use; no additional fees for compliance or remediation); and Representations and Warranties covering legal compliance, lawful data rights, bias testing, performance conformance, and governance/QA processes."
+    },
+    {
+      "title": "AI Terms from Kaiser Permanente (illustrative)",
+      "body": "Reproduced from Kaiser Permanente's AI Requirements for Vendors, Contractors and Suppliers (Version 09/3/2025). The AI Attachment applies to any Supplier providing Cloud Services, Products, Software, and/or Services that use or incorporate AI Services, and it takes precedence over conflicting terms unless the parties agree otherwise in writing. Key provisions: Data Usage and Restrictions expressly prohibit the Supplier from using Customer Confidential Information, KP Data, Outputs, or Personal Information (including anonymized, de-identified, or aggregated forms) to train, fine-tune, improve, or perform R&D, and from de-identifying, re-identifying, selling, benchmarking, or otherwise using or disclosing it for any purpose other than providing the services. Intellectual Property makes Customer the owner of all Outputs and IP rights therein (excluding Supplier Pre-Existing Material), with Supplier assigning rights to Customer. AI Representations and Warranties cover legal compliance, disclosure of all embedded AI, necessary rights to AI Training Data, and bias assessment with mitigation controls. Effect of Termination requires the Supplier, within 30 calendar days of termination/expiration, to provide all Outputs in a requested format and then destroy the Outputs and all copies within 30 calendar days with written certification of destruction. Infringement Indemnification covers IP claims relating to AI Training Data or Outputs. Additional AI Terms require, upon request, disclosure of governance programs, audits, bias assessment results, how the model was trained and developed, data provenance, written notice of material model changes (including drift), and written notice before changing any third party AI subcontractor; click-wrap/shrink-wrap/browse-wrap terms are deemed null and void where they conflict."
+    }
+  ],
+  "keyTakeaways": [
+    "Because existing liability frameworks were not built for AI, prospective contractual risk allocation - not litigation - is currently the primary tool for managing AI liability, making third party contract review one of the most actionable governance steps.",
+    "Don't restructure existing processes; amend them - add an AI Appendix/Addendum to BAAs, embed AI-specific intake questions, update contract templates, and assign AI oversight within existing functions.",
+    "Vendors should be contractually required to disclose known model limitations and risks on an ongoing basis, including version updates, retraining, newly identified limitations, and any change in FDA classification.",
+    "Specify lifecycle, operational, and regulatory responsibilities across the parties (a RACI), covering validation, training, monitoring, incident reporting, FDA MDR submissions, and patient notification - including timelines.",
+    "Monitoring and SLAs must carry teeth: tie KPIs to remedies (service credits, fee withholding, expanded audits, suspension) and use a tiered enforcement ladder (notice & cure → remediation plan → access suspension → termination for cause).",
+    "Plan for embedded enterprise AI and vendor failure: inventory embedded features, re-read data processing terms for model-training provisions, and address bankruptcy, acquisition, sunset, and escrow in contracts; back it all with HDO-owned operational controls."
+  ],
+  "quiz": [
+    {
+      "q": "According to the playbook, what is currently the most practical tool for managing AI liability in healthcare?",
+      "options": [
+        "Litigation through medical malpractice and products liability claims",
+        "Prospective contractual risk allocation between the HDO and vendor",
+        "Comprehensive federal AI liability legislation",
+        "Mandatory FDA pre-clearance of all AI tools"
+      ],
+      "answer": 1,
+      "explanation": "Because existing liability frameworks were not designed for AI, the playbook states that prospective contractual risk allocation, not litigation, is currently the most practical tool, which makes third party contract review one of the most actionable steps."
+    },
+    {
+      "q": "What does CHAI recommend regarding an HDO's existing vendor management, legal, compliance, and procurement processes?",
+      "options": [
+        "Replace them with a new AI-specific procurement organization",
+        "Outsource AI vendor management to a third party",
+        "Do not restructure them; amend or supplement existing frameworks with AI-specific components",
+        "Suspend AI procurement until federal AI law is enacted"
+      ],
+      "answer": 2,
+      "explanation": "CHAI does not recommend restructuring existing processes; it advises amending or supplementing them, e.g., adding an AI Appendix/Addendum to BAAs, embedding AI intake questions, and updating contract templates."
+    },
+    {
+      "q": "Which is the correct order of the tiered post-deployment enforcement mechanism for a vendor that fails to meet contractual obligations?",
+      "options": [
+        "Termination for cause → access suspension → remediation plan → notice and cure",
+        "Notice and cure → remediation plan → access suspension → termination for cause",
+        "Remediation plan → notice and cure → termination for cause → access suspension",
+        "Access suspension → notice and cure → termination for cause → remediation plan"
+      ],
+      "answer": 1,
+      "explanation": "The playbook specifies four tiers in order: Tier 1 Notice and Cure, Tier 2 Remediation Plan, Tier 3 Access Suspension, and Tier 4 Termination for Cause, each with predefined triggers, decision-makers, and timelines."
+    },
+    {
+      "q": "Beyond generic uptime targets, which AI-specific element should an SLA address?",
+      "options": [
+        "The vendor's quarterly marketing roadmap",
+        "An AI dependency map identifying what functionality fails if each upstream dependency goes offline",
+        "The HDO's internal payroll schedule",
+        "A prohibition on the vendor hiring data scientists"
+      ],
+      "answer": 1,
+      "explanation": "SLAs should address AI-specific reliability factors including RTO/RPO per service, business continuity workarounds, disaster recovery, notification timelines, and a written AI dependency map of upstream dependencies."
+    },
+    {
+      "q": "In the Kaiser Permanente AI terms, what must the Supplier do regarding Outputs after termination of the agreement?",
+      "options": [
+        "Retain all Outputs indefinitely for audit purposes",
+        "Sell the Outputs to recover transition costs",
+        "Provide all Outputs in a requested format, then destroy them and all copies within 30 days with written certification of destruction",
+        "Transfer the Outputs to the foundation model provider"
+      ],
+      "answer": 2,
+      "explanation": "Kaiser's Effect of Termination clause requires the Supplier, within 30 calendar days, to provide all Outputs and then destroy the Outputs and all copies within 30 days, providing written certification of the destruction."
+    },
+    {
+      "q": "Why does the playbook recommend keeping the KPI accountability review cadence separate from contract renewal?",
+      "options": [
+        "To reduce the number of meetings vendors must attend",
+        "So that multi-year contracts don't weaken KPI enforcement",
+        "Because regulators require quarterly renewals",
+        "To avoid documenting KPI performance at all"
+      ],
+      "answer": 1,
+      "explanation": "The playbook notes that separating KPI review cadence from contract renewal ensures multi-year contracts don't weaken KPI enforcement, while documented KPI performance still informs renewal decisions."
+    },
+    {
+      "q": "For a vendor-built solution incorporating a third party foundation model, how should an HDO treat the absence of the required foundation-model documentation at intake?",
+      "options": [
+        "As an acceptable proprietary trade secret with no governance impact",
+        "As equivalent to undisclosed model limitations",
+        "As grounds for automatic FDA reporting",
+        "As a reason to skip risk assessment"
+      ],
+      "answer": 1,
+      "explanation": "The playbook states HDOs should treat the absence of foundation-model documentation (provider identity, license terms, vendor-applied constraints, and change-monitoring process) as equivalent to undisclosed model limitations and factor it into their risk processes."
+    }
+  ],
+  "checklist": [
+    { "id": "4.4-c1", "text": "Build a working AI inventory of all current AI vendor relationships, reviewing existing contracts, licenses, subscriptions, BAAs, and DUAs to identify vendors that provide or enable AI.", "control": "4.4.1" },
+    { "id": "4.4-c2", "text": "For each AI vendor relationship, document the solution name, ingestion modality, use case type, applicable contracts, and contract expiration/renewal date.", "control": "4.4.1" },
+    { "id": "4.4-c3", "text": "Inventory AI-enhanced features embedded in existing enterprise platforms (EHR, imaging, care-management, revenue cycle) on a recurring cadence with a named owner per platform.", "control": "4.4.1" },
+    { "id": "4.4-c4", "text": "Re-read each enterprise platform's data processing terms specifically for AI model training and derivative-use provisions, and apply retroactive review to legacy AI features.", "control": "4.4.1" },
+    { "id": "4.4-c5", "text": "Run a structured two-part AI intake (light-touch triage, then deeper review for higher-risk solutions) producing a single evidence package with vendor attestations and model cards.", "control": "4.4.1" },
+    { "id": "4.4-c6", "text": "Conduct a risk assessment that explicitly states which risks will be mitigated, transferred, accepted, or declined, and use it as a gate before contracting.", "control": "4.4.1" },
+    { "id": "4.4-c7", "text": "Achieve internal alignment before vendor negotiations: convene a cross-functional team, set must-haves and walk-away criteria, and assess the HDO's leverage honestly.", "control": "4.4.1" },
+    { "id": "4.4-c8", "text": "Add an AI-specific appendix or addendum to BAAs and existing master agreements, ensuring it does not conflict with existing terms and treating it as a living document.", "control": "4.4.1" },
+    { "id": "4.4-c9", "text": "Require vendors to contractually disclose known model limitations and risks on an ongoing basis, including version updates, retraining, new limitations, and any FDA reclassification.", "control": "4.4.1" },
+    { "id": "4.4-c10", "text": "Specify lifecycle, operational, and regulatory responsibilities across the parties (a RACI), including validation, training, monitoring, incident reporting, FDA MDR submissions, and patient notification with timelines.", "control": "4.4.1" },
+    { "id": "4.4-c11", "text": "Include an explicit post-deployment monitoring plan in the contract with metrics, reporting frequency/format, degradation obligations, the HDO's right to request data, and concrete remedies for missed reporting.", "control": "4.4.1" },
+    { "id": "4.4-c12", "text": "Address AI-specific SLA elements: RTO/RPO per service, business continuity workarounds, disaster recovery, an AI dependency map, and outage/dependency notification timelines.", "control": "4.4.1" },
+    { "id": "4.4-c13", "text": "Embed a tiered enforcement mechanism (notice and cure, remediation plan, access suspension, termination for cause) with predefined triggers, decision-makers, and timelines.", "control": "4.4.1" },
+    { "id": "4.4-c14", "text": "Plan contractually for vendor failure: bankruptcy/insolvency triggers, change-of-control provisions, product sunset transition support, source code/model escrow, and support-disappearance wind-down terms.", "control": "4.4.1" },
+    { "id": "4.4-c15", "text": "Implement HDO-owned operational controls for residual risk, such as default-off for sensitive contexts, human review of outputs, a named owner and escalation path, independent rollback, and AI-tagged incident reporting.", "control": "4.4.1" },
+    { "id": "4.4-c16", "text": "Ensure end users are made aware when a third party AI solution is involved and understand its role, known limitations, and how to report unexpected behavior.", "control": "4.4.1" }
+  ]
+}

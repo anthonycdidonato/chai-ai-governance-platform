@@ -1,0 +1,257 @@
+{
+  "id": "domain-2",
+  "code": "2",
+  "type": "domain",
+  "title": "Organizational Structures",
+  "fullTitle": "Domain 2: Organizational Structures",
+  "tagline": "Guiding responsible AI adoption",
+  "summary": "This playbook outlines the steps and processes for establishing an organizational structure for AI governance. It covers assigning trained staff to critical governance roles, standing up an AI Governance Committee, building intake and monitoring processes for AI solutions, and defining escalation protocols so concerns and incidents reach the right people for resolution.",
+  "atAGlance": [
+    "Assign appropriately trained staff to critical governance roles and responsibilities",
+    "Establish a formal AI Governance Committee that brings together all governance stakeholders",
+    "Build an intake, assessment, and monitoring process with mechanisms for incident detection, feedback, and follow-up",
+    "Define protocols for escalating and communicating concerns and incidents for resolution"
+  ],
+  "overview": "As organizations think about how to utilize existing and develop new organizational structures to support health AI governance, it is important to be aware of the resources available and needed, and to define who will be responsible and accountable for each of the functions necessary. The resources and staff for health AI governance may be found both within and outside your organization. Effective AI governance depends on clearly defined human accountability and a structured forum for collective decision-making. This playbook describes the functions that need responsibility and accountability, the models of governance structure organizations can adopt, and the intake, monitoring, and escalation processes that keep governance proactive rather than reactive. Note that baseline operational controls were consensus-defined by Healthcare Delivery Organizations (HDOs) as must-haves for health AI governance, while the accompanying implementation guidance offers suggestions based on known practices that will appropriately differ based on organizational goals, resources, and maturity.",
+  "estimatedMinutes": 16,
+  "controls": [
+    {
+      "id": "2.1",
+      "title": "Ensure your organization has appropriately trained staff assigned to critical roles and responsibilities (as defined by your organization). These can be existing or new staff, at the organization- or network-level, and can have one staff responsible for one-to-many roles/responsibilities.",
+      "whatItMeans": "Effective AI governance depends on clearly defined human accountability. It is important to identify who will be responsible for each governance function. The functions that need responsibility and accountability include risk, bias, and impact assessments; responsible AI lifecycle management and use; responsible data management and use; third party management; and education, training, and feedback. At minimum, organizations must identify who is responsible for oversight, validation, monitoring, and data stewardship, and ensure those individuals have the appropriate AI-specific competencies to participate.",
+      "guidance": [
+        {
+          "heading": "Map Governance Functions to Roles",
+          "body": "Ideally, organizations should adopt a formal governance structure responsible for risk-based, organizationally appropriate oversight of health AI solutions involved at the very least in direct or indirect patient care, care support services, and care-relevant healthcare operations and administrative services. Governance structures should be comprised of multiple relevant stakeholders, with a designated individual who has appropriate technology expertise, ideally in AI. The structure does not need to be its own standalone team, but should include individuals with the following expertise as appropriate: executive leadership; finance; regulatory/ethical compliance; information technology; safety/incident reporting; relevant clinical/operational/administrative expertise; cybersecurity and data privacy needs; and a stakeholder or liaison reflecting the needs of impacted populations (e.g. staff, providers, patients, caregivers). Note that with novel technologies, even individuals with these titles or expertise may not have a necessary grasp on AI-specific (predictive, generative, and agentic) considerations and knowledge. Consider getting a sense of where staff are at, and what kind of additional training or competency might be required in order to participate (See Subdomain 4.5: Education, Training, and Feedback Playbook).",
+          "steps": [
+            "Identify who will be responsible for each governance function, including oversight, validation, monitoring, and data stewardship.",
+            "Include individuals with executive leadership, finance, regulatory/ethical compliance, IT, safety/incident reporting, clinical/operational/administrative, cybersecurity, and data privacy expertise as appropriate.",
+            "Designate an individual with appropriate technology expertise, ideally in AI.",
+            "Include a stakeholder or liaison reflecting the needs of impacted populations such as staff, providers, patients, and caregivers.",
+            "Assess AI-specific competency gaps and determine what additional training is required to participate."
+          ],
+          "action": "Conduct an AI skills assessment of current clinical leadership and leadership in IT, Quality, Risk Management, and Clinical Informatics to identify gaps and needs. Identify who has the authority to introduce, approve, validate, turn off, and decommission AI solutions (either developed internally or procured externally). If gaps are identified, consider up-skilling existing staff or hiring additional staff as appropriate. To avoid conflict of interest, it is important that the validator of the solution is not also the developer of the solution."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: Considerations for Community Health Centers (CHCs) and Federally Qualified Health Centers (FQHCs)",
+          "body": "Many smaller or less resourced health centers/systems may not have access to a team that covers all roles and responsibilities, or may have one individual that fulfills multiple roles. When using a risk-based approach, governance at its core is meant to be an enabler by establishing faster approval paths for low-risk AI and ensuring appropriate safeguards are in place for higher-risk AI. Rather than forgo a governance structure or rely solely on vendor reports, CHCs and FQHCs can approach governance in a distributed way across local, regional, and networked partners, and may distribute governance roles across existing committees rather than standing up a new body. Health Center Controlled Networks (HCCNs) and Primary Care Associations (PCAs) can function as a type of distributed governance infrastructure, help provide stronger negotiation power during contracting, and maintain technical/training support."
+        },
+        {
+          "title": "Community Insight",
+          "body": "A common challenge when setting up governance roles and accountability is that committee decisions often lack a clear execution path into engineering, security, and compliance workflows. Governance structures are most effective when paired with an operational layer that translates decisions into traceable tasks, controls, and evidence."
+        }
+      ],
+      "resources": [
+        { "label": "CHAI Workbook to help design your organizational governance structure", "detail": "Designed for organizations of different sizes to guide the development of their AI governance structures." },
+        { "label": "CHAI Role Description Guide", "detail": "A non-exhaustive set of roles and responsibilities for AI governance." },
+        { "label": "DiME Implementation RACI Matrix", "detail": "Core personnel to include on an implementation team at HDOs." },
+        { "label": "DiME Health AI Readiness Assessment", "detail": "Self-assessment around governance, infrastructure, and capabilities for HDOs." },
+        { "label": "Gartner AI Maturity Model and AI Roadmap Toolkit", "detail": "CIO tool for governance maturity assessment and strategy development (sector agnostic)." },
+        { "label": "The MITRE AI Maturity Model and Organizational Assessment Tool Guide", "detail": "Sector-agnostic AI maturity model." },
+        { "label": "AAMC: Artificial Intelligence Competencies Across the Learning Continuum", "detail": "Coming Fall 2026; targeted for medical education and practice." },
+        { "label": "International Association of Privacy Professionals: Artificial Intelligence Governance Professional Certification", "detail": "Relevant for professionals tasked with developing AI governance and risk management in their operations; not healthcare specific." }
+      ]
+    },
+    {
+      "id": "2.2",
+      "title": "Establish an AI Governance Committee - a formal committee structure bringing together all governance stakeholders and responsibilities as defined by the organization.",
+      "whatItMeans": "Effective AI governance depends on a structured forum for collective decision-making. It is important to establish a space for responsible parties to engage in dedicated, cross-functional coordination. The AI Governance Committee (AIGC) serves as the institutional front door for all AI initiatives, handling intake, risk-based oversight, and policy enforcement. Governance committee structures may shift and evolve with changes in staffing, the organization's AI portfolio, or regulatory shifts; adopting a structure that can scale with your organization without adding unnecessary bottlenecks is valuable.",
+      "guidance": [
+        {
+          "heading": "Define the Committee Structure",
+          "body": "The AIGC serves as the institutional front door for all AI initiatives, handling intake, risk-based oversight, and policy enforcement. AI governance committees do not need to be newly formed committees; organizations can integrate AI governance into existing bodies.",
+          "action": "Draft an AI governance committee charter, or update related committee charters to account for updates made to the process and AI relevant considerations."
+        },
+        {
+          "heading": "Models of Governance Structure",
+          "body": "There is no single governance model that fits every organization. Organizations generally choose among centralized, decentralized, and distributed models. Centralized: concentrates decision-making authority, standards, and oversight within a single enterprise-level body or function (e.g., a central AI governance office or committee). Core characteristics include one governing authority approving AI solutions and policies; standardized processes, templates, and controls; central ownership of risk assessments, monitoring, and reporting; and limited local autonomy. Tradeoffs include slower decision-making, risk of bottlenecks, and less sensitivity to local workflows. Decentralized: places primary responsibility for AI oversight within individual departments, service lines, or business units, with minimal central coordination. Core characteristics include local teams selecting, deploying, and governing AI solutions; governance decisions tailored to specific workflows; minimal enterprise-wide standards; and high autonomy with low consistency. Tradeoffs include inconsistent standards and documentation, increased risk of shadow AI, and difficulty detecting systemic risk or bias. Distributed: combines central standards and guardrails with local execution and accountability. A central body sets policies, risk tiers, and minimum requirements, while local teams own intended use, manage day-to-day operations, and monitor local performance, supported by shared templates, tools, and escalation pathways. Distributed governance models work best when teams share standardized artifacts, not just policies, such as risk taxonomies, threat models, and evidence templates that allow for local autonomy without sacrificing consistency, auditability, or regulatory readiness."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note and Examples",
+          "body": "AI governance committees do not need to be newly formed committees. For example, one large multi-state health system chose to integrate their AI Governance into their Data Governance body. They added an AI Stewardship Role and created an AI Governance Council that works alongside the Data Governance Council. Similarly, a large community health center grounded their AI intake, review, and monitoring process into their Quality Improvement Team, where there were individuals with the skills required to effectively pilot, implement, and monitor new solutions."
+        },
+        {
+          "title": "Note: Governance Structures Evolve",
+          "body": "There is no single governance model that fits every organization, and the right structure today may not be the right structure in two years. As organizations grow their AI portfolios, build internal expertise, and distribute AI adoption across departments, many find that their governance approach naturally shifts, often from a centralized model toward a more federated or hybrid one. Organizations should periodically reassess their governance model as part of their standard policy review cycle, particularly following significant growth in AI adoption, major organizational changes, or shifts in regulatory expectations. To read more about defining the scope of the governance structure, see the AI Policy Playbook."
+        }
+      ],
+      "resources": []
+    },
+    {
+      "id": "2.3",
+      "title": "Establish an intake and monitoring process for thorough investigation of prospective solutions and mechanisms for incident detection, feedback, and follow-up.",
+      "whatItMeans": "Without a defined intake, assessment, and monitoring framework, governance becomes reactive, responding to failures rather than preventing them. The responsible adoption of AI is not a single decision, it is a continuous process. Before a solution is deployed, organizations need a structured way to evaluate it against clinical, operational, ethical, and technical criteria. After deployment, they need mechanisms to detect when something is going wrong, capture feedback from end users, and act on it before issues escalate. More information can be found in the Subdomain 4.1: Responsible Lifecycle Management & Use Playbook.",
+      "guidance": [
+        {
+          "heading": "Standard Intake Process",
+          "body": "Require that internal developers and vendors complete a Model Card (or similar documentation) and a Standard Intake Application. Consider using a tiered intake process, with a brief screener (or the model card alone) that includes all minimum threshold/non-negotiable items; this saves the vendor and healthcare delivery organization from needing to complete deeper intake questions or review. Information in a standard model card can streamline the initial information collected from vendors, making AI risks, responsibilities, and readiness visible early. The CHAI applied model card is intended for an applied AI solution in context, not an AI model outside of an intended use/purpose (e.g. general foundation models, or AI platforms used to build AI solutions/applications). Model cards alone are rarely enough for supporting downstream regulatory or risk workflows; ensure that additional information requested aligns with what might be needed for proper risk categorization, likely including questions related to security, compliance, data, and clinical/operational risks. Consider adding a required risk mitigation and monitoring plan in addition to the model card, especially for known risks specified on the model card.",
+          "steps": [
+            "Require internal developers and vendors to complete a Model Card (or similar documentation) and a Standard Intake Application.",
+            "Categorize developer/vendor and AI solution risk (pre-deployment).",
+            "Identify gaps in vendor/developer information based on the initial risk categorization exercise; existing organizational security review processes can be updated to include an additional AI security risk evaluation.",
+            "Follow up with vendors/developers by providing feedback and requesting clarification on gaps identified.",
+            "Develop a plan for how the solution's effectiveness and workflow fit will be evaluated and monitored and who will be responsible, using a risk-based approach with appropriate levels of rigor.",
+            "Develop a plan for how and under what conditions relevant parties will be informed about updates, adverse events, incidents, or feedback, and who is legally or contractually accountable; this should include a protocol for turning off or decommissioning the AI system (See Subdomain 4.4 and 4.5 Playbooks)."
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: Looking Forward, Using AI to Help Govern AI",
+          "body": "The governance structures described in this playbook are designed to be human-led, but that does not mean they need to be entirely human-executed. AI itself can play a meaningful role in making governance more efficient, consistent, and scalable, particularly as the volume of AI solutions under management grows. As always a risk-based approach should be taken, and human oversight methods (in-the-loop, on-the-loop, or out-of-the-loop) should be determined accordingly. Organizations should consider how AI-powered tools can support governance across several areas: Monitoring & Telemetry (automated monitoring can surface performance drift, unexpected outputs, or anomalous usage, triggering alerts before issues escalate); Intake & Pre-Review (AI can screen submissions, flag documentation gaps, complete model cards, check solutions against policy criteria, and triage by risk level); Policy Alignment Checks (AI can assess whether active solutions remain aligned with updated requirements); and Audit & Reporting (automated reporting on submission volumes, review timelines, approval rates, and outstanding action items). As these capabilities mature, the governance committee's role shifts from execution to exception handling, focusing human judgment where it matters most."
+        }
+      ],
+      "resources": [
+        { "label": "CHAI Applied Model Card: Digital Format", "detail": "Intended for an applied AI solution in context, not an AI model outside of an intended use/purpose." },
+        { "label": "CHAI Applied Model Card: Word Version with Instructions" },
+        { "label": "CHAI Draft Common Intake Questionnaire" },
+        { "label": "DiME Health AI Evaluation Guide", "detail": "High-level basic questions that can be useful during a tier 1 intake for HDOs." }
+      ]
+    },
+    {
+      "id": "2.4",
+      "title": "Establish protocols for escalating and communicating concerns/incidents for resolution to the governance structure.",
+      "whatItMeans": "This control specifically refers to feedback and incident reporting from the individual(s) responsible for monitoring the AI solution and the individual responsible for managing and approving its use. The process will likely differ depending on whether your organization has a centralized, decentralized, or distributed AI governance structure. While most issues should be communicated to the AI system owner, there may be instances when the governance structure needs to be informed about the resolution of a concern or incident, or when escalation may be needed. (See Subdomain 4.5: Education, Training, and Feedback for user, vendor, and organization feedback and incident reporting guidance.)",
+      "guidance": [
+        {
+          "heading": "Task 1: Define What Triggers Escalation to the Governance Structure",
+          "body": "Not every performance issue or user complaint warrants governance-level attention. Defining escalation triggers in advance prevents both under-reporting (monitors unsure what rises to that level) and over-reporting (every minor anomaly flooding the committee). Essentially, answer the question: under what conditions does the governing body need to know when something goes wrong and assist in its root-cause-analysis or resolution? Organizations should establish at minimum two or three escalation tiers."
+        },
+        {
+          "heading": "Task 2: Establish a Designated Escalation Recipient and Pathway",
+          "body": "Escalate to the governance committee is not actionable without a named contact. Identify who receives escalations on behalf of the governance structure, typically the committee chair, a clinical informatics lead, or a designated AI governance officer. That person is responsible for acknowledging receipt, making an initial triage determination, and deciding whether the matter requires convening the full committee, delegating to a subgroup, or monitoring with a follow-up timeline. Define the mechanism: escalation should follow a consistent channel such as a secure form submission, a structured email to a governance inbox, or a report in the AI inventory system. Consistency matters both for governance and for documentation."
+        },
+        {
+          "heading": "Task 3: Define a Minimum Standard Escalation Report",
+          "body": "The person escalating should not have to determine what information the governance body needs. Provide a template or required fields for any escalation communication (e.g. like a Patient Safety & Incident Reporting System)."
+        },
+        {
+          "heading": "Task 4: Define What the Governance Structure Does Upon Receipt",
+          "body": "Define the governance body's obligations upon receiving an escalation: a required acknowledgment to the escalating party within a defined timeframe; a decision pathway with defined options (add to next agenda, convene emergency session, delegate to a subgroup, suspend the AI tool pending investigation); and documentation of the disposition. The authority to suspend or restrict an AI tool pending review should be explicitly named: who has that authority, and under what circumstances can they exercise it without waiting for a full committee meeting."
+        },
+        {
+          "heading": "Task 5: Document, Close the Loop, and Learn",
+          "body": "Organizations should consider logging in a dedicated incident register (which can be a tab in the AI inventory). The escalating party should receive a disposition notification covering what the governance body decided and why. Patterns across incidents should be reviewed at least annually to inform whether risk tiers for specific AI solutions need to be revised, whether monitoring responsibilities are appropriately staffed, and whether the escalation protocol itself needs adjustment."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: Escalation Tiers",
+          "body": "A routine concern (minor output anomaly, isolated user complaint, slight performance drift) is handled and logged at the operational level by the AI owner or clinical champion without immediate governance notification. A moderate concern (unexplained pattern of performance degradation, repeated user complaints pointing to a systematic issue, evidence the tool is being used outside its intended scope) is communicated to the designated governance contact (often the committee chair or a standing governance liaison) within a defined window (e.g., 48-72 hours), with a decision on whether to place it on the next meeting agenda. A serious incident (patient safety event involving AI output, suspected differential harm across patient subgroups, security or data breach involving the AI system, or AI behaving in ways that appear to deviate substantially from its intended function) requires immediate escalation to the governance structure plus any other required functions (compliance, legal, CISO, patient safety). Organizations should define immediate as a specific timeframe, not just a word."
+        }
+      ],
+      "resources": []
+    }
+  ],
+  "challenges": [
+    { "challenge": "AI Readiness Assessment", "details": "Difficulty applying assessments without policies or structure; lack of standards.", "mitigation": "Establish policies and structure and adopt standardized tools for readiness and assessments." },
+    { "challenge": "Staffing and Expertise", "details": "Lack of qualified staff, especially in smaller orgs and clinical informatics.", "mitigation": "Up-skill existing staff or hire additional staff as appropriate; distribute roles across networked partners and existing committees." },
+    { "challenge": "AI Governance Committee", "details": "Challenges in stakeholder alignment, avoiding fatigue, and ensuring actionable governance.", "mitigation": "Adopt a structure that scales without unnecessary bottlenecks and pair governance decisions with an operational execution layer." },
+    { "challenge": "Resource Constraints/Staffing", "details": "Difficult to dedicate staff or justify new non-revenue generating roles.", "mitigation": "Use a risk-based approach so governance acts as an enabler; leverage distributed network infrastructure such as HCCNs and PCAs." },
+    { "challenge": "Reporting Channels and Culture", "details": "Ensuring secure, anonymous, and trusted reporting systems.", "mitigation": "Define consistent escalation channels (secure forms, governance inboxes, or AI inventory reports) for governance and documentation." },
+    { "challenge": "Non-Retaliation Policies", "details": "Need to integrate with existing safety protocols; AI concerns can create unique vulnerabilities.", "mitigation": "Integrate AI reporting with existing patient safety and incident reporting systems." },
+    { "challenge": "Escalation Pathways and Root Cause Analysis", "details": "Lack of AI-specific root cause analysis tools and timely escalation mechanisms.", "mitigation": "Define escalation triggers, named recipients, minimum report standards, and tiered timeframes in advance." }
+  ],
+  "examples": [
+    {
+      "title": "Centralized, Decentralized, and Distributed Governance Models",
+      "body": "Centralized governance concentrates decision-making, standards, and oversight in a single enterprise-level body, offering standardized processes but risking slower decisions and bottlenecks. Decentralized governance places oversight within individual departments or business units with minimal central coordination, offering high local autonomy but inconsistent standards and increased shadow AI risk. Distributed governance combines central standards and guardrails (policies, risk tiers, minimum requirements) with local execution and accountability (intended use ownership, day-to-day operations, local performance monitoring), supported by shared templates, tools, and escalation pathways."
+    },
+    {
+      "title": "CHC/FQHC Distributed Governance Roles (Illustrative)",
+      "body": "Roles may be distributed across the safety net network. CHCs/FQHCs identify relevant problems addressable with AI, decide how clinical workflows are structured, retain local incident response, serve as final approval and enforcement of policies, offer local clinical/patient/administrative expertise, and decide whether and how to use each tool. PCAs provide AI policy starter sets, risk assessment templates, vendor intake checklists, and model card/procurement guidance, host office hours and trainings, and share feedback across multiple CHCs. HCCNs manage shared infrastructure and data flows, participate in shared evaluation and purchasing, maintain shared AI inventories, flag data/privacy risks, assist in monitoring and de-identified incident aggregation through shared dashboards, and help develop role-based AI training. This model reduces duplication and fragmentation, increases negotiation leverage, extends scarce expertise, and ensures governance quality and access to innovation are not limited by capacity."
+    },
+    {
+      "title": "Real-World Example #1: 13-Hospital System (Decentralized)",
+      "body": "A 13-hospital system that includes community hospitals and academic tertiary medical centers shared that AI adoption is decentralized. Novel AI solutions are brought forth by individual business units as they identify their own needs and are approached case by case. Solutions are evaluated and approved by the Information Support group, and governance is overseen by the Chief Information Officer and Chief Medical Information Officer, providing both technology and clinical perspectives. Formal, standard governance processes are still evolving."
+    },
+    {
+      "title": "Real-World Example #2: Johns Hopkins",
+      "body": "Approval process when a vendor approaches: (1) Identify a prioritized internal sponsor (clinical or operational stakeholder); (2) Rigorous intake process evaluating functionality, impact, ethical considerations, legal and compliance risks, usability concerns, privacy and security risks, and return on investment, with required vendor documentation including model cards and data cards; (3) Route to one of three subcommittees for clinical, imaging, or operational review; (4) Implement success metrics based on clinical or operational goals."
+    },
+    {
+      "title": "Example #3: Mayo Clinic (Centralized)",
+      "body": "Mayo established an independent multidisciplinary physician-led board to assess risk and regulatory applicability for digital health technologies including AI. Innovators submit solutions through a centralized intake process. Tools that clearly are not medical devices (administrative support or low-risk) go through a fast-track analysis (a few hours of prep plus a 30-minute review, decision finalized offline by the board). Tools potentially subject to FDA regulation go through a two-week detailed analysis with iterative communication between the product team and regulatory experts. Gray-area tools reach consensus using weighing factors such as time-criticality, explainability, and automation bias. The board issues a formal report with regulatory classification, risk controls aligned with international standards (ISO 13485 and ISO 14971), and lifecycle requirements for ongoing monitoring and traceability."
+    },
+    {
+      "title": "Example #4: TrueCare (Community Health Center)",
+      "body": "TrueCare, a nonprofit community health center, approaches AI governance through: (1) Board Alignment & Education with strategic AI priorities and regular updates; (2) Standard Intake & Triage routing all AI requests through a single intake process, classifying as clinical or administrative and assigning a business owner; (3) Clinical Pathway directing clinical use cases through EHR governance for patient safety, clinical validation, and equity assessment; (4) Administrative Pathway routing operational use cases through senior leadership review; (5) Chiefs Approval required for all clinical and administrative AI use prior to pilot, procurement, or deployment; (6) KPIs & Monitoring defining success metrics upfront and requiring ongoing reporting; and (7) Policies & Practical Education with clear AI policies and required annual role-based education."
+    },
+    {
+      "title": "Real-World Example: Tiered Intake at a Large Academic Medical Center",
+      "body": "When it comes to tiered intake, a large academic medical center shared that they don't spend time on solutions that can't meet baseline requirements. For example, if their Enterprise AI Policy requires a minimum threshold for demographic representation in model training data and a vendor can't share or meet it, they surface that very early and stop or redirect the developer or vendor before deeper review."
+    }
+  ],
+  "keyTakeaways": [
+    "Define clear human accountability first: identify who is responsible for oversight, validation, monitoring, and data stewardship, ensuring the validator is never also the developer.",
+    "An AI Governance Committee can be built into existing bodies and serves as the institutional front door for intake, risk-based oversight, and policy enforcement.",
+    "Centralized, decentralized, and distributed models each carry tradeoffs; there is no one-size-fits-all, and structures should be reassessed periodically as AI adoption grows.",
+    "A defined intake, assessment, and monitoring process keeps governance proactive; use model cards plus tiered, risk-based review to surface AI risks early.",
+    "Escalation protocols need defined triggers, named recipients, standard report templates, clear governance obligations, and a closed-loop documentation and learning process.",
+    "AI itself can support governance through monitoring, intake pre-review, policy alignment checks, and reporting, shifting the committee from execution to exception handling."
+  ],
+  "quiz": [
+    {
+      "q": "According to Control 2.1, why should the validator of an AI solution not also be its developer?",
+      "options": ["To reduce documentation burden", "To avoid a conflict of interest", "To comply with FDA SaMD rules", "To speed up the intake process"],
+      "answer": 1,
+      "explanation": "The playbook states that to avoid conflict of interest, it is important that the validator of the solution is not also the developer of the solution."
+    },
+    {
+      "q": "Which governance model combines central standards and guardrails with local execution and accountability?",
+      "options": ["Centralized", "Decentralized", "Distributed", "Federated standalone"],
+      "answer": 2,
+      "explanation": "A distributed AI governance structure combines central standards and guardrails (policies, risk tiers, minimum requirements) with local execution and accountability, working best when teams share standardized artifacts."
+    },
+    {
+      "q": "What is identified as a key tradeoff of a decentralized governance structure?",
+      "options": ["Slower decision-making and bottlenecks", "Inconsistent standards and increased risk of shadow AI", "Limited local autonomy", "Excessive central documentation"],
+      "answer": 1,
+      "explanation": "Decentralized structures have high autonomy but low consistency, leading to inconsistent standards and documentation, increased shadow AI risk, and difficulty detecting systemic risk or bias."
+    },
+    {
+      "q": "Under Control 2.3, what does the playbook say about relying on model cards alone for intake?",
+      "options": ["They are sufficient for all regulatory workflows", "They are rarely enough to support downstream regulatory or risk workflows", "They should never be requested from vendors", "They replace the need for risk categorization"],
+      "answer": 1,
+      "explanation": "The playbook notes that model cards alone are rarely enough for supporting downstream regulatory or risk workflows, so additional information aligned with proper risk categorization should be requested."
+    },
+    {
+      "q": "In the escalation tiers example, a suspected patient safety event involving AI output falls into which category?",
+      "options": ["A routine concern handled at the operational level", "A moderate concern reported within 48-72 hours", "A serious incident requiring immediate escalation", "A documentation-only logging item"],
+      "answer": 2,
+      "explanation": "A patient safety event involving AI output is a serious incident requiring immediate escalation to the governance structure plus other required functions such as compliance, legal, CISO, and patient safety."
+    },
+    {
+      "q": "What does the playbook recommend organizations do as part of Task 5 (Document, Close the Loop, and Learn)?",
+      "options": ["Delete incident records after resolution", "Review patterns across incidents at least annually", "Escalate every minor anomaly to the full committee", "Avoid notifying the escalating party of decisions"],
+      "answer": 1,
+      "explanation": "Patterns across incidents should be reviewed at least annually to inform whether risk tiers, monitoring staffing, and the escalation protocol itself need adjustment, and the escalating party should receive a disposition notification."
+    },
+    {
+      "q": "How can Community Health Centers and FQHCs address governance with limited resources?",
+      "options": ["Rely solely on vendor reports", "Forgo a governance structure entirely", "Approach governance in a distributed way across local, regional, and networked partners", "Require every staff member to hold a single dedicated role"],
+      "answer": 2,
+      "explanation": "Rather than forgo a governance structure or rely solely on vendor reports, CHCs and FQHCs can approach governance in a distributed way across local, regional, and networked partners such as HCCNs and PCAs, and distribute roles across existing committees."
+    }
+  ],
+  "checklist": [
+    { "id": "2-c1", "text": "Conduct an AI skills assessment of clinical, IT, Quality, Risk Management, and Clinical Informatics leadership to identify gaps and needs.", "control": "2.1" },
+    { "id": "2-c2", "text": "Identify who has authority to introduce, approve, validate, turn off, and decommission AI solutions, ensuring the validator is not the developer.", "control": "2.1" },
+    { "id": "2-c3", "text": "Assign critical governance roles covering oversight, validation, monitoring, and data stewardship, including stakeholders reflecting impacted populations.", "control": "2.1" },
+    { "id": "2-c4", "text": "Draft an AI governance committee charter, or update related committee charters to reflect AI-relevant considerations and process updates.", "control": "2.2" },
+    { "id": "2-c5", "text": "Select and define a governance model (centralized, decentralized, or distributed) appropriate to organizational size, resources, and maturity.", "control": "2.2" },
+    { "id": "2-c6", "text": "Periodically reassess the governance model as part of the standard policy review cycle, especially after major growth or regulatory shifts.", "control": "2.2" },
+    { "id": "2-c7", "text": "Require internal developers and vendors to complete a model card and standard intake application, using a tiered, risk-based intake process.", "control": "2.3" },
+    { "id": "2-c8", "text": "Categorize developer/vendor and AI solution risk pre-deployment and identify and follow up on information gaps.", "control": "2.3" },
+    { "id": "2-c9", "text": "Develop a plan for evaluating and monitoring solution effectiveness and workflow fit, with assigned responsibility and a decommissioning protocol.", "control": "2.3" },
+    { "id": "2-c10", "text": "Define escalation triggers with at least two or three tiers distinguishing routine, moderate, and serious concerns.", "control": "2.4" },
+    { "id": "2-c11", "text": "Name a designated escalation recipient and establish a consistent escalation channel (secure form, governance inbox, or AI inventory report).", "control": "2.4" },
+    { "id": "2-c12", "text": "Provide a minimum standard escalation report template or required fields for escalation communications.", "control": "2.4" },
+    { "id": "2-c13", "text": "Define the governance body's obligations upon receipt, including acknowledgment timeframe, decision options, and named authority to suspend a tool.", "control": "2.4" },
+    { "id": "2-c14", "text": "Log incidents in a dedicated register, notify the escalating party of dispositions, and review incident patterns at least annually.", "control": "2.4" }
+  ]
+}

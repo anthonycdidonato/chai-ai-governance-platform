@@ -1,0 +1,391 @@
+{
+  "id": "subdomain-4-5",
+  "code": "4.5",
+  "type": "subdomain",
+  "title": "Education, Training, and Feedback",
+  "fullTitle": "Subdomain 4.5: Education, Training, and Feedback",
+  "tagline": "Guiding responsible AI adoption",
+  "summary": "This playbook defines how healthcare delivery organizations (HDOs) educate and train staff on AI solutions, inform patients about how their data may be used by AI, and capture feedback and incidents across the AI lifecycle. It covers staff training and competency validation, patient privacy notices and transparency/consent, AI incident reporting and notification workflows, legal compliance in incident communication, and whistleblower protections. The aim is to operationalize these controls by adapting existing patient-safety and reporting infrastructure rather than building parallel systems.",
+  "atAGlance": [
+    "Educating and training staff on AI solutions",
+    "Informing patients about how their data may be used by AI",
+    "Capturing feedback and incidents related to AI solutions"
+  ],
+  "overview": "Subdomain 4.5 outlines a flexible framework, along with implementation guidance, for HDOs to document and implement processes for education, training, and gathering user feedback. Baseline operational controls were consensus-defined by HDOs as \"must-haves\" for health AI governance, while the accompanying implementation guidance offers suggestions and recommendations based on known practices; implementation is expected to differ based on organizational goals, resources, and maturity. Several types of training may occur when implementing health AI solutions, including general AI training, use case-specific training, new hire training, leadership and governance training, vendor-delivered training, incident response training, and patient and community training. Feedback flows in many directions (HDO to vendor, vendor to HDO, staff to HDO, staff to patient, patient to HDO, HDO to HDO, and HDO to patient or community). HDOs typically expand their existing Compliance and Regulatory incident category into three AI-relevant subcategories (People, Data, and AI) to help route incidents, conduct root cause analysis, and design corrective actions. Most HDOs already have cascading event reporting mechanisms in place, so these controls are generally best operationalized by adapting existing patient safety reporting infrastructure to incorporate AI incidents, tags, or escalation pathways rather than building entirely new processes.",
+  "estimatedMinutes": 44,
+  "controls": [
+    {
+      "id": "4.5.1",
+      "title": "Develop a process to ensure all relevant staff receive training on AI solutions, including their purpose, limitations, and related information. Reinforce training via recurring briefings and optional seminars for deeper engagement.",
+      "whatItMeans": "HDOs should establish a structured, recurring training program so that all relevant staff (across clinical, administrative, technical, and leadership roles) understand the purpose, intended use, and known limitations of each AI system deployed in their environment. Training should be role-differentiated, delivered through multiple modalities, and embedded into existing role-based education and competency frameworks rather than created as parallel tracks for each solution.",
+      "guidance": [
+        {
+          "heading": "Implementation Guidance",
+          "body": "Training should be role-differentiated and delivered through multiple modalities, as applicable: general AI literacy training for all staff, use case-specific training for those who interact directly with a particular solution, new hire onboarding, leadership and governance training, vendor-delivered instruction, and incident response preparation. A \"just-in-time\" approach is recommended, with training triggered at or before system go-live and refreshed whenever a system is updated or performance concerns arise. Where workflows incorporate multiple AI solutions, organizations should embed AI training within existing role-based education programs and competency frameworks rather than creating parallel tracks for each solution. Supporting resources such as AI fact sheets, model cards (e.g., the CHAI Applied Model Card), or solution documentation should remain accessible to staff between formal training cycles for self-directed review. To sustain accountability and consistency, training records should be maintained and reviewed on a recurring basis, training responsibilities should be clearly assigned within each department, and organizations should consider designating AI Governance Champions (or equivalent) to provide ongoing peer support and serve as a first point of escalation for staff questions. Completion of required training should be a prerequisite for accessing or using AI systems. When able, training staff in non-patient environments (e.g., sandbox systems, test EHR instances, or simulation settings) allows organizations to assess system performance, surface known limitations and failure modes, and train end users before patient safety is at stake. Training delivered during this piloting phase most often takes the form of use case-specific and vendor-delivered training, both effective when conducted in the same environment where testing occurs.",
+          "steps": [
+            "Establish a structured, recurring, role-differentiated training program covering the purpose, intended use, and known limitations of each AI system.",
+            "Use a just-in-time approach: trigger training at or before go-live and refresh after material updates or when performance concerns arise.",
+            "Embed AI training within existing role-based education and competency frameworks rather than creating parallel tracks per solution.",
+            "Keep AI fact sheets, model cards, or solution documentation accessible for self-directed review between formal cycles.",
+            "Maintain and review training records, assign training responsibilities within each department, and designate AI Governance Champions (or equivalent).",
+            "Require completion of training as a prerequisite for accessing or using AI systems.",
+            "Where possible, train staff in non-patient environments (sandbox, test EHR, or simulation) before patient safety is at stake."
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: Tiered Competency Validation",
+          "body": "To validate that training is achieving its intended goals, HDOs should implement a tiered competency validation approach calibrated to the risk level and workflow impact of each AI solution. Examples: (1) for general AI literacy training, a simple attestation of completion or awareness check may suffice; (2) for staff who directly interact with higher-risk or workflow-changing AI solutions, a knowledge assessment or scenario-based check is recommended; (3) whenever a system undergoes material updates, a re-certification or refresher training should be triggered to ensure continued competency."
+        },
+        {
+          "title": "Note: Role-Specific Training Focus Areas",
+          "body": "Examples of role-specific training focus areas: Clinicians (AI system use, updates, override protocols, and known risks); AI and IT Staff (maintenance, monitoring, and system performance tracking); Compliance and Risk (governance policies, regulatory requirements, and audit processes); Operations (workflow integration, escalations, and patient-facing implications); Department Lead(s) (report system oversight); Ethics (understanding the ethical obligations arising from AI use in care delivery, including the organization's principles for ensuring AI use aligns with its mission and values)."
+        }
+      ],
+      "resources": [
+        {
+          "label": "International Association of Privacy Professionals (IAPP) Artificial Intelligence Governance Professional (AIGP)",
+          "detail": "The AIGP credential demonstrates competency in AI development, the ability to conduct ethical AI deployment, and the ability to use best practices in AI management to ensure safety and trust. It is for any professional tasked with developing AI governance and risk management in their operations."
+        },
+        {
+          "label": "Association of American Medical Colleges (AAMC) AI Competencies Across the Learning Continuum",
+          "detail": "In development, targeted publication Fall 2026: a national set of AI competencies designed to be relevant for undergraduate, graduate, and continuing medical education."
+        },
+        {
+          "label": "Professional Certificate in Nursing Essentials of Responsible AI",
+          "detail": "Developed by the Florida State University College of Nursing in partnership with CHAI; prepares nurses at all levels to lead the ethical integration of AI in healthcare."
+        },
+        {
+          "label": "CHAI Partner Ecosystem",
+          "detail": "Collaborate with trusted partners delivering AI governance, testing, data management, and advisory services aligned with the CHAI AI Governance Framework."
+        }
+      ]
+    },
+    {
+      "id": "4.5.2",
+      "title": "Provide all patients, no later than the date of first service delivery, with a comprehensive Notice of Privacy Practices (NPP), including how protected health information (PHI) may be used by AI solutions, in compliance with HIPAA.",
+      "whatItMeans": "HDOs have a legal obligation under HIPAA to inform patients how their protected health information (PHI) may be used or disclosed through the Notice of Privacy Practices (NPP), which must be provided no later than the first service encounter. As AI systems become more embedded in clinical and operational workflows, organizations should update the NPP and related patient communications to clearly explain how patient data may be used by advanced analytics or AI-enabled systems, what safeguards are in place, and what rights patients retain under HIPAA.",
+      "guidance": [
+        {
+          "heading": "Implementation Guidance",
+          "body": "As AI systems become more embedded in clinical and operational workflows, organizations should consider updating their NPP and related patient communications to clearly explain how patient data may be used by advanced analytics or AI-enabled systems, what safeguards are in place, and what rights patients retain under HIPAA. The HIPAA requirement to provide an NPP no later than the date of first service delivery may not apply in emergency treatment situations, where the NPP should generally be provided as soon as reasonably practicable after the emergency. Organizations should consult with legal counsel regarding applicable exceptions."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: HIPAA Compliance and AI Disclosure",
+          "body": "HIPAA requires covered entities to provide patients with a Notice of Privacy Practices (NPP) no later than the date of first service delivery, and within 30 days of a patient's request. As AI systems increasingly use PHI to generate recommendations, predict risk, or support clinical decisions, organizations should review and update their NPP to explicitly describe AI-related data use. Failing to disclose AI use in the NPP may constitute a HIPAA violation if AI systems process, analyze, or generate outputs using patient health information without appropriate disclosure."
+        }
+      ],
+      "resources": [
+        {
+          "label": "HIPAA Notice of Privacy Practices (NPP) template",
+          "detail": "The HIPAA Privacy Rule requires health plans and covered health care providers to develop and distribute a notice that provides a clear, user-friendly explanation of individuals' rights regarding their personal health information and the privacy practices of providers. HHS developed model notices to improve patient understanding and help entities meet requirements."
+        }
+      ]
+    },
+    {
+      "id": "4.5.3",
+      "title": "Develop a process for patient transparency and/or consent where appropriate for relevant AI solutions.",
+      "whatItMeans": "Transparency and consent are distinct. Most AI-enabled workflows require transparency (clear, accessible disclosure of how AI may inform care) and do not require formal patient consent. Formal consent should be reserved for AI uses that materially change the standard of care, introduce discrete clinical risk, or require collection of a new category of patient data. Organizations are not expected to enumerate every AI component embedded in care delivery within a consent form.",
+      "guidance": [
+        {
+          "heading": "Implementation Guidance",
+          "body": "Where an AI solution materially influences a clinical recommendation, patients should also be informed of any reasonable non-AI alternatives available to them. Transparency works well when woven naturally into existing touch points of the patient journey: organizations can start by identifying where patients are most likely to encounter AI-informed decisions or AI-generated outputs, and ensure that materials already in use (printed handouts, consent forms, patient portal content) accurately reflect how AI is used. Where possible, existing workflows and documents can be updated incrementally to include plain-language AI descriptions rather than building new materials from scratch. In settings where patients may interact directly with AI solutions (e.g., scheduling assistants or triage support), a simple \"Request Human Assistance\" option can build trust and accommodate patients who prefer a different experience. A lightweight review process built into existing deployment and update workflows keeps materials current. Use case-specific training helps clinical and front-line staff answer patient questions about AI. Where capacity allows, consulting Patient and Family Advisory Councils (PFACs) or similar groups can help ensure transparency materials reflect what patients actually want to know."
+        },
+        {
+          "heading": "Handling Patient Opt-Out Requests",
+          "body": "HDOs should address how patient opt-out requests are handled. While opt-out may not be possible for all AI applications, HDOs should follow a consistent approach.",
+          "steps": [
+            "Identify which AI uses allow opt-out: maintain an AI inventory with a clear designation for each solution as opt-out eligible or not.",
+            "Communicate proactively to patients: include plain-language statements in admission paperwork and the patient rights notice that AI solutions may be used and that patients may request to opt out of certain uses; train staff to briefly explain this during admissions.",
+            "Establish a consistent honoring process: when a patient opts out, document the request in the internal system(s) and flag it for the care team.",
+            "Acknowledge what cannot be opted out: be transparent that some AI uses are not eligible for opt-out and explain why in accessible terms."
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: When to Escalate to Formal Consent",
+          "body": "Formal patient consent should generally be reserved for AI uses that meet one or more of the following thresholds: the AI materially changes the standard of care or substitutes for clinician judgment in a discrete decision; the AI introduces a new clinical risk not previously contemplated by general consent to treatment; the AI requires collection of a new category of patient data (e.g., voice or biometric capture); the AI use is investigational or part of a research protocol; or applicable state or specialty regulation requires explicit consent for the use case (e.g., certain genomic or behavioral health applications)."
+        }
+      ],
+      "resources": [
+        {
+          "label": "American Hospital Association (AHA) Patient and Family Advisory Councils (PFAC) Blueprint",
+          "detail": "The AHA gathered patient and family engagement leaders to share insights; the PFAC Blueprint helps organizations form and maintain high-performing Patient and Family Advisory Councils."
+        }
+      ]
+    },
+    {
+      "id": "4.5.4",
+      "title": "Develop a process to document, escalate, and notify relevant parties about AI incidents. Ensure it is clearly communicated that all parties involved in an AI incident share responsibility for reporting any voluntary or mandatory incidents.",
+      "whatItMeans": "When an AI incident occurs, timely, structured notification is essential to contain risk and preserve accountability. HDOs should establish that incident reporting is a shared responsibility: all parties involved, not just the most senior staff member present, are expected to report, and department head(s) should be formally notified following any mandatory reporting event.",
+      "guidance": [
+        {
+          "heading": "Implementation Guidance",
+          "body": "HDOs can build this into existing incident management workflows by adding AI-specific incident categories to current reporting systems, developing standard communication templates for common AI incident types to ensure speed and legal consistency, and defining clear internal service level agreements (for example, internal notification within 24 hours and regulatory notification within 72 hours, where applicable). Equally important is closing the loop: staff who report incidents should be informed of outcomes and corrective actions taken, which reinforces a proactive reporting culture rather than a reactive one. By anchoring AI incident notification within existing patient safety and quality improvement infrastructure, HDOs can operationalize this control without building parallel processes from scratch."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: Extend Existing Incident Infrastructure",
+          "body": "HDOs may consider whether existing incident management infrastructure (e.g., an EHR-integrated safety reporting module, a risk management platform) can be extended to capture AI-specific incident fields rather than building a parallel system from scratch. Adding an \"AI involvement\" tag or category to existing workflows can significantly reduce implementation burden."
+        }
+      ],
+      "resources": [
+        {
+          "label": "Example Template: Closing the Feedback Loop on AI Incident Reporting",
+          "detail": "HDOs should implement and maintain a documented process for closing the feedback loop on AI incident reporting, including communicating outcomes and visible follow-up actions to staff, to sustain trust and preserve early identification of AI-related risks. Examples are illustrative, derived from industry best practice, and not prescriptive."
+        }
+      ]
+    },
+    {
+      "id": "4.5.5",
+      "title": "Ensure information included in AI incident communication falls under relevant federal and state laws and protections.",
+      "whatItMeans": "The data captured in AI incident reports (clinical outcomes, patient identifiers, model outputs, workflow logs) is subject to the same federal and state privacy frameworks that govern all healthcare information, plus an expanding layer of AI-specific regulation. HDOs should ensure their legal and compliance teams have reviewed what gets documented and confirmed it aligns with HIPAA and applicable state law.",
+      "guidance": [
+        {
+          "heading": "Implementation Guidance",
+          "body": "For AI systems classified as Software as a Medical Device (SaMD), U.S. Food and Drug Administration (FDA) reporting obligations add another layer. Much of this work can be embedded into existing compliance review cycles: legal teams can add AI incident data categories to their standard annual HIPAA risk assessments, and staff training on incident communication can be updated to include a brief module on what can, and cannot, be shared externally."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: State Reporting Variability",
+          "body": "Mandatory incident reporting timelines and data handling requirements vary by state, and this variability may persist across AI-enabled systems. Two illustrative examples: Pennsylvania, where the Medical Care Availability and Reduction of Error (MCARE) Act of 2002 requires hospitals to report serious events to the Pennsylvania Department of Health within 24 hours of confirmation (incidents are reported through the Pennsylvania Patient Safety Reporting System administered by the Pennsylvania Patient Safety Authority); and New York, where the New York Patient Occurrence Reporting and Tracking System (NYPORTS) requires reporting of certain adverse events to the New York State Department of Health. This content is informational only and does not constitute legal advice."
+        }
+      ],
+      "resources": [
+        {
+          "label": "Medical Care Availability and Reduction of Error (MCARE) Fund",
+          "detail": "Pennsylvania state reporting regime referenced as an illustrative example of mandatory serious-event reporting."
+        },
+        {
+          "label": "The New York Patient Occurrence Reporting and Tracking System (NYPORTS)",
+          "detail": "New York state adverse-event reporting system referenced as an illustrative example."
+        }
+      ]
+    },
+    {
+      "id": "4.5.6",
+      "title": "Provide whistleblower protections for both internal and external reporting, including anonymity, confidentiality, non-retaliation assurances, and clear disclosure of data retention policies.",
+      "whatItMeans": "HDOs should ensure a robust, accessible incident reporting system is in place that staff, patients, and other relevant parties can use to flag AI-related incidents and concerns. Health AI systems introduce a new category of reportable concern (e.g., model bias, unexplained model outputs, and patient safety risks tied to AI-driven recommendations) that may not be fully captured under existing infrastructure, so HDOs should extend their whistleblower protection frameworks to explicitly cover AI-related disclosures.",
+      "guidance": [
+        {
+          "heading": "Implementation Guidance",
+          "body": "Most organizations can build on existing event reporting infrastructure (e.g., patient safety reporting platforms (PSOs), compliance hotlines) by adding AI-specific categories or tags rather than creating an entirely separate system. This control calls on HDOs to extend their whistleblower protection frameworks to explicitly cover AI-related disclosures, ensuring that both HDO staff and external parties (including patients and vendors) can report concerns safely, anonymously, and without fear of retaliation. Much of this can be embedded into what HDOs already have: non-retaliation language can be updated to reference AI specifically within existing HR policies, AI-related reporting categories can be added to current compliance hotline intake forms, and whistleblower protections can be incorporated into the AI modules of onboarding and annual training programs. Practical additions (e.g., assigning reporters a case code for anonymity, establishing clear service level agreements by urgency level, and defining escalation pathways to the Chief AI Officer or similar staff for unresolved reports) strengthen accountability without requiring a standalone system."
+        },
+        {
+          "heading": "Building AI Incident Reporting into Existing Infrastructure",
+          "body": "HDOs can extend trusted, existing channels to cover AI concerns rather than standing up new systems.",
+          "steps": [
+            "Audit existing reporting channels: review current patient safety platforms, compliance hotlines, and peer review processes to identify which systems staff, patients, and others already use and trust.",
+            "Add AI-specific categories rather than building a new system: incorporate an AI-related concern tag with a few structured prompts (which AI solution was involved, what the concern was, and surrounding context).",
+            "Ensure accessibility across reporter types: confirm reporting pathways are available to all relevant HDO staff and patients.",
+            "Communicate the pathway broadly: inform staff how and where to report AI-related concerns during training, onboarding, and through supporting documentation such as AI fact sheets or model cards.",
+            "Assign clear ownership for review: route AI-related reports to a designated individual or governance body responsible for reviewing concerns, identifying patterns, and ensuring follow-up action."
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "title": "Note: Defining Whistleblower Protections",
+          "body": "The four terms have specific operational meanings. Anonymity means the reporter's identity is never collected, recorded, or knowable by anyone; a truly anonymous channel (e.g., a third-party hotline or no-login web form) accepts a report without capturing names, employee IDs, IP addresses, badge data, or any metadata that could re-identify the source. Confidentiality is weaker than anonymity but operationally distinct: the reporter's identity is known to a narrowly scoped group but shielded from disclosure to certain parties (e.g., supervisors), which allows investigators to follow up; confidentiality protections typically specify that identifying information will not be shared with the AI vendor during root-cause analysis. Non-retaliation assurances are formal, written commitments that no adverse action will be taken against anyone who in good faith reports a concern, attempts to report one, participates in an investigation, or refuses to use an AI solution they reasonably believe is unsafe; \"adverse action\" is defined broadly (termination, demotion, reassignment, etc.) and strong programs tie these assurances to existing legal frameworks (e.g., False Claims Act, HIPAA's anti-retaliation provision at 45 CFR 164.530(g), state whistleblower statutes). Clear disclosure of data retention policies means the HDO publishes, in plain language and before a report is made, exactly what happens to the data generated by a submission: what is collected (report text, attachments, investigation notes, audit logs), where it is stored, who can access it under what conditions, how long each submission is retained, and the method of destruction. Together these function as a layered system: anonymity and confidentiality control who knows, non-retaliation assurances control what can be done if identity becomes known, and retention disclosures control how long the risk persists."
+        }
+      ],
+      "resources": [
+        {
+          "label": "CHAI Partner Ecosystem",
+          "detail": "Trusted partners delivering AI governance, testing, data management, and advisory services aligned with the CHAI AI Governance Framework."
+        }
+      ]
+    }
+  ],
+  "challenges": [],
+  "examples": [
+    {
+      "title": "AI Incident Notification Matrix (differentiated by incident type)",
+      "body": "An example of how notification may be differentiated by audience, trigger, and responsible party. Department Head: triggered by any AI anomaly or unexpected output affecting patient care; reported by the staff member who identifies the issue. AI Governance Committee (or similar body): triggered by all formally classified AI incidents; reported by the Department Head, Safety Officer, or similar role. Patient, Family, or Caregiver: triggered by an AI-related adverse event affecting a specific patient where the patient was aware of the AI's involvement, or material near-misses or workflow changes affecting care; notified by the treating clinician, paired with plain-language context that reinforces the patient's role as a partner in detection and reporting. Legal or Compliance: triggered by any incident with potential risk or regulatory implications; reported by the AI Governance Committee or similar role. Vendor: triggered by a suspected software defect or performance issue; reported by IT, the technical team, or similar role. PFAC or Community Advisory Body: triggered by AI incidents or material changes affecting the broader patient population, access, or community trust, periodic AI governance updates regardless of incident status, and pre-deployment, pilot, and sunset decisions for higher-risk AI solutions; reported by the AI Governance Committee with support from a designated patient- or community-engagement lead."
+    },
+    {
+      "title": "Closing the Feedback Loop on AI Incident Reporting (Example Template)",
+      "body": "HDOs should implement and maintain a documented process for closing the feedback loop on AI incident reporting, including communicating outcomes and visible follow-up actions back to the staff who reported. Doing so sustains trust and preserves early identification of AI-related risks, reinforcing a proactive reporting culture rather than a reactive one. The examples provided are illustrative, derived from industry best practice, and not prescriptive."
+    },
+    {
+      "title": "Illustrative Example: Patient Transparency Insert",
+      "body": "A regional HDO updated its patient intake packet to include a one-page plain-language insert titled \"How We Use Artificial Intelligence in Your Care.\" The insert explained three AI solutions in use at the organization and how patients could ask questions or opt out where applicable. The same content was added to the patient portal as a static resource page, with a link from appointment confirmation emails."
+    },
+    {
+      "title": "Illustrative Example: Whistleblower Urgency Levels",
+      "body": "HDOs may develop semi-automated priority systems for routing and responding to incident reports. One example of urgency-based response SLAs: Urgency 1 (Critical), respond within 24 hours; Urgency 2-3 (Moderate), respond within 3 business days; Urgency 4-5 (Low), respond within 5 business days."
+    },
+    {
+      "title": "Real-World Example: KPNC Advance Alert Monitor (piloting to inform scaling and training)",
+      "body": "Kaiser Permanente Northern California (KPNC) piloted an AI-based early warning system at two hospitals before expanding to 19 more. The pilot served as a diagnostic phase that revealed what scaling would require: it exposed significant variation in rapid response team (RRT) staffing, training standards, and documentation practices across hospitals, making clear a standardized operational infrastructure had to be built before expansion. It surfaced alert fatigue as a major adoption barrier, leading to the architectural decision to interpose a remote Virtual Quality Team (VQT) of nurses between the algorithm and frontline clinicians. Training was role-specific (VQT nurses, RRT nurses, hospitalists, social workers) and grounded in workflow realities the pilot made visible. KPNC instituted a mandatory two-week shadowing period before each hospital's go-live (functioning as a simulation environment for rehearsal), with daily debriefs continuing at least two weeks post-launch. No hospital was authorized to go live without meeting formal readiness criteria spanning IT, leadership, administrative, and training domains. Source: Paulson SS, Dummett BA, Green J, et al. What do we do after the pilot is done? Implementation of a hospital early warning system at scale. The Joint Commission Journal on Quality and Patient Safety. 2020;46(4):207-216."
+    },
+    {
+      "title": "Real-World Example: Parkland Health (Dallas, TX)",
+      "body": "Parkland was among the first U.S. safety-net systems to embed a predictive analytics platform, PIECES (Parkland Intelligent e-Coordination and Evaluation System), directly into routine clinical workflow, beginning with an EHR-driven 30-day heart-failure readmission and mortality model and later expanding to other risk domains, including a rapid-response COVID-19 severity tool in 2020. Rather than rolling out broad AI literacy curricula, training was scoped tightly to the case managers and hospitalists who acted on the risk score and reinforced in existing multidisciplinary rounds. Models were piloted in silent mode against live EHR data before alerts were surfaced, satisfying pre-deployment testing expectations without a dedicated sandbox. Staff feedback was captured in the same rounding and case-management workflow, and concerns were triaged by Parkland Center for Clinical Innovation (PCCI) engineers back into retraining cycles. AI-related safety concerns were routed through Parkland's existing patient-safety event-reporting system. The broader lesson: smaller HDOs can meet Subdomain 4.5 recommendations by scoping training narrowly to the people who touch the model, aligning to existing patient-safety reporting, and using a small dedicated research partner as the peer-to-peer feedback channel."
+    },
+    {
+      "title": "Real-World Example: UC San Diego Health (San Diego, CA)",
+      "body": "UC San Diego Health prospectively deployed COMPOSER, an in-house deep-learning sepsis early-warning model, across its emergency departments; the deployment, published by Boussina et al. in npj Digital Medicine (2024), reported associations with reduced in-hospital sepsis mortality following rollout. Training was role-differentiated: ED nurses were trained on the specific alert triage pathway, physicians received use-case-specific guidance on how COMPOSER differed from the prior rules-based screen, and the model was accompanied by plain-language documentation describing its inputs and known limitations. Teams ran COMPOSER in silent mode before activation, used a phased go-live, and established a structured clinician feedback loop in which alert disposition (acted on, deferred, or overridden) was logged and reviewed to recalibrate thresholds and retrain staff. AI-related concerns were surfaced through the existing patient-safety reporting channel, with the clinical informatics group designated as the review body."
+    }
+  ],
+  "keyTakeaways": [
+    "Make AI training role-differentiated and just-in-time: trigger it at or before go-live, refresh it after material updates, and require completion before staff can use AI systems.",
+    "Validate competency in tiers calibrated to risk: a completion attestation for general literacy, a knowledge or scenario check for higher-risk solutions, and re-certification after material updates.",
+    "HIPAA requires an NPP no later than first service delivery; update it to explicitly describe how PHI may be used by AI, since failing to disclose AI use may constitute a HIPAA violation.",
+    "Transparency and consent are distinct: most AI workflows need transparency, while formal consent is reserved for uses that change the standard of care, add clinical risk, collect new data, are investigational, or are required by state/specialty law.",
+    "AI incident reporting is a shared responsibility for everyone involved, not just the senior person present; differentiate notification by audience and close the loop with reporters on outcomes.",
+    "Extend existing patient-safety and compliance infrastructure with AI tags and categories rather than building parallel systems, and explicitly cover AI disclosures under whistleblower protections (anonymity, confidentiality, non-retaliation, retention disclosure)."
+  ],
+  "quiz": [
+    {
+      "q": "According to the playbook, when should AI staff training generally be delivered and refreshed?",
+      "options": [
+        "Only once, at the time of initial hire",
+        "On a fixed annual calendar regardless of system changes",
+        "Using a just-in-time approach: at or before go-live and refreshed when a system is materially updated or performance concerns arise",
+        "Only after an AI incident has occurred"
+      ],
+      "answer": 2,
+      "explanation": "The playbook recommends a just-in-time approach, with training triggered at or before system go-live and refreshed whenever a system is updated or performance concerns arise."
+    },
+    {
+      "q": "Under the playbook's tiered competency validation, what is recommended for staff who directly interact with higher-risk or workflow-changing AI solutions?",
+      "options": [
+        "A simple attestation of completion",
+        "A knowledge assessment or scenario-based check",
+        "No validation is required",
+        "Only vendor-delivered certification"
+      ],
+      "answer": 1,
+      "explanation": "For general AI literacy a simple attestation may suffice, but for staff interacting with higher-risk or workflow-changing solutions a knowledge assessment or scenario-based check is recommended."
+    },
+    {
+      "q": "What does the playbook say about disclosing AI use in the Notice of Privacy Practices (NPP)?",
+      "options": [
+        "AI use never needs to be disclosed in the NPP",
+        "The NPP only needs updating if a patient specifically requests it",
+        "Failing to disclose AI use may constitute a HIPAA violation if AI systems process or generate outputs using patient health information without appropriate disclosure",
+        "AI disclosure is required only for SaMD systems"
+      ],
+      "answer": 2,
+      "explanation": "The playbook states that failing to disclose AI use in the NPP may constitute a HIPAA violation if AI systems process, analyze, or generate outputs using PHI without appropriate disclosure."
+    },
+    {
+      "q": "When should formal patient consent (rather than transparency) generally be required for an AI solution?",
+      "options": [
+        "For every AI component embedded anywhere in care delivery",
+        "When the AI materially changes the standard of care, introduces new clinical risk, requires a new category of patient data, is investigational, or is required by state/specialty regulation",
+        "Only when the vendor requests it",
+        "Never; transparency always replaces consent"
+      ],
+      "answer": 1,
+      "explanation": "Most workflows require only transparency; formal consent is reserved for uses meeting specific thresholds such as materially changing the standard of care, adding clinical risk, collecting new data categories, being investigational, or being legally required."
+    },
+    {
+      "q": "Who bears responsibility for reporting an AI incident, according to Control 4.5.4?",
+      "options": [
+        "Only the most senior staff member present",
+        "Only the AI Governance Committee",
+        "All parties involved in the incident share responsibility for reporting",
+        "Only the vendor"
+      ],
+      "answer": 2,
+      "explanation": "The playbook establishes incident reporting as a shared responsibility: all parties involved, not just the most senior staff member present, are expected to report."
+    },
+    {
+      "q": "How does the playbook recommend operationalizing AI incident reporting and whistleblower channels?",
+      "options": [
+        "Build an entirely new, standalone AI reporting system",
+        "Extend existing patient-safety and compliance infrastructure by adding AI-specific tags or categories",
+        "Rely solely on vendor-provided reporting tools",
+        "Limit reporting to annual surveys"
+      ],
+      "answer": 1,
+      "explanation": "The playbook repeatedly advises adapting existing infrastructure (safety reporting modules, compliance hotlines) with AI tags or categories rather than building parallel systems."
+    },
+    {
+      "q": "In the whistleblower protections note, how does 'anonymity' differ from 'confidentiality'?",
+      "options": [
+        "They are identical terms used interchangeably",
+        "Anonymity means the identity is never collected or knowable, while confidentiality means the identity is known to a narrowly scoped group but shielded from certain parties",
+        "Confidentiality means no data is ever retained, while anonymity allows full data retention",
+        "Anonymity applies only to patients and confidentiality only to staff"
+      ],
+      "answer": 1,
+      "explanation": "The playbook defines anonymity as the identity never being collected or knowable, whereas confidentiality means the identity is known to a narrow group but shielded from disclosure to certain parties (allowing investigator follow-up)."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "4.5-c1",
+      "text": "Inventory which staff roles interact with or are affected by each deployed AI system and build a role-differentiated, recurring training program covering each solution's purpose, intended use, and known limitations.",
+      "control": "4.5.1"
+    },
+    {
+      "id": "4.5-c2",
+      "text": "Adopt a just-in-time training cadence (at or before go-live, refreshed on material updates) and require training completion as a prerequisite for accessing or using AI systems.",
+      "control": "4.5.1"
+    },
+    {
+      "id": "4.5-c3",
+      "text": "Implement tiered competency validation, maintain and review training records on a recurring basis, assign training responsibility by department, and designate AI Governance Champions (or equivalent).",
+      "control": "4.5.1"
+    },
+    {
+      "id": "4.5-c4",
+      "text": "Update the Notice of Privacy Practices (NPP) to explicitly describe how patient PHI may be accessed, processed, or used by AI-enabled systems, and provide it no later than the date of first service delivery.",
+      "control": "4.5.2"
+    },
+    {
+      "id": "4.5-c5",
+      "text": "Establish a process to review and update the NPP when privacy practices materially change or new AI technologies are deployed, and ensure staff can explain AI-related privacy practices to patients.",
+      "control": "4.5.2"
+    },
+    {
+      "id": "4.5-c6",
+      "text": "Identify patient-journey touchpoints where AI is encountered and update existing printed materials, portal content, and consent forms with plain-language AI descriptions, including reasonable non-AI alternatives where AI materially influences a recommendation.",
+      "control": "4.5.3"
+    },
+    {
+      "id": "4.5-c7",
+      "text": "Define when transparency suffices versus when formal consent is required, and establish an opt-out process: designate opt-out eligibility per AI solution in the AI inventory, communicate it proactively, honor and document requests, and explain what cannot be opted out.",
+      "control": "4.5.3"
+    },
+    {
+      "id": "4.5-c8",
+      "text": "Add AI-specific incident categories to existing reporting systems, define a notification matrix by audience and trigger, and set internal/regulatory notification SLAs (e.g., 24 hours internal, 72 hours regulatory where applicable).",
+      "control": "4.5.4"
+    },
+    {
+      "id": "4.5-c9",
+      "text": "Clearly communicate that all parties share responsibility for reporting AI incidents, notify the relevant department head after every mandatory reporting event, and close the loop by informing reporters of outcomes and corrective actions.",
+      "control": "4.5.4"
+    },
+    {
+      "id": "4.5-c10",
+      "text": "Have legal and compliance review the categories of data captured in AI incident reports for alignment with HIPAA and applicable state law, and identify external/regulatory obligations (e.g., FDA reporting for SaMD).",
+      "control": "4.5.5"
+    },
+    {
+      "id": "4.5-c11",
+      "text": "Identify state-specific mandatory reporting obligations (e.g., MCARE Act in Pennsylvania, NYPORTS in New York) and maintain a process to update incident communication protocols as new AI-specific regulations emerge.",
+      "control": "4.5.5"
+    },
+    {
+      "id": "4.5-c12",
+      "text": "Adopt a formal, written whistleblower policy that explicitly covers AI-related reporting for both internal (employees, contractors) and external (patients, vendors) parties, with multiple accessible reporting channels.",
+      "control": "4.5.6"
+    },
+    {
+      "id": "4.5-c13",
+      "text": "Operationalize the four protections (anonymity, confidentiality, non-retaliation assurances, and clear data-retention disclosure), assign clear ownership for review, and define urgency-based response SLAs and escalation pathways (e.g., to the Chief AI Officer for unresolved reports).",
+      "control": "4.5.6"
+    }
+  ]
+}
